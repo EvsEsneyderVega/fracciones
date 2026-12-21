@@ -1,0 +1,18 @@
+/* FINAL de la isla: aparece Quebranto y se muestra el avance de la Joya. */
+JUEGO.escenas.final = (() => {
+  const { el } = JUEGO; let cerrar;
+  return {
+    entrar() { JUEGO.audio.musica('titulo'); JUEGO.ui.dialogo('Quebranto', JUEGO.datos.textos.final, resumen); },
+    salir() { cerrar?.(); cerrar = null; },
+    dibujar(c) {
+      const D = JUEGO.dibujo, t = JUEGO.tiempo; JUEGO.escenas.intro.cuadros.islas(c, 9 + t * .2);
+      D.hechicero(c, 470, 220, t, 1.4); D.persona(c, 150, 262, JUEGO.partida.heroe, 'der', 0, 2.2); c.save(); c.translate(150, 150 + Math.sin(t * 2) * 4); D.poli(c, [[0, 16], [-9, -14], [9, -14]], JUEGO.color.joya[0], JUEGO.color.linea, 2); c.restore();
+    }
+  };
+  function resumen() {
+    const p = JUEGO.partida, isla = JUEGO.datos.islas[p.isla];
+    cerrar = JUEGO.ui.ventana('¡Isla completada!', el('div', { class: 'resumen' }, JUEGO.inventario.lienzoJoya(120),
+      el('div', {}, el('p', {}, el('strong', {}, isla.nombre)), el('p', {}, ...JUEGO.textoHTML(JUEGO.inventario.cuentaJoya() + '.')), el('p', {}, `Tiempo de juego: ${Math.max(1, Math.round(p.segundos / 60))} min`), el('p', {}, 'Faltan 7 fragmentos en 7 islas.'),
+        el('div', { class: 'fila' }, el('button', { class: 'boton', type: 'button', onclick: () => JUEGO.ir('isla') }, 'Seguir explorando'), el('button', { class: 'boton suave', type: 'button', onclick: () => JUEGO.ir('titulo') }, 'Ir al título')))), { clase: 'media', cerrable: false });
+  }
+})();

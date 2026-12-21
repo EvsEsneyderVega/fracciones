@@ -1,0 +1,48 @@
+/* ENTRADA: teclado y botones táctiles.
+   pulsada('izq')  -> se mantiene presionada
+   tocada('accion') -> se acaba de presionar (se consume al leerla) */
+JUEGO.entrada = (() => {
+  const TECLAS = {
+    ArrowLeft: ['izq'], KeyA: ['izq'],
+    ArrowRight: ['der'], KeyD: ['der'],
+    ArrowUp: ['arriba', 'saltar'], KeyW: ['arriba', 'saltar'],
+    ArrowDown: ['abajo'], KeyS: ['abajo'],
+    Space: ['accion', 'saltar'], Enter: ['accion'], KeyE: ['accion'],
+    KeyZ: ['ataque1'], KeyJ: ['ataque1'],
+    KeyX: ['ataque2'], KeyK: ['ataque2'],
+    KeyI: ['mochila'], Escape: ['menu'], KeyP: ['menu']
+  };
+  const activas = new Set(), nuevas = new Set();
+  const bajar = a => { if (!activas.has(a)) nuevas.add(a); activas.add(a); };
+  const limpiar = () => { activas.clear(); nuevas.clear(); };
+
+  addEventListener('keydown', e => {
+    const acciones = TECLAS[e.code];
+    if (!acciones || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (JUEGO.ui.hayCapa()) {            // hay una ventana abierta: el juego no recibe teclas
+      if (e.repeat && (e.code === 'Enter' || e.code === 'Space')) e.preventDefault();
+      return;
+    }
+    e.preventDefault();
+    if (!e.repeat) acciones.forEach(bajar);
+  });
+  addEventListener('keyup', e => (TECLAS[e.code] || []).forEach(a => activas.delete(a)));
+  addEventListener('blur', limpiar);
+
+  document.querySelectorAll('#tactil [data-accion]').forEach(b => {
+    const a = b.dataset.accion;
+    const acciones = a === 'arriba' ? ['arriba', 'saltar'] : [a];
+    b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); acciones.forEach(bajar); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t =>
+      b.addEventListener(t, () => acciones.forEach(x => activas.delete(x))));
+    b.addEventListener('contextmenu', e => e.preventDefault());
+  });
+
+  return {
+    pulsada: a => activas.has(a),
+    tocada: a => nuevas.delete(a),
+    finDeCuadro: () => nuevas.clear(),
+    limpiar,
+    tactil: matchMedia('(pointer: coarse)').matches
+  };
+})();

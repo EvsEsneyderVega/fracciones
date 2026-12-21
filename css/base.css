@@ -1,0 +1,73 @@
+/* BASE: fuentes, colores, escenario, botones y controles táctiles.
+   Casi todo se mide en "em": crece y se encoge con el tamaño del juego. */
+@font-face { font-family: 'Andika'; font-weight: 400; src: url('../fuentes/andika-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Andika'; font-weight: 700; src: url('../fuentes/andika-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Almendra'; font-weight: 700; src: url('../fuentes/almendra-latin-700-normal.woff2') format('woff2'); }
+
+:root {
+  --linea: #2b2140;      /* contorno de todo el juego */
+  --papel: #fff4d9;      /* fondo de ventanas */
+  --papel-2: #f2dca4;
+  --rubi: #c23350;       /* botón principal */
+  --cian: #23808f;
+  --verde: #2f7a4d;
+  --sol: #ffc845;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; background: #1a1329; overflow: hidden; }
+body { display: grid; place-items: center; font-family: 'Andika', 'Comic Sans MS', sans-serif; color: var(--linea); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+#escenario { position: relative; overflow: hidden; line-height: 1.45; }
+#lienzo { width: 100%; height: 100%; display: block; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+h1, h2, h3 { font-family: 'Almendra', serif; line-height: 1.15; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:disabled { cursor: default; opacity: .5; }
+:focus-visible { outline: .2em solid #1668d6; outline-offset: .15em; }
+
+.boton { border: .14em solid var(--linea); border-radius: .5em; padding: .4em 1em; min-height: 2.6em; background: var(--rubi); color: #fff; font-weight: 700; box-shadow: 0 .2em 0 var(--linea); }
+.boton:hover:not(:disabled) { filter: brightness(1.1); }
+.boton:active:not(:disabled) { transform: translateY(.15em); box-shadow: 0 .05em 0 var(--linea); }
+.boton.suave { background: #fff; color: var(--linea); }
+.fila { display: flex; flex-wrap: wrap; gap: .7em; align-items: center; }
+.fila.centro { justify-content: center; }
+
+/* Fracción con su raya */
+.fraccion { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.12; font-weight: 700; margin: 0 .15em; font-size: .92em; }
+.fraccion > span { padding: 0 .22em; }
+.fraccion > span:first-child { border-bottom: .12em solid currentColor; }
+
+/* Barra de arriba */
+#hud { position: absolute; inset: .7em .7em auto 8.8em; display: flex; justify-content: space-between; align-items: flex-start; gap: 1em; pointer-events: none; }
+#objetivo { background: rgba(43, 33, 64, .84); color: #fff; padding: .3em .9em; border-radius: .5em; max-width: 30em; }
+#hud-botones { display: flex; gap: .5em; margin-left: auto; pointer-events: auto; }
+#hud-botones button { background: var(--papel); border: .14em solid var(--linea); border-radius: .5em; padding: .25em .7em; min-height: 2.3em; font-weight: 700; }
+#escenario[data-escena='combate'] :is(#objetivo, #boton-mochila) { display: none; }
+kbd { font: 700 .75em 'Andika', sans-serif; border: 1px solid currentColor; border-radius: .3em; padding: 0 .35em; margin-left: .2em; }
+@media (pointer: coarse) { kbd { display: none; } }
+
+#avisos { position: absolute; bottom: 1.2em; left: 50%; transform: translateX(-50%); display: grid; gap: .4em; justify-items: center; pointer-events: none; }
+#avisos p { background: var(--linea); color: #fff; padding: .45em 1.1em; border-radius: .5em; width: max-content; max-width: 34em; }
+
+/* Celular en vertical: el juego necesita la pantalla acostada */
+#girar { display: none; }
+@media (pointer: coarse) and (orientation: portrait) and (max-width: 700px) {
+  #girar { display: grid; place-items: center; position: fixed; inset: 0; z-index: 9; background: #2b2140; color: #fff; font-size: 1.4rem; text-align: center; padding: 2rem; }
+}
+
+/* Controles táctiles */
+#tactil { position: absolute; inset: 0; pointer-events: none; }
+#tactil button { pointer-events: auto; background: rgba(255, 244, 217, .72); border: .15em solid var(--linea); font-weight: 700; touch-action: none; }
+#cruceta { position: absolute; left: 1em; bottom: 1em; display: grid; grid-template: repeat(3, 3.7em) / repeat(3, 3.7em); }
+#cruceta button { border-radius: .6em; }
+#cruceta button:nth-child(1) { grid-area: 1 / 2; } #cruceta button:nth-child(2) { grid-area: 2 / 1; }
+#cruceta button:nth-child(3) { grid-area: 2 / 3; } #cruceta button:nth-child(4) { grid-area: 3 / 2; }
+#tactil-isla, #tactil-combate { position: absolute; right: 1.2em; bottom: 1.5em; display: none; gap: .7em; }
+#tactil-isla button, #tactil-combate button { width: 4.8em; height: 4.8em; border-radius: 50%; }
+#escenario[data-escena='isla'] #tactil-isla, #escenario[data-escena='combate'] #tactil-combate { display: flex; }
+/* En combate solo hacen falta izquierda y derecha: así no tapan al héroe */
+#escenario[data-escena='combate'] #cruceta { grid-template: 3.7em / repeat(2, 4.6em); gap: .6em; bottom: .4em; }
+#escenario[data-escena='combate'] #cruceta :is([data-accion='arriba'], [data-accion='abajo']) { display: none; }
+#escenario[data-escena='combate'] #cruceta button { grid-area: auto; }
+#escenario[data-escena='combate'] #tactil-combate { bottom: .4em; }
+#escenario[data-escena='combate'] #tactil-combate button { width: 4.4em; height: 3.7em; border-radius: .6em; }

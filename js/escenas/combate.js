@@ -6,7 +6,7 @@ JUEGO.escenas.combate = (() => {
   const SUELO = 296, GRAVEDAD = 1100, CORRER = 175, SALTO = 445;
   const CHISPAS = 4, RECARGA = 0.95, ESPERA = 0.34;           // disparos disponibles y su recarga
   const CAJAS = { gota: [36, 34], murcielago: [40, 32], erizo: [50, 32], golem: [54, 90] };
-  let datos, ficha, h, e, balas, ataques, polvo, estado, reloj, plataformas, cuenta, sacudida, ronda, partes;
+  let datos, ficha, h, e, balas, ataques, polvo, estado, reloj, plataformas, cuenta, sacudida, ronda, partes, cam;
 
   const azar = (a, b) => a + Math.random() * (b - a);
   function explotar(x, y, col, n = 14) { for (let i = 0; i < n; i++) polvo.push({ x, y, vx: azar(-170, 170), vy: azar(-260, 30), t: azar(.4, .9), col, g: azar(0, 6), r: azar(4, 9) }); }
@@ -87,8 +87,8 @@ JUEGO.escenas.combate = (() => {
   const cajaE = () => CAJAS[ficha.dibujo].map(v => v * 1.2 * ficha.tamano);
 
   /* ---------- Fondos ---------- */
-  const degradado = (c, a, b) => { const g = c.createLinearGradient(0, 0, 0, SUELO); g.addColorStop(0, a); g.addColorStop(1, b); c.fillStyle = g; c.fillRect(-10, -10, 660, 380); };
-  const piso = (c, a, b) => { c.fillStyle = b; c.fillRect(-10, SUELO, 660, 80); c.fillStyle = a; c.fillRect(-10, SUELO, 660, 13); c.strokeStyle = C.linea; c.lineWidth = 2.2; c.beginPath(); c.moveTo(-10, SUELO); c.lineTo(650, SUELO); c.stroke(); };
+  const degradado = (c, a, b) => { const g = c.createLinearGradient(0, 0, 0, SUELO); g.addColorStop(0, a); g.addColorStop(1, b); c.fillStyle = g; c.fillRect(-300, -1500, 1240, 1500 + SUELO + 40); };
+  const piso = (c, a, b) => { c.fillStyle = b; c.fillRect(-300, SUELO, 1240, 1500); c.fillStyle = a; c.fillRect(-300, SUELO, 1240, 13); c.strokeStyle = C.linea; c.lineWidth = 2.2; c.beginPath(); c.moveTo(-300, SUELO); c.lineTo(940, SUELO); c.stroke(); };
   const fondos = {
     bosque(c) {
       degradado(c, '#8fd0d6', '#d9efc0');
@@ -116,7 +116,7 @@ JUEGO.escenas.combate = (() => {
       h = { x: 110, y: SUELO, vx: 0, vy: 0, mira: 1, enSuelo: true, andar: 0, chispas: CHISPAS, recarga: 0, espera: 0, inmune: 0, empuje: 0, dispara: 0, sinChispas: 0 };
       e = { x: 500, y: SUELO, vx: 0, vy: 0, enSuelo: true, espera: 1, golpe: 0 }; if (ficha.conducta === 'vuela') { e.y = SUELO - 105; e.vuela = true; }
       plataformas = ficha.plataformas.map(([x, a, w]) => ({ x, y: SUELO - a, w }));
-      balas = []; ataques = []; polvo = []; cuenta = null; sacudida = 0; estado = 'inicio'; reloj = 1.1; empezarRonda(0);
+      balas = []; ataques = []; polvo = []; cuenta = null; sacudida = 0; cam = null; estado = 'inicio'; reloj = 1.1; empezarRonda(0);
       const doble = JUEGO.inventario.tiene('rayoDoble'); document.getElementById('tactil-doble').hidden = !doble;
       const T = JUEGO.datos.textos;
       if (!JUEGO.hecho('tutorial:combate')) { JUEGO.marcar('tutorial:combate'); JUEGO.ui.dialogo('¡A combatir!', JUEGO.entrada.tactil ? T.tutorialCombate : [...T.tutorialCombate, 'Muévete con las flechas, salta con Espacio y dispara con Z.']); }
@@ -161,7 +161,13 @@ JUEGO.escenas.combate = (() => {
     },
 
     dibujar(c) {
-      const t = JUEGO.tiempo; c.save(); if (sacudida > 0) c.translate(Math.sin(t * 80) * 4, Math.cos(t * 70) * 3);
+      const t = JUEGO.tiempo; c.save();
+      if (JUEGO.vertical) {
+        // La cámara sigue a los dos: se acerca cuando están juntos y se aleja cuando se separan
+        const v = L(Math.abs(h.x - e.x) + 125, 360, 640), x = L((h.x + e.x) / 2, v / 2, 640 - v / 2);
+        cam = cam ? { v: cam.v + (v - cam.v) * .07, x: cam.x + (x - cam.x) * .1 } : { v, x };
+        const z = JUEGO.ANCHO / cam.v; c.translate(JUEGO.ANCHO / 2, JUEGO.ALTO * .64); c.scale(z, z); c.translate(-L(cam.x, cam.v / 2, 640 - cam.v / 2), -SUELO);
+      } else if (JUEGO.entrada.tactil) c.translate(0, -36);      // horizontal: sube el piso para que los botones no tapen nada if (sacudida > 0) c.translate(Math.sin(t * 80) * 4, Math.cos(t * 70) * 3);
       fondos[ficha.fondo](c, t);
       for (const p of plataformas) { D.caja(c, p.x, p.y, p.w, 13, 4, ficha.fondo === 'bosque' ? C.pasto : C.roca2, C.linea, 2); }
       const vivo = estado !== 'victoria' && estado !== 'fin';
@@ -177,9 +183,10 @@ JUEGO.escenas.combate = (() => {
   };
 
   function marcador(c) {
-    c.save(); if (JUEGO.vertical) c.scale(1.4, 1.4);      // en vertical el dibujo es pequeño: se agranda el marcador
+    c.save();
     D.corazones(c, 22, 22, JUEGO.partida);
     for (let i = 0; i < CHISPAS; i++) { const x = 19 + i * 17, y = 46, falta = h.sinChispas > 0 ? Math.sin(JUEGO.tiempo * 50) * 2 : 0; D.poli(c, [[x - 6 + falta, y], [x + falta, y - 8], [x + 6 + falta, y], [x + falta, y + 8]], i < h.chispas ? '#ffe07a' : 'rgba(43,33,64,.5)', C.linea, 1.6); }
+    if (JUEGO.vertical) c.translate(JUEGO.ANCHO / 2 - 322, 66);      // en vertical la barra va debajo de los corazones
     // Vida del enemigo: una barra partida en partes iguales
     const w = 210, x0 = 206, y0 = 24, a = 20, n = e.max;
     D.texto(c, ficha.nombre + (ficha.vida.length > 1 ? `: ronda ${ronda + 1} de ${ficha.vida.length}` : ''), x0 + w / 2, 12, { tam: 11.5 });

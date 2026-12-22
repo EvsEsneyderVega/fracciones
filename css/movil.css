@@ -1,7 +1,7 @@
 /* MÓVIL: cómo se acomoda el juego en celulares y tabletas.
    js/principal.js decide el formato y lo escribe en data-formato:
      vertical   celular parado    acostado   celular horizontal
-   --arriba: franja de arriba para los botones.  --dibujo: alto del dibujo. */
+   En los dos el dibujo ocupa la pantalla y los controles flotan encima. */
 
 #escenario[data-formato='vertical'], #escenario[data-formato='acostado'] { position: fixed; inset: 0; background: var(--linea); touch-action: none; }
 [data-formato='acostado'] #lienzo { margin: 0 auto; }
@@ -28,24 +28,18 @@
 [data-formato='acostado'] .cuenta { font-size: 1.2em; min-height: 2.3em; }
 [data-formato='acostado'] .cerradura .pie { margin-top: .4em; min-height: 2.8em; }
 
-/* ---------- Vertical: dibujo arriba, texto y botones abajo ---------- */
-[data-formato='vertical'] #lienzo { position: absolute; top: var(--arriba); left: 0; }
-
-[data-formato='vertical'] #hud { inset: 0 .6em auto; height: var(--arriba); align-items: center; gap: .6em; }
-[data-formato='vertical'] #objetivo { background: none; padding: 0; font-size: .92em; line-height: 1.25; }
-[data-formato='vertical'] #hud-botones { flex: none; }
-[data-formato='vertical'] #hud-botones button { padding: .2em .6em; }
-[data-formato='vertical'] #avisos { bottom: auto; top: calc(var(--arriba) + var(--dibujo) - 3.4em); width: 92%; }
+/* ---------- Vertical: mundo a pantalla completa y controles flotando ---------- */
+[data-formato='vertical'] #hud { inset: .6em .6em auto; }
+[data-formato='vertical'] #objetivo { position: absolute; left: 0; top: 3em; padding: .3em .8em; max-width: 100%; }
+[data-formato='vertical'] #avisos { bottom: auto; top: 6.6em; width: 92%; }
 [data-formato='vertical'] #avisos p { width: auto; }
 
-[data-formato='vertical'] #cruceta { bottom: .6em; left: .6em; }
-[data-formato='vertical'] #tactil-isla { bottom: 3.6em; }
-#escenario[data-formato='vertical'][data-escena='combate'] #cruceta { grid-template: 5em / repeat(2, 5em); bottom: 6em; }
-#escenario[data-formato='vertical'][data-escena='combate'] #tactil-combate { display: grid; grid-template-columns: 1fr 1fr; right: .6em; bottom: 3em; gap: .6em; }
-#escenario[data-formato='vertical'][data-escena='combate'] #tactil-combate button { width: 5.2em; height: 5em; }
-[data-formato='vertical'] #tactil-combate [data-accion='saltar'] { grid-column: 1 / 3; width: 100% !important; }
+/* Rayos arriba y salto abajo, al alcance del pulgar */
+#escenario[data-formato='vertical'][data-escena='combate'] #cruceta { bottom: 3em; }
+#escenario[data-formato='vertical'][data-escena='combate'] #tactil-combate { display: grid; grid-template-columns: auto auto; right: .9em; bottom: 1.8em; gap: .8em .7em; }
+[data-formato='vertical'] #tactil-combate [data-accion='saltar'] { grid-column: 1 / 3; width: 100%; min-width: 5.6em; height: 4em; border-radius: 1.4em; }
 
-/* Diálogo: queda debajo del dibujo y no tapa a los personajes */
+/* Diálogo: abajo, donde van los controles, sin tapar a los personajes */
 [data-formato='vertical'] .capa:has(> .dialogo) { place-items: end center; }
 [data-formato='vertical'] .dialogo { width: 96%; margin-bottom: .6em; padding: .7em 1em .9em; }
 [data-formato='vertical'] .dialogo-texto { font-size: 1.12em; }
@@ -54,11 +48,11 @@
 
 /* Intro */
 [data-formato='vertical'] .saltar { top: .5em; right: .6em; }
-[data-formato='vertical'] .intro-texto { top: calc(var(--arriba) + var(--dibujo)); padding: 1.2em 1.2em 1.4em; flex-direction: column; align-items: stretch; }
+[data-formato='vertical'] .intro-texto { height: 33%; padding: 1.2em 1.2em 1.4em; flex-direction: column; align-items: stretch; }
 [data-formato='vertical'] .intro-texto p { font-size: 1.4em; }
 
 /* Título */
-[data-formato='vertical'] .titulo { align-self: end; justify-self: center; width: 94%; margin: 0; max-height: calc(100% - var(--arriba)); overflow: auto; padding-bottom: .8em; }
+[data-formato='vertical'] .titulo { align-self: end; justify-self: center; width: 94%; margin: 0; max-height: 100%; overflow: auto; padding-bottom: .8em; }
 [data-formato='vertical'] .titulo h1 { font-size: 3.3em; }
 [data-formato='vertical'] .titulo > p { margin: .1em 0 .5em; }
 [data-formato='vertical'] .espacio { padding: .5em .6em; }
@@ -116,4 +110,3 @@
 [data-formato='acostado'] .mochila { grid-template-columns: 10em 1fr; gap: .5em 1.2em; } [data-formato='acostado'] .mochila-joya .joya { width: 9em; height: 9em; }
 [data-formato='acostado'] .detalle { min-height: 6em; }
 [data-formato='acostado'] .casillas { width: 26em; margin-bottom: .3em; }
-[data-formato='acostado'] #cruceta { bottom: .5em; left: .5em; }

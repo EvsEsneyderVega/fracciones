@@ -13,7 +13,7 @@ Juego de fracciones para tercero de primaria. Abre `index.html` con doble clic: 
 | Mochila | I |
 | Pausa y guardar | Esc |
 
-En celular y tableta aparecen botones en la pantalla. Funciona en vertical y en horizontal.
+En celular y tableta aparecen botones en la pantalla. Funciona en vertical y en horizontal. La cruceta se usa apoyando el dedo y deslizándolo, sin levantarlo.
 
 ## Qué archivo cambiar
 

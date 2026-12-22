@@ -3,7 +3,8 @@ JUEGO.escenas.isla = (() => {
   const D = JUEGO.dibujo, TAM = 32, VELOCIDAD = 125;
   const TERRENO = '~,.-fTP#pCHBR';
   let isla, ancho, alto, suelo, solido, cosas, heroe, cam, cerca, dormidos = {};
-  const objetivo = document.getElementById('objetivo');
+  const PALABRAS = { personaje: 'Hablar', letrero: 'Leer', cofre: 'Abrir', fogata: 'Descansar', R: 'Romper' };
+  const objetivo = document.getElementById('objetivo'), botonUsar = document.querySelector('#tactil-isla button');
 
   /* Lee las letras del mapa y prepara todo */
   function cargar() {
@@ -131,17 +132,22 @@ JUEGO.escenas.isla = (() => {
         }
       }
       cerca = buscarCerca();
+      const palabra = cerca ? PALABRAS[cerca.tipo] || 'Usar' : 'Usar';
+      if (botonUsar.textContent !== palabra) botonUsar.textContent = palabra;
+      botonUsar.classList.toggle('apagado', !cerca);
       if (cerca && E.tocada('accion')) { guardarPos(); usar[cerca.tipo](cerca); }
       guardarPos();
     },
     dibujar(c) {
       const W = JUEGO.ANCHO, H = JUEGO.ALTO, t = JUEGO.tiempo;
-      const mx = JUEGO.limitar(heroe.x - W / 2, 0, ancho * TAM - W), my = JUEGO.limitar(heroe.y - H / 2, 0, alto * TAM - H);
+      // Con controles táctiles la cámara se pasa un poco del borde, para que los botones no tapen al héroe
+      const tactil = JUEGO.entrada.tactil, ladoX = tactil && !JUEGO.vertical ? 130 : 0, abajo = JUEGO.vertical ? H * .32 : tactil ? 60 : 0;
+      const mx = JUEGO.limitar(heroe.x - W / 2, -ladoX, ancho * TAM - W + ladoX), my = JUEGO.limitar(heroe.y - H * (JUEGO.vertical ? .45 : .5), 0, alto * TAM - H + abajo);
       cam = cam ? { x: cam.x + (mx - cam.x) * .14, y: cam.y + (my - cam.y) * .14 } : { x: mx, y: my };
       c.save(); c.translate(-Math.round(cam.x * 2) / 2, -Math.round(cam.y * 2) / 2);
       const x0 = Math.floor(cam.x / TAM), y0 = Math.floor(cam.y / TAM), agua = (x, y) => { const l = suelo[y]?.[x]; return !l || l === '~' || l === 'B'; };
       for (let y = y0; y <= y0 + Math.ceil(H / TAM); y++) for (let x = x0; x <= x0 + Math.ceil(W / TAM); x++) {
-        const l = suelo[y]?.[x]; if (!l) continue;
+        const l = suelo[y]?.[x] || '~';        // más allá del mapa hay mar
         if (l === '#') D.muro(c, x * TAM, y * TAM, x, y, suelo[y + 1] && suelo[y + 1][x] !== '#');
         else D.terreno(c, l === 'C' || l === 'R' ? 'p' : l === 'P' ? ',' : l, x * TAM, y * TAM, x, y, t, (a, b) => agua(x + a, y + b), (a, b) => '.fTH'.includes(suelo[y + b]?.[x + a] || '~'));
         if (l === 'B') D.puente(c, x * TAM, y * TAM, !JUEGO.hecho('puente'));
@@ -149,7 +155,7 @@ JUEGO.escenas.isla = (() => {
       const visibles = cosas.filter(e => e.x > cam.x - 110 && e.x < cam.x + W + 40 && e.y > cam.y - 20 && e.y < cam.y + H + 70 && !(e.tipo === 'R' && JUEGO.hecho('rocas')));
       for (const e of [...visibles, { tipo: 'heroe', x: heroe.x, y: heroe.y }].sort((a, b) => a.y - b.y)) pintar(c, e, t);
       if (cerca && !JUEGO.ui.hayCapa()) {
-        const alto = { cofre: 44, altar: 60, barco: 66, R: 40, B: 34 }[cerca.tipo] || 46, y = cerca.y - alto + Math.sin(t * 5) * 2, palabra = { personaje: 'Hablar', letrero: 'Leer', cofre: 'Abrir', fogata: 'Descansar' }[cerca.tipo] || 'Usar';
+        const alto = { cofre: 44, altar: 60, barco: 66, R: 40, B: 34 }[cerca.tipo] || 46, y = cerca.y - alto + Math.sin(t * 5) * 2, palabra = PALABRAS[cerca.tipo] || 'Usar';
         const w = palabra.length * 6.4 + 16; D.caja(c, cerca.x - w / 2, y - 9, w, 18, 9, '#fff4d9', JUEGO.color.linea, 1.8); D.texto(c, palabra, cerca.x, y + .5, { tam: 11, color: JUEGO.color.linea, borde: null });
       }
       c.restore(); D.corazones(c, 22, 22, JUEGO.partida);

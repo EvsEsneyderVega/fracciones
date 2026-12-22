@@ -4,10 +4,10 @@ JUEGO.escenas.intro = (() => {
   const { el } = JUEGO, D = JUEGO.dibujo, C = JUEGO.color;
   let n = 0, t = 0, cerrar, sono;
 
-  function cielo(c, a, b) { const g = c.createLinearGradient(0, 0, 0, 300); g.addColorStop(0, a); g.addColorStop(1, b); c.fillStyle = g; c.fillRect(0, 0, 640, 360); }
-  function estrellas(c, t) { c.fillStyle = '#fff4d9'; for (let i = 0; i < 46; i++) { c.globalAlpha = .4 + .5 * Math.abs(Math.sin(t + i * 2)); c.fillRect(D.azar(i, 1) * 640, D.azar(i, 2) * 190, 1.8, 1.8); } c.globalAlpha = 1; }
+  function cielo(c, a, b) { const g = c.createLinearGradient(0, 0, 0, 300); g.addColorStop(0, a); g.addColorStop(1, b); c.fillStyle = g; c.fillRect(-700, -1500, 2040, 3000); }
+  function estrellas(c, t) { c.fillStyle = '#fff4d9'; for (let i = 0; i < 90; i++) { c.globalAlpha = .4 + .5 * Math.abs(Math.sin(t + i * 2)); c.fillRect(D.azar(i, 1) * 640, 190 - D.azar(i, 2) * (JUEGO.vertical ? 620 : 190), 1.8, 1.8); } c.globalAlpha = 1; }
   function mar(c, y, t, color = C.agua) {
-    c.fillStyle = color; c.fillRect(0, y, 640, 360 - y); c.strokeStyle = 'rgba(201,240,234,.35)'; c.lineWidth = 2; c.lineCap = 'round';
+    c.fillStyle = color; c.fillRect(-700, y, 2040, 1500); c.strokeStyle = 'rgba(201,240,234,.35)'; c.lineWidth = 2; c.lineCap = 'round';
     for (let i = 0; i < 34; i++) { const x = (D.azar(i, 5) * 700 + t * 8) % 700 - 30, b = y + 10 + D.azar(i, 6) * (350 - y); c.beginPath(); c.moveTo(x, b); c.lineTo(x + 12 + D.azar(i, 7) * 18, b); c.stroke(); }
   }
   function castillo(c, x, y, e, luz) {
@@ -24,6 +24,11 @@ JUEGO.escenas.intro = (() => {
   function isla(c, x, y, a, i) { D.elipse(c, x, y, a, a * .26, C.arena, C.linea, 1.6); D.elipse(c, x, y - a * .1, a * .7, a * .2, [C.pasto, '#e6a15c', '#8fc9e8', '#c39bd8'][i % 4], C.linea, 1.4); }
   function resplandor(c, x, y, r, a = .6) { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(255,240,190,${a})`); g.addColorStop(1, 'rgba(255,240,190,0)'); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); }
 
+  /* Qué parte de cada dibujo se ve en un celular vertical */
+  const VERTICAL = {
+    castillo: [320, 360], hechicero: [335, 500], ruptura: [310, 550], islas: [330, 580], viaje: [335, 560]
+  };
+
   const cuadros = {
     portada(c, t) {
       cielo(c, '#2c2458', '#e07a7a'); estrellas(c, t); resplandor(c, 482, 128, 180, .5); mar(c, 292, t, '#2b5f86');
@@ -36,7 +41,7 @@ JUEGO.escenas.intro = (() => {
     },
     hechicero(c, t) {
       cielo(c, '#1d1638', '#57356b'); estrellas(c, t);
-      if (Math.sin(t * 2.3) > .93) { c.fillStyle = 'rgba(200,255,90,.25)'; c.fillRect(0, 0, 640, 360); }
+      if (Math.sin(t * 2.3) > .93) { c.fillStyle = 'rgba(200,255,90,.25)'; c.fillRect(-700, -1500, 2040, 3000); }
       castillo(c, 470, 330, .78, true); resplandor(c, 470, 150, 80); D.joya(c, 470, 150, 28);
       const e = Math.min(1, t / 1.6); D.hechicero(c, -60 + 230 * (1 - (1 - e) ** 3), 250, t, 1.7);
     },
@@ -45,7 +50,7 @@ JUEGO.escenas.intro = (() => {
       c.save(); c.translate(tiembla, 0); cielo(c, '#1d1638', '#6b2f63'); D.hechicero(c, 110, 280, t, 1.5);
       if (t > .5 && g < .5) { c.strokeStyle = '#c8ff5a'; c.lineWidth = 6; c.beginPath(); c.moveTo(176, 142); for (let i = 1; i < 8; i++) c.lineTo(176 + i * 30, 142 + (D.azar(i, Math.floor(t * 20)) - .5) * 34 + i * 2); c.stroke(); }
       resplandor(c, 420, 160, 150); D.joya(c, 420, 160, 74, { separar: Math.min(60, g * 70), giro: Math.min(.5, g * .5) });
-      if (g > 0 && g < .25) { c.fillStyle = `rgba(255,255,255,${1 - g * 4})`; c.fillRect(-9, 0, 660, 360); } c.restore();
+      if (g > 0 && g < .25) { c.fillStyle = `rgba(255,255,255,${1 - g * 4})`; c.fillRect(-700, -1500, 2040, 3000); } c.restore();
       if (g > 0 && !sono) { sono = true; JUEGO.audio.sonar('romper'); }
     },
     islas(c, t) {
@@ -84,6 +89,10 @@ JUEGO.escenas.intro = (() => {
     entrar() { n = 0; cerrar = null; previo = JUEGO.tiempo; JUEGO.audio.musica('titulo'); mostrar(); },
     salir() { cerrar?.(); cerrar = null; JUEGO.audio.callar(); },
     // el tiempo avanza aquí porque el texto es una ventana y pausa "actualizar"
-    dibujar(c) { t += JUEGO.tiempo - previo; previo = JUEGO.tiempo; cuadros[JUEGO.datos.intro[Math.min(n, JUEGO.datos.intro.length - 1)].dibujo](c, t); }
+    dibujar(c) {
+      t += JUEGO.tiempo - previo; previo = JUEGO.tiempo;
+      const nombre = JUEGO.datos.intro[Math.min(n, JUEGO.datos.intro.length - 1)].dibujo, [centro, ancho] = VERTICAL[nombre] || [320, 640];
+      JUEGO.encuadrar(c, { centro, ancho, suelo: 335, donde: .68 }, () => cuadros[nombre](c, t));
+    }
   };
 })();

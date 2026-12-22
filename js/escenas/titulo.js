@@ -35,6 +35,6 @@ JUEGO.escenas.titulo = (() => {
         el('ul', {}, Array.from({ length: JUEGO.guardado.ESPACIOS }, (_, i) => ficha(i + 1))), JUEGO.menu.opciones()));
     },
     salir() { cerrar(); },
-    dibujar(c) { JUEGO.escenas.intro.cuadros.portada(c, JUEGO.tiempo); }
+    dibujar(c) { JUEGO.encuadrar(c, { centro: 482, ancho: 400, suelo: 330, donde: .43 }, () => JUEGO.escenas.intro.cuadros.portada(c, JUEGO.tiempo)); }
   };
 })();

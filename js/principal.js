@@ -35,17 +35,17 @@
   /* Acomoda todo según la pantalla. Hay tres formatos (ver css/movil.css):
      escritorio  el juego es un rectángulo de 16:9
      acostado    celular horizontal: usa toda la pantalla, con el dibujo en el centro
-     vertical    celular parado: dibujo arriba, texto y botones abajo */
+     vertical    celular parado: usa toda la pantalla, con más cielo y más suelo */
   function ajustar() {
     const W = innerWidth, H = innerHeight;
     const movil = JUEGO.entrada.tactil || Math.min(W, H) < 480;
     const formato = !movil ? 'escritorio' : H > W ? 'vertical' : 'acostado';
-    let ancho = 640, alto = 360, letra, arriba = 0;
+    let ancho = 640, alto = 360, letra;
     JUEGO.vertical = formato === 'vertical';
     if (formato === 'vertical') {
-      letra = JUEGO.limitar(Math.min(W / 26, H / 38), 11, 40); arriba = Math.round(letra * 3.8);
-      // En la isla se acerca la cámara y se aprovecha el alto que dejan los botones
-      if (escena?.vistaAlta) { ancho = 400; alto = Math.round(JUEGO.limitar((H - arriba - letra * 12.5) / W * 400, 260, 520)); }
+      // El dibujo llena toda la pantalla y los controles flotan encima
+      letra = JUEGO.limitar(Math.min(W / 26, H / 38), 11, 40);
+      ancho = 400; alto = Math.round(400 * H / W);
     } else letra = movil ? JUEGO.limitar(Math.min(W / 56, H / 25), 10.5, 30) : JUEGO.limitar(Math.min(W, H * 16 / 9) / 62, 11, 30);
 
     // Acostado: la isla llena toda la pantalla, sin franjas a los lados
@@ -56,7 +56,6 @@
     escenario.dataset.formato = formato;
     escenario.style.width = (movil ? W : dibujoW) + 'px'; escenario.style.height = (movil ? H : dibujoH) + 'px';
     escenario.style.fontSize = letra + 'px';
-    escenario.style.setProperty('--arriba', arriba + 'px'); escenario.style.setProperty('--dibujo', dibujoH + 'px');
     lienzo.style.width = dibujoW + 'px'; lienzo.style.height = dibujoH + 'px';
     if (lienzo.width !== ancho * 2 || lienzo.height !== alto * 2) { lienzo.width = ancho * 2; lienzo.height = alto * 2; }
     JUEGO.ANCHO = ancho; JUEGO.ALTO = alto;

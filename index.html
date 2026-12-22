@@ -21,16 +21,13 @@
     </div>
 
     <div id="tactil" hidden>
-      <div id="cruceta">
-        <button data-accion="arriba" aria-label="Arriba">▲</button>
-        <button data-accion="izq" aria-label="Izquierda">◀</button>
-        <button data-accion="der" aria-label="Derecha">▶</button>
-        <button data-accion="abajo" aria-label="Abajo">▼</button>
+      <div id="cruceta" aria-label="Cruceta para moverse">
+        <span data-dir="arriba"></span><span data-dir="izq"></span><span data-dir="der"></span><span data-dir="abajo"></span>
       </div>
       <div id="tactil-isla"><button data-accion="accion">Usar</button></div>
       <div id="tactil-combate">
-        <button data-accion="ataque2" id="tactil-doble">2/4</button>
-        <button data-accion="ataque1">1/4</button>
+        <button data-accion="ataque2" id="tactil-doble" aria-label="Rayo de dos cuartos"><span class="fraccion"><span>2</span><span>4</span></span></button>
+        <button data-accion="ataque1" aria-label="Rayo de un cuarto"><span class="fraccion"><span>1</span><span>4</span></span></button>
         <button data-accion="saltar">Salto</button>
       </div>
     </div>

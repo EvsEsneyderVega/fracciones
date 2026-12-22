@@ -56,3 +56,41 @@
 .mapa-panel { position: absolute; left: 50%; bottom: 1em; transform: translateX(-50%); width: 46em; max-width: 95%; display: flex; justify-content: space-between; align-items: center; gap: 1.2em; background: var(--papel); border: .18em solid var(--linea); border-radius: .9em; padding: .7em 1.2em .9em; }
 .mapa-panel h2 { font-size: 1.6em; } .mapa-panel .fila { flex-wrap: nowrap; }
 .ventana.media:has(.mosaico) { width: 50em; }
+
+/* Lectura: escribir, parejas y colorear */
+.lectura-mesa { display: flex; justify-content: center; align-items: center; gap: 2.6em; }
+.figura-leer .figura { height: 13em; width: auto; max-width: 100%; max-height: none; } .figura-leer .barra { height: auto; width: 21em; }
+.fraccion-grande { display: grid; justify-items: center; gap: .5em; }
+.raya { width: 6em; border-top: .28em solid var(--linea); border-radius: 1em; }
+.contador { display: flex; align-items: center; gap: .5em; }
+.contador button { width: 2.5em; height: 2.5em; border-radius: 50%; border: .15em solid var(--linea); background: var(--sol); font-size: 1.15em; font-weight: 700; padding: 0; line-height: 1; }
+.contador output { min-width: 1.5em; text-align: center; font-size: 2.6em; font-weight: 700; line-height: 1.1; }
+.parejas { display: grid; gap: 1em; }
+.carta { min-height: 7em; padding: .6em; max-width: 9em; } .parejas .opciones-reto + .opciones-reto .carta { min-height: 4.4em; font-size: 1.15em; }
+.carta .figura { max-height: 6em; } .carta.elegida { background: var(--sol); } .carta.bien { opacity: .75; }
+.tarros { display: grid; gap: .6em; }
+.tarro { display: flex; align-items: center; gap: .6em; background: #fff; border: .16em solid var(--linea); border-radius: .7em; padding: .35em .9em .35em .5em; min-height: 3.2em; font-weight: 700; }
+.tarro .fraccion { margin-left: auto; } .tarro[aria-pressed='true'] { background: var(--papel-2); box-shadow: 0 0 0 .2em var(--sol); }
+.gota-color { width: 1.9em; height: 1.9em; border-radius: 50%; border: .14em solid var(--linea); }
+.taller-juego:nth-last-child(n + 5) ~ *, .taller-juego:first-child:nth-last-child(n + 5) { padding-block: .45em; }
+
+/* Enteros: clasificar, lunas y vaso */
+.clasificar .bandeja { min-height: 5.4em; }
+.tarjeta { width: 4.6em; height: 4.4em; border: .16em solid var(--linea); border-radius: .6em; background: #fff; display: grid; place-items: center; touch-action: none; cursor: grab; padding: 0; font-size: 1em; }
+.tarjeta .fraccion { font-size: 1.35em; } .tarjeta.elegida { background: var(--sol); } .tarjeta.mal { background: #ffd0d2; } .tarjeta.volando { position: relative; z-index: 5; }
+.canastas { display: grid; grid-template-columns: 1fr 1fr; gap: .9em; margin-top: .9em; }
+.canasta { border: .18em solid var(--linea); border-radius: .8em; background: #fff; overflow: hidden; } .canasta:has(.volando) { overflow: visible; }
+.canasta-titulo { width: 100%; border: none; border-bottom: .16em solid var(--linea); padding: .35em; font-weight: 700; min-height: 2.6em; border-radius: .6em .6em 0 0; }
+.canasta.si .canasta-titulo { background: #bfe6b4; } .canasta.no .canasta-titulo { background: #a9dde4; }
+.canasta-dentro { display: flex; flex-wrap: wrap; gap: .5em; justify-content: center; padding: .6em; min-height: 5.8em; }
+.carta { gap: .3em; } .figura.luna > :not(.pintada), .figura.pedazo > :not(.pintada) { fill: #46507a !important; } .figura.pedazo > .pintada { fill: #ffe6a0; }
+.parejas .opciones-reto + .opciones-reto .carta:has(.pedazo) { min-height: 7em; }
+.es-uno { font-weight: 700; white-space: nowrap; font-size: .95em; }
+.vaso { position: relative; width: 9em; height: 14em; border: .24em solid var(--linea); border-top: none; border-radius: 0 0 1.4em 1.4em; background: #fff; }
+.agua { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(#8fe3ee 0 .5em, #4cc9d8 .5em); border-radius: 0 0 1.1em 1.1em; transition: height .3s; }
+.marcas { position: absolute; inset: 0; display: flex; flex-direction: column; } .marcas span { flex: 1; border-top: .1em dashed rgba(43, 33, 64, .45); } .marcas span:first-child { border-top: .22em solid var(--rubi); }
+.tope { position: absolute; top: -.75em; right: -1.1em; font-weight: 700; color: var(--rubi); font-size: 1.2em; }
+.derrama { animation: derrama .5s; } @keyframes derrama { 25% { rotate: -6deg; } 75% { rotate: 6deg; } }
+.jarras { display: grid; gap: .6em; } .rotulo-vaso { font-weight: 700; text-align: center; }
+.jarra { width: 1.7em; height: 1.9em; background: #4cc9d8; border: .14em solid var(--linea); border-radius: .2em .2em .5em .5em; }
+.carta:has(.luna, .pedazo) .figura { max-height: 5.2em; } .carta:has(.luna, .pedazo) { min-height: 0 !important; padding: .4em; }

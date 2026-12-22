@@ -10,6 +10,13 @@ JUEGO.generador = (() => {
     return [...cortes, n].map((c, i) => c - (cortes[i - 1] || 0));
   }
 
+  /* Figura con partes pintadas al azar. Siempre queda al menos una pintada y una sin pintar. */
+  function figuraAzar(nivel, conf) {
+    const d = uno(conf.partes), columnas = { 4: 2, 6: 3, 8: 4, 9: 3, 10: 5, 12: 4 }[d], forma = uno(columnas ? ['circulo', 'barra', 'cuadro'] : ['circulo', 'barra']);
+    const n = entero(1, d - 1), orden = Array.from({ length: d }, (_, i) => i);
+    return { forma, partes: d, columnas: forma === 'cuadro' ? columnas : undefined, pintadas: (nivel === 1 ? orden : revolver(orden)).slice(0, n).sort((a, b) => a - b) };
+  }
+
   const crear = {
     armar(nivel, conf) {
       const d = uno(conf.partes), meta = entero(Math.max(2, d - 3), d), buenas = partir(meta, Math.min(meta, nivel > 1 ? 3 : 2));
@@ -31,6 +38,38 @@ JUEGO.generador = (() => {
       while (fichas.length < 4 && otras.length) fichas.push(otras.pop());
       return { operacion: op.map((p, i) => huecos.includes(i) ? '?' : typeof p === 'number' ? `${p}/${d}` : p), fichas: revolver(fichas).map(n => `${n}/${d}`),
         pregunta: huecos.length > 1 ? `Completa la ${resta ? 'resta' : 'suma'} con las fichas.` : `¿Qué fracción falta en la ${resta ? 'resta' : 'suma'}?` };
+    },
+    escribir(nivel, conf) {
+      const blancas = nivel > 1 && Math.random() < .35, figura = figuraAzar(nivel, conf);
+      return { figura, contar: blancas ? 'blancas' : 'pintadas', pregunta: blancas ? '¿Qué fracción quedó SIN pintar?' : 'Escribe la fracción pintada.' };
+    },
+    parejas(nivel, conf) {
+      const figuras = [], claves = new Set(), cuantas = nivel > 1 ? 4 : 3;
+      while (figuras.length < cuantas) { const f = figuraAzar(nivel, { partes: [2, ...conf.partes, 6] }), k = f.pintadas.length + '/' + f.partes; if (!claves.has(k)) { claves.add(k); figuras.push(f); } }
+      return { figuras, pregunta: 'Une cada figura con su fracción.' };
+    },
+    colorear(nivel, conf) {
+      const f = figuraAzar(nivel, conf), d = f.partes, k = Math.min(nivel, d - 1), colores = revolver(['rojo', 'azul', 'amarillo', 'verde']).slice(0, k);
+      const cuantos = partir(entero(k, Math.max(k, d - 1)), k), pedidos = colores.map((color, i) => ({ color, fraccion: `${cuantos[i]}/${d}` }));
+      const partes = pedidos.map(p => `{${p.fraccion}} de ${p.color}`);
+      return { forma: f.forma, partes: d, columnas: f.columnas, pedidos, pregunta: `Pinta ${partes.length > 1 ? partes.slice(0, -1).join(', ') + ' y ' + partes.at(-1) : partes[0]}.` };
+    },
+    clasificar(nivel, conf) {
+      const total = nivel + 3, enteras = entero(2, total - 2), ds = revolver([2, 3, 4, 5, 6, 7, 8, 9, 10].slice(0, 4 + nivel * 2));
+      const tarjetas = ds.slice(0, enteras).map(d => `${d}/${d}`), usadas = new Set(tarjetas);
+      while (tarjetas.length < total) { const d = uno(ds), n = nivel > 1 && d > 2 ? entero(d - 2, d - 1) : entero(1, d - 1), f = `${n}/${d}`; if (!usadas.has(f)) { usadas.add(f); tarjetas.push(f); } }
+      return { tarjetas: revolver(tarjetas), pregunta: '¿Cuáles son 1 entero y cuáles no llegan?' };
+    },
+    lunas(nivel, conf) {
+      const lunas = new Map(), ds = [2, ...conf.partes, 6];       // cada luna con un valor distinto
+      while (lunas.size < (nivel > 1 ? 4 : 3)) { const d = uno(ds), n = entero(1, d - 1); if (!lunas.has((n / d).toFixed(4))) lunas.set((n / d).toFixed(4), `${n}/${d}`); }
+      return { lunas: [...lunas.values()], pregunta: 'Une cada luna con el pedazo que le falta para ser 1.' };
+    },
+    vaso(nivel, conf) {
+      let d, a, b, usos, suma;
+      do { d = uno(conf.partes); a = entero(1, 2); b = entero(a + 1, a + 2); usos = entero(2, nivel + 1); suma = Array.from({ length: usos }, () => uno([a, b])).reduce((x, y) => x + y, 0); } while (suma > d || b >= d);
+      const exacto = nivel > 1;
+      return { inicio: `${d - suma}/${d}`, jarras: [`${a}/${d}`, `${b}/${d}`], usos: exacto ? usos : undefined, pregunta: exacto ? `Llena el vaso hasta 1 con exactamente ${usos} jarras.` : 'Llena el vaso justo hasta 1.' };
     },
     mosaico(nivel, conf) {
       const [W, H, k] = uno(conf.tablas), dueno = Array(W * H).fill(-1);

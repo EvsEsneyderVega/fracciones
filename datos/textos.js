@@ -66,7 +66,9 @@ JUEGO.datos.textos = {
   tutorialCombate: [
     'Mira la barra del enemigo: su vida es una fracción.',
     'Tu rayo simple quita {1/4}. Necesitas dejarlo justo en 0.',
-    'Cada disparo gasta 1 chispa. Las chispas vuelven solas. ¡Salta para esquivar!' ],
+    'Cada disparo gasta 1 chispa. Las chispas vuelven solas. ¡Salta para esquivar!',
+    'Después de cada golpe se cubre con un escudo. Espera a que desaparezca para volver a disparar.',
+    'Algunos enemigos se marean después de atacar. ¡Aprovecha ese momento!' ],
   tutorialDoble: [
     '¡Ahora tienes dos rayos! El simple quita {1/4} y el doble quita {2/4}.',
     'Los dos gastan 1 chispa. Piensa cuál te conviene.',
@@ -75,6 +77,8 @@ JUEGO.datos.textos = {
   puenteRoto: 'El puente está roto. Quizá el altar del río pueda arreglarlo.',
   puenteListo: '¡El puente está arreglado!',
   derrota: 'Te quedaste sin corazones. Numa te llevó a la fogata para descansar.',
+  escudo: 'Tiene escudo: espera un momento.',
+  consejoDificultad: 'Este rival es duro. Si quieres, puedes cambiar la dificultad en el menú.',
   final: [
     '¿Quién se atreve a tocar MI fragmento?',
     'Juntaste uno solo. ¡Todavía faltan siete! Nunca volverás a tener la Joya Entera.' ]

@@ -4,9 +4,13 @@ JUEGO.color = {
   linea: '#2b2140', agua: '#23808f', agua2: '#3a9fab', espuma: '#c9f0ea',
   arena: '#f2dca4', arena2: '#e3c684', pasto: '#79b851', pasto2: '#66a344',
   camino: '#e6c98d', camino2: '#d3b06f', hoja: '#2f7a4d', hoja2: '#46975c', tronco: '#8a5a3a',
-  roca: '#75698c', roca2: '#94889f', roca3: '#574c70', piso: '#b3a8bd', piso2: '#a196ae',
+  roca: '#75698c', roca2: '#94889f', roca3: '#574c70', piso: '#b3a8bd', piso2: '#a196ae', techo: '#d95d5d',
   joya: ['#ff5d73', '#ff8f5a', '#ffc845', '#7ed36b', '#33bfa6', '#4cc9f0', '#6f7cf0', '#c26be8']
 };
+
+/* Cada isla puede cambiar estos colores (ver "colores" en datos/isla2.js) */
+JUEGO.colorBase = { ...JUEGO.color };
+JUEGO.usarColores = propios => Object.assign(JUEGO.color, JUEGO.colorBase, propios);
 
 JUEGO.dibujo = (() => {
   const C = JUEGO.color, TAU = Math.PI * 2;
@@ -55,6 +59,10 @@ JUEGO.dibujo = (() => {
       if (!vecino(-1, 0)) c.fillRect(x, y, e, 32.5);
       if (!vecino(1, 0)) c.fillRect(x + 32 - e, y, e, 32.5);
     }
+    else if (t === 'h') {
+      c.fillStyle = '#a9dcf0'; c.fillRect(x, y, 32.5, 32.5); c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 1.6; c.lineCap = 'round';
+      const m = 5 + r(1) * 14; c.beginPath(); c.moveTo(x + m, y + 6 + r(2) * 8); c.lineTo(x + m - 5, y + 14 + r(2) * 8); if (r(3) > .5) { c.moveTo(x + m + 8, y + 13); c.lineTo(x + m, y + 27); } c.stroke();
+    }
     else if (t === ',') plano(C.arena, C.arena2);
     else if (t === '-') plano(C.camino, C.camino2);
     else if (t === 'p') {
@@ -63,7 +71,7 @@ JUEGO.dibujo = (() => {
       if (r(4) > .8) { c.beginPath(); c.moveTo(x + 6, y + 8); c.lineTo(x + 14, y + 15); c.lineTo(x + 12, y + 24); c.stroke(); }
     }
     else plano(C.pasto, C.pasto2);
-    if (t === ',' || t === '-') {        // el pasto se asoma sobre la arena y el camino
+    if (t === ',' || t === '-' || t === 'h') {        // el pasto se asoma sobre la arena y el camino
       c.fillStyle = C.pasto; c.beginPath();
       for (let i = 0; i < 4; i++) {
         const k = 4 + i * 8, m = 2.5 + r(i + 20) * 3.5;
@@ -74,6 +82,7 @@ JUEGO.dibujo = (() => {
       }
       c.fill();
     }
+    if (t === 'u') { const k = C.joya[Math.floor(r(5) * 8)]; elipse(c, x + 15, y + 17, 11, 7, k, C.linea, 1.2); elipse(c, x + 26, y + 11, 3, 2, k, C.linea, 1); elipse(c, x + 12, y + 15, 4, 1.6, 'rgba(255,255,255,.5)', null); }
     if (t === 'f') for (let i = 0; i < 3; i++) {
       const a = x + 7 + i * 9, b = y + 9 + r(i) * 14;
       elipse(c, a, b, 3.4, 3.4, ['#ff8fa3', '#fff4d9', '#c26be8'][i], C.linea, 1); elipse(c, a, b, 1.2, 1.2, C.joya[2], null);
@@ -99,6 +108,11 @@ JUEGO.dibujo = (() => {
   /* ---------- Cosas con altura: x, y es el punto donde tocan el suelo ---------- */
   const cosas = {
     T(c, x, y, a = 0) {
+      if (C.pino) {                    // pino nevado
+        sombra(c, x, y - 2, 14); caja(c, x - 3, y - 10, 6, 9, 1, C.tronco);
+        for (let i = 0; i < 3; i++) { const w = 16 - i * 4, q = y - 8 - i * 10, d = a * i; poli(c, [[x - w + d, q], [x + w + d, q], [x + d * 1.4, q - 18]], C.hoja, C.linea, 1.5); poli(c, [[x - w * .42 + d, q - 10], [x + w * .42 + d, q - 10], [x + d * 1.4, q - 17]], C.hoja2, null); }
+        return;
+      }
       sombra(c, x, y - 2, 15); caja(c, x - 3.5, y - 14, 7, 13, 2, C.tronco);
       elipse(c, x, y - 25, 16, 15, C.hoja); elipse(c, x - 4 + a * 2, y - 30, 8, 6, C.hoja2, null);
     },
@@ -111,7 +125,7 @@ JUEGO.dibujo = (() => {
     H(c, x, y) {                       // casa: x, y es la esquina de arriba a la izquierda
       caja(c, x + 6, y + 18, 84, 46, 2, '#fff0cf'); caja(c, x + 38, y + 36, 20, 28, 9, C.tronco);
       caja(c, x + 14, y + 36, 15, 13, 2, '#8ed4dd'); caja(c, x + 67, y + 36, 15, 13, 2, '#8ed4dd');
-      poli(c, [[x - 1, y + 25], [x + 15, y - 14], [x + 81, y - 14], [x + 97, y + 25]], '#d95d5d');
+      poli(c, [[x - 1, y + 25], [x + 15, y - 14], [x + 81, y - 14], [x + 97, y + 25]], C.techo);
       c.strokeStyle = 'rgba(43,33,64,.28)'; c.lineWidth = 1.4;
       for (let i = 1; i < 3; i++) { c.beginPath(); c.moveTo(x + 15 - i * 5, y - 14 + i * 13); c.lineTo(x + 81 + i * 5, y - 14 + i * 13); c.stroke(); }
     },
@@ -121,6 +135,20 @@ JUEGO.dibujo = (() => {
       c.beginPath(); c.moveTo(x - 9, y - 7); c.quadraticCurveTo(x - 9, y - 19, x + h, y - 32 - h); c.quadraticCurveTo(x + 11, y - 17, x + 9, y - 7); c.closePath(); forma(c, '#ff8f5a'); elipse(c, x, y - 11, 4, 6, '#ffe07a', null);
     },
     letrero(c, x, y) { sombra(c, x, y - 1, 10); caja(c, x - 2.5, y - 16, 5, 16, 1, C.tronco); caja(c, x - 14, y - 31, 28, 17, 2, '#c99358'); c.strokeStyle = C.linea; c.lineWidth = 1.4; c.beginPath(); c.moveTo(x - 9, y - 25); c.lineTo(x + 9, y - 25); c.moveTo(x - 9, y - 20); c.lineTo(x + 5, y - 20); c.stroke(); },
+    mural(c, x, y, t, listo) {         // gris: cerrado. Con colores: arco abierto por donde se pasa
+      if (!listo) {
+        sombra(c, x, y - 1, 17); caja(c, x - 17, y - 48, 34, 47, 2, C.tronco); caja(c, x - 13, y - 44, 26, 36, 1, '#c9c4d0');
+        c.strokeStyle = '#8f8a99'; c.lineWidth = 1.2; c.beginPath(); for (let i = 1; i < 3; i++) { c.moveTo(x - 13 + i * 8.7, y - 44); c.lineTo(x - 13 + i * 8.7, y - 8); c.moveTo(x - 13, y - 44 + i * 12); c.lineTo(x + 13, y - 44 + i * 12); } c.stroke();
+        texto(c, '?', x, y - 26 + Math.sin(t * 3) * 1.5, { tam: 17 });
+      } else { for (const k of [-17, 12]) caja(c, x + k, y - 48, 5, 47, 1, C.tronco); for (let i = 0; i < 6; i++) caja(c, x - 17 + i * 5.7, y - 54, 5.7, 9, 1, C.joya[i], C.linea, 1); }
+    },
+    luna(c, x, y, t, listo) {          // puerta de piedra con una luna incompleta
+      const arco = () => { c.beginPath(); c.moveTo(x - 17, y - 1); c.lineTo(x - 17, y - 36); c.arc(x, y - 36, 17, Math.PI, 0); c.lineTo(x + 17, y - 1); };
+      if (!listo) { sombra(c, x, y - 1, 18); arco(); c.closePath(); forma(c, C.roca2, C.linea, 2); }
+      else { arco(); c.strokeStyle = C.linea; c.lineWidth = 7; c.stroke(); arco(); c.strokeStyle = C.roca2; c.lineWidth = 4; c.stroke(); }
+      const q = y - (listo ? 54 : 30), r = listo ? 7 : 10.5; elipse(c, x, q, r, r, '#46507a', C.linea, 1.6);
+      c.beginPath(); c.moveTo(x, q); c.arc(x, q, r, -Math.PI / 2, listo ? Math.PI * 1.5 : Math.PI + Math.sin(t * 2) * .08); c.closePath(); forma(c, '#ffe6a0', C.linea, 1.4);
+    },
     taller(c, x, y) {                  // mesa de trabajo con toldo y un círculo partido
       sombra(c, x, y - 1, 20); for (const k of [-16, 13]) caja(c, x + k, y - 44, 3.5, 44, 1, C.tronco, C.linea, 1.3);
       caja(c, x - 18, y - 17, 36, 7, 2, '#c99358'); caja(c, x - 14, y - 10, 28, 8, 1, C.tronco);

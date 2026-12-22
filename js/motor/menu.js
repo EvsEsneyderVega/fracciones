@@ -6,6 +6,14 @@ JUEGO.menu = (() => {
     const pintar = () => { const s = JUEGO.audio.ajustes[clave]; b.setAttribute('aria-checked', s); b.replaceChildren(el('span', {}, texto), el('strong', {}, s ? 'Sí' : 'No')); };
     pintar(); return b;
   };
+  /* Cambia entre fácil, normal y difícil. Vale desde el próximo combate. */
+  const dificultad = () => {
+    const D = JUEGO.datos.dificultad, ids = Object.keys(D), b = el('button', { class: 'interruptor', type: 'button', onclick: () => {
+      JUEGO.partida.dificultad = ids[(ids.indexOf(JUEGO.dificultad()) + 1) % ids.length]; JUEGO.guardado.guardar(false); pintar(); JUEGO.audio.sonar('boton');
+    } });
+    const pintar = () => b.replaceChildren(el('span', {}, 'Dificultad'), el('strong', {}, D[JUEGO.dificultad()].nombre));
+    pintar(); return b;
+  };
   const opciones = () => el('div', { class: 'opciones' }, interruptor('musica', 'Música'), interruptor('efectos', 'Efectos'), interruptor('voz', 'Leer en voz alta'));
   const controles = () => el('dl', { class: 'controles' },
     ...[['Moverse', 'Flechas o WASD'], ['Hablar, abrir, usar', 'Espacio, Enter o E'], ['Saltar (combate)', 'Espacio, ↑ o W'], ['Rayo simple / doble', 'Z / X, o J / K'], ['Mochila', 'I']]
@@ -28,7 +36,7 @@ JUEGO.menu = (() => {
         puedeCompleta() && boton('Pantalla completa', () => { completa(); cerrar(); }, 'suave'),
         boton('Guardar en archivo', () => JUEGO.guardado.exportar(), 'suave'),
         boton('Ir al título', () => { JUEGO.guardado.guardar(false); JUEGO.ui.cerrarTodo(); JUEGO.ir('titulo'); }, 'suave')),
-      el('div', { class: 'columna' }, opciones(), controles())), { clase: 'media' });
+      el('div', { class: 'columna' }, !huir && dificultad(), opciones(), controles())), { clase: 'media' });
   }
   return { pausa, opciones, completa };
 })();

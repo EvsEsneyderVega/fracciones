@@ -18,6 +18,22 @@ JUEGO.datos.objetos = {
     nombre: 'Martillo de piedra', icono: 'martillo', color: '#8f88a8',
     descripcion: 'Rompe las rocas que tapan el camino. Acércate a una y presiona Espacio.'
   },
+  pincel: {
+    nombre: 'Pincel mágico', icono: 'pincel', color: '#ff5d73',
+    descripcion: 'Devuelve el color a los murales grises. Acércate a uno y pinta la fracción que pide.'
+  },
+  paleta: {
+    nombre: 'Paleta de colores', icono: 'paleta', color: '#e0a868',
+    descripcion: 'Permite pintar con varios colores a la vez. Abre el mural de la galería.'
+  },
+  cristalPartes: {
+    nombre: 'Cristal de partes', icono: 'cristal', color: '#4cc9f0',
+    descripcion: 'Tus rayos se parten igual que el enemigo: el simple vale 1 de sus partes y el doble vale 2.'
+  },
+  farol: {
+    nombre: 'Farol', icono: 'farol', color: '#ffc845',
+    descripcion: 'Alumbra los lugares oscuros. Con él puedes entrar a la cueva del norte.'
+  },
   mediaManzana: {
     nombre: 'Media manzana', icono: 'manzana', color: '#e5484d',
     descripcion: '{1/2} manzana. Con dos mitades formas 1 entera y recuperas 1 corazón.',
@@ -29,6 +45,7 @@ JUEGO.datos.objetos = {
 JUEGO.datos.inicio = {
   isla: 'isla1',
   corazones: 3,
+  dificultad: 'normal',          // facil, normal o dificil
   inventario: { rayoSimple: 1 }
 };
 

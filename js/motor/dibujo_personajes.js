@@ -7,7 +7,13 @@ Object.assign(JUEGO.dibujo, (() => {
     nilo: { piel: '#e0a878', pelo: '#7a3f22', ropa: '#2b8a8a', bufanda: '#ffc845' },
     numa: { piel: '#a86f4a', pelo: '#f3ecf7', ropa: '#a34a8f', bufanda: '#ffc845', largo: true, baston: true },
     tino: { piel: '#e8b48c', pelo: '#c25a2b', ropa: '#4f7f52', bufanda: '#f2dca4' },
-    lia:  { piel: '#d79a6b', pelo: '#241a38', ropa: '#ff8f5a', bufanda: '#fff4d9', largo: true, bajita: true }
+    lia:  { piel: '#d79a6b', pelo: '#241a38', ropa: '#ff8f5a', bufanda: '#fff4d9', largo: true, bajita: true },
+    acuarela: { piel: '#e8b48c', pelo: '#4c8ff0', ropa: '#fff4d9', bufanda: '#ff5d73', largo: true },
+    oleo: { piel: '#8a5a3f', pelo: '#e9e2f2', ropa: '#2f7a4d', bufanda: '#ff8f5a' },
+    tiza: { piel: '#f0c49c', pelo: '#e8c25a', ropa: '#c26be8', bufanda: '#fff', bajita: true },
+    nieves: { piel: '#f0cdb0', pelo: '#dfe8f5', ropa: '#2c6c9c', bufanda: '#ffc845', largo: true },
+    tempano: { piel: '#c98a5e', pelo: '#4a3550', ropa: '#c23350', bufanda: '#fff4d9' },
+    copito: { piel: '#8a5a3f', pelo: '#2a1c33', ropa: '#4cc9d8', bufanda: '#ff5d73', bajita: true }
   };
 
   /* dir: abajo, arriba, izq, der. andar: 0 quieto, o un número que crece al caminar. */
@@ -55,6 +61,51 @@ Object.assign(JUEGO.dibujo, (() => {
       const pts = []; for (let i = 0; i <= 16; i++) { const g = Math.PI + i / 16 * Math.PI, r = i % 2 ? 29 : 19; pts.push([4 + Math.cos(g) * r, -5 + Math.sin(g) * r * .98]); } poli(c, pts, C.roca2, C.linea, 2);
       c.beginPath(); c.moveTo(12, -3); c.quadraticCurveTo(8, -20, -8, -20); c.quadraticCurveTo(-18, -16, -25, -7); c.quadraticCurveTo(-22, -2, 12, -3); forma(c, col, C.linea, 2);
       elipse(c, -25, -8, 3, 3, C.linea, null); ojos(c, -10, -13, .75); cejas(c, -10, -17, .75);
+    },
+    mancha(c, t, col) {
+      const s = Math.sin(t * 5) * 1.6, p = [];
+      for (let i = 0; i < 18; i++) { const g = i / 18 * D.TAU, r = (i % 2 ? 19 : 14) + Math.sin(t * 4 + i * 2) * 1.4; p.push([Math.cos(g) * r * 1.1, -16 - s + Math.sin(g) * r * .85]); }
+      poli(c, p, col, C.linea, 2); elipse(c, 19, -35 + s, 3, 3, col, C.linea, 1.4); elipse(c, -20, -31 - s, 2.2, 2.2, col, C.linea, 1.4); elipse(c, 8, -23, 4, 2.6, 'rgba(255,255,255,.5)', null); ojos(c, -2, -16); cejas(c, -2, -21);
+    },
+    marco(c, t, col) {
+      const g = Math.sin(t * 3) * .08; c.save(); c.translate(0, -20); c.rotate(g);
+      caja(c, -20, -21, 40, 40, 3, col, C.linea, 2.2); caja(c, -14, -15, 28, 28, 1, '#fff4d9', C.linea, 1.6);
+      c.save(); c.beginPath(); c.rect(-13, -14, 26, 26); c.clip(); c.fillStyle = '#8ed4dd'; c.fillRect(-14, -15, 28, 28); c.fillStyle = '#7ed36b'; c.beginPath(); c.arc(4, 20, 18, 0, D.TAU); c.fill(); c.restore();
+      ojos(c, 0, -3, .95); cejas(c, 0, -8, .95); c.beginPath(); c.moveTo(-5, 7); c.lineTo(-2, 4); c.lineTo(1, 7); c.lineTo(4, 4); c.strokeStyle = C.linea; c.lineWidth = 1.8; c.stroke(); c.restore();
+    },
+    pincel(c, t, col) {
+      const g = Math.sin(t * 9) * .06; c.save(); c.rotate(g);
+      caja(c, -4, -62, 8, 30, 4, '#e0a868', C.linea, 2); caja(c, -8, -36, 16, 9, 1, '#c9c4d0', C.linea, 2);
+      c.beginPath(); c.moveTo(-9, -27); c.quadraticCurveTo(-20, -8, -9, 0); c.lineTo(9, 0); c.quadraticCurveTo(20, -8, 9, -27); c.closePath(); forma(c, col, C.linea, 2); ojos(c, -2, -14, .8); cejas(c, -2, -19, .8); c.restore();
+    },
+    muneco(c, t, col) {               // le falta un pedazo de la panza
+      const s = Math.sin(t * 4) * 1.2; elipse(c, 0, -13, 17, 14, col, C.linea, 2); poli(c, [[4, -20], [8, -15], [5, -10], [11, -6], [8, -1], [16, -4], [18.5, -13], [15, -21]], '#7f97b8', C.linea, 1.6);
+      c.strokeStyle = '#6b5570'; c.lineWidth = 3; c.lineCap = 'round'; c.beginPath(); c.moveTo(-12, -28); c.lineTo(-24, -36 + s); c.moveTo(12, -28); c.lineTo(23, -34 - s); c.stroke();
+      elipse(c, 0, -36 + s * .5, 12, 11, col, C.linea, 2); caja(c, -11, -29 + s * .5, 22, 5, 2, '#c23350', C.linea, 1.4); poli(c, [[-5, -36 + s * .5], [-19, -33 + s * .5], [-5, -32 + s * .5]], '#ff8f5a', C.linea, 1.4); ojos(c, 0, -40 + s * .5, .7); cejas(c, 0, -44 + s * .5, .7);
+      caja(c, -9, -59 + s * .5, 18, 12, 1, C.linea, null); caja(c, -14, -49 + s * .5, 28, 4, 1, C.linea, null);
+    },
+    copo(c, t, col) {
+      c.save(); c.translate(0, -20); c.rotate(t * .8);
+      for (let i = 0; i < 6; i++) { if (i === 1) continue; c.save(); c.rotate(i * D.TAU / 6); caja(c, -3, -25, 6, 24, 2, col, C.linea, 1.8); poli(c, [[0, -13], [-8, -21], [-5, -23], [0, -18], [5, -23], [8, -21]], col, C.linea, 1.4); c.restore(); }
+      c.restore(); elipse(c, 0, -20, 12, 12, '#f4fbff', C.linea, 2); ojos(c, 0, -20, .85); cejas(c, 0, -25, .85);
+    },
+    sombra(c, t, col) {
+      const p = [[-16, 0]]; for (let i = 0; i <= 6; i++) p.push([-16 + i * 5.3, (i % 2 ? -6 : 0) + Math.sin(t * 5 + i) * 1.5]); p.push([17, -26], [10, -42], [-1, -47], [-12, -42], [-17, -26]);
+      poli(c, p, col, C.linea, 2); elipse(c, 2, -15, 7, 7, '#d8d2f5', C.linea, 1.6); ojos(c, -2, -31, 1.05); cejas(c, -2, -37, 1.05);
+    },
+    eclipse(c, t, col) {               // una luna grande a la que le falta un pedazo
+      c.save(); c.translate(0, -44); c.rotate(Math.sin(t * 1.6) * .08); elipse(c, 0, 0, 42, 42, '#3b3f6b', C.linea, 2.6);
+      // luna con el borde de atrás roto en picos, y tres pedazos sueltos flotando
+      c.beginPath(); c.arc(0, 0, 42, Math.PI * .42, Math.PI * 1.5); [[8, -30], [1, -20], [14, -10], [6, 2], [18, 10], [9, 20], [16, 30]].forEach(q => c.lineTo(...q)); c.closePath(); forma(c, col, C.linea, 2.6);
+      [[36, -34, 8], [50, -8, 6], [42, 22, 7]].forEach(([x, y, r], i) => { const q = y + Math.sin(t * 2 + i * 2) * 4; poli(c, [[x - r, q + r * .6], [x, q - r], [x + r, q + r * .4], [x + r * .2, q + r]], col, C.linea, 1.8); });
+      elipse(c, -24, 18, 6, 5, '#e8c56a', C.linea, 1.4); elipse(c, -8, 30, 4, 3.4, '#e8c56a', C.linea, 1.2); elipse(c, -30, -12, 3.6, 3, '#e8c56a', C.linea, 1.2);
+      ojos(c, -12, -8, 1.8); cejas(c, -12, -18, 1.8); c.beginPath(); c.arc(-14, 20, 9, Math.PI * 1.15, Math.PI * 1.85); c.strokeStyle = C.linea; c.lineWidth = 2.6; c.stroke(); c.restore();
+    },
+    borron(c, t, col) {
+      const p = []; for (let i = 0; i <= 14; i++) { const g = Math.PI + i / 14 * Math.PI, r = i % 2 ? 50 : 42; p.push([Math.cos(g) * r, -2 + Math.sin(g) * (r + 34 + Math.sin(t * 3 + i) * 3)]); }
+      poli(c, p, col, C.linea, 2.6);
+      [[-24, -20, 0], [20, -28, 1], [2, -10, 2], [-8, -70, 5]].forEach(([x, y, k]) => elipse(c, x, y + Math.sin(t * 2 + k) * 2, 7, 5, C.joya[k], C.linea, 1.4));
+      ojos(c, -4, -50, 1.9); cejas(c, -4, -60, 1.9); c.beginPath(); c.moveTo(-20, -32); for (let i = 1; i < 7; i++) c.lineTo(-20 + i * 5.4, -32 + (i % 2 ? 5 : 0)); c.strokeStyle = '#fff4d9'; c.lineWidth = 2.4; c.stroke();
     },
     golem(c, t, col) {
       const s = Math.sin(t * 2.4) * 1.6;

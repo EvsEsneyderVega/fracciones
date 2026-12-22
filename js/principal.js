@@ -12,6 +12,7 @@
     escenario.dataset.escena = nombre;
     hud.hidden = !escena.hud;
     tactil.hidden = !(escena.hud && JUEGO.entrada.tactil);
+    JUEGO.usarColores(escena.hud ? JUEGO.datos.islas[JUEGO.partida.isla].colores : null);
     ajustar(); escena.entrar(datos || {});
   };
 

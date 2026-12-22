@@ -20,5 +20,39 @@ JUEGO.datos.llaves = {
     nombre: 'Llave de oro', color: '#dc9f1d', brillo: '#ffe07a',
     piezas: { oro1: '1/4', oro2: '2/4', oro3: '1/4' },
     intrusas: ['1/3']
+  },
+
+  /* Isla 2 */
+  cobre: {
+    nombre: 'Llave de cobre', color: '#2f9c8a', brillo: '#8fdccb',
+    piezas: { cobre1: '2/5', cobre2: '3/5' },
+    intrusas: ['4/5']
+  },
+  plata: {
+    nombre: 'Llave de plata', color: '#8a93b5', brillo: '#dde3f5',
+    piezas: { plata1: '1/6', plata2: '2/6', plata3: '3/6' },
+    intrusas: ['1/4']
+  },
+  cristal: {
+    nombre: 'Llave de cristal', color: '#c26be8', brillo: '#efc4ff',
+    piezas: { cristal1: '3/8', cristal2: '1/8', cristal3: '4/8' },
+    intrusas: ['6/8']
+  },
+
+  /* Isla 3 */
+  hielo: {
+    nombre: 'Llave de hielo', color: '#4aa9d6', brillo: '#c8f0ff',
+    piezas: { hielo1: '1/5', hielo2: '4/5' },
+    intrusas: ['3/5']
+  },
+  acero: {
+    nombre: 'Llave de acero', color: '#6c7f99', brillo: '#c6d3e4',
+    piezas: { acero1: '2/7', acero2: '2/7', acero3: '3/7' },
+    intrusas: ['1/7']
+  },
+  lunar: {
+    nombre: 'Llave lunar', color: '#7a6fd0', brillo: '#fff0b8',
+    piezas: { lunar1: '2/9', lunar2: '3/9', lunar3: '4/9' },
+    intrusas: ['8/9']
   }
 };

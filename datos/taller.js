@@ -18,7 +18,14 @@ JUEGO.datos.taller = {
     { partes: [5, 6],     tablas: [[4, 2, 3], [3, 3, 3]] },
     { partes: [6, 8, 10], tablas: [[4, 3, 4], [5, 2, 4]] }
   ],
+  juegosIniciales: ['sumas', 'restas', 'completa', 'mosaico'],     // si el taller del mapa no dice cuáles
   juegos: {
+    leer:     { nombre: 'Leer',      tipo: 'escribir',  texto: 'Mira la figura y escribe su fracción.' },
+    parejas:  { nombre: 'Parejas',   tipo: 'parejas',   texto: 'Une cada figura con su fracción.' },
+    colorear: { nombre: 'Colorear',  tipo: 'colorear',  texto: 'Pinta las fracciones que te piden.' },
+    clasificar: { nombre: '¿Es entero?', tipo: 'clasificar', texto: 'Separa las que son 1 entero.' },
+    lunas:    { nombre: 'Lunas',     tipo: 'lunas',      texto: 'Encuentra el pedazo que falta para 1.' },
+    vaso:     { nombre: 'Vasos',     tipo: 'vaso',       texto: 'Llena el vaso justo hasta 1.' },
     sumas:    { nombre: 'Sumas',     tipo: 'armar',     texto: 'Junta piezas hasta llegar a la fracción.' },
     restas:   { nombre: 'Restas',    tipo: 'quitar',    texto: 'Quita piezas hasta dejar la fracción.' },
     completa: { nombre: 'Completar', tipo: 'completar', texto: 'Descubre qué fracciones faltan.' },

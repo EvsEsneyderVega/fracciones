@@ -75,6 +75,7 @@ JUEGO.guardado = (() => {
   }
 
   /* Ayudas para consultar y marcar lo que ya pasó */
+  JUEGO.dificultad = () => JUEGO.partida.dificultad in JUEGO.datos.dificultad ? JUEGO.partida.dificultad : JUEGO.datos.inicio.dificultad;
   JUEGO.avance = (isla = JUEGO.partida.isla) => (JUEGO.partida.islas[isla] ??= { hechos: {}, pos: null });
   const donde = id => id.startsWith('tutorial:') ? JUEGO.partida.hechos : JUEGO.avance().hechos;
   JUEGO.hecho = id => !!donde(id)[id];

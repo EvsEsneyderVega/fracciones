@@ -10,6 +10,10 @@
    cortar          partes: en cuántas partes iguales hay que cortar
    pintar          forma, partes, y objetivo: '2/4'
 
+   También hay rompecabezas: armar, quitar, completar y mosaico.
+   Se explican en js/escenas/rompecabezas.js y no necesitan "ayuda":
+   el juego explica el error con la operación que hizo el niño.
+
    "ayuda" se muestra cuando la respuesta no es correcta.
    ============================================================ */
 Object.assign(JUEGO.datos.retos, {
@@ -47,5 +51,11 @@ Object.assign(JUEGO.datos.retos, {
     tipo: 'elegirFraccion', pregunta: '¿Cuál de estas fracciones forma 1 entero?',
     figura: { forma: 'circulo', partes: 3, pintadas: 3 }, opciones: ['1/3', '2/3', '3/3'], correcta: '3/3',
     ayuda: 'Hay 1 entero cuando tienes TODAS las partes.'
-  }
+  },
+
+  /* ---------- Rompecabezas ---------- */
+  mosaico1: { tipo: 'mosaico', ancho: 3, alto: 2, piezas: [['XX', 'X.'], ['.X', 'XX']], pregunta: 'Encaja las piezas hasta llenar la tabla.' },
+  armar1: { tipo: 'armar', objetivo: '3/4', piezas: ['1/4', '2/4', '2/4'], pregunta: 'Junta piezas hasta llegar a {3/4}.' },
+  quitar1: { tipo: 'quitar', piezas: ['1/4', '2/4', '1/4'], dejar: '2/4', pregunta: 'Tienes {4/4}. Quita piezas hasta que queden {2/4}.' },
+  completar1: { tipo: 'completar', operacion: ['1/4', '+', '?', '=', '3/4'], fichas: ['1/4', '2/4', '3/4'], pregunta: '¿Qué fracción falta en la suma?' }
 });

@@ -2,8 +2,8 @@
 JUEGO.escenas.isla = (() => {
   const D = JUEGO.dibujo, TAM = 32, VELOCIDAD = 125;
   const TERRENO = '~,.-fTP#pCHBR';
-  let isla, ancho, alto, suelo, solido, cosas, heroe, cam, cerca, dormidos = {};
-  const PALABRAS = { personaje: 'Hablar', letrero: 'Leer', cofre: 'Abrir', fogata: 'Descansar', R: 'Romper' };
+  let isla, ancho, alto, suelo, solido, cosas, heroe, cam, cerca, dormidos = {}, deIsla = null;
+  const PALABRAS = { personaje: 'Hablar', letrero: 'Leer', cofre: 'Abrir', fogata: 'Descansar', R: 'Romper', barco: 'Navegar', taller: 'Practicar' };
   const objetivo = document.getElementById('objetivo'), botonUsar = document.querySelector('#tactil-isla button');
 
   /* Lee las letras del mapa y prepara todo */
@@ -52,7 +52,8 @@ JUEGO.escenas.isla = (() => {
       const p = JUEGO.partida, lleno = p.vida >= p.corazones; p.vida = p.corazones; JUEGO.guardado.guardar(false);
       JUEGO.audio.sonar('bien'); JUEGO.ui.dialogo('Fogata', [lleno ? 'El calor te hace sentir bien. Tu avance quedó guardado.' : 'Descansaste. Recuperaste todos tus corazones y tu avance quedó guardado.']);
     },
-    barco() { JUEGO.ui.dialogo('Tu barco', [JUEGO.hecho('cofre:Z') ? 'El barco está listo. Muy pronto podrás navegar a la segunda isla.' : 'No puedes irte sin el fragmento de la Joya.']); },
+barco() { JUEGO.ir('mapa'); },
+    taller() { JUEGO.taller.abrir(); },
     altar(e) {
       if (JUEGO.hecho('altar:' + e.id)) return JUEGO.ui.aviso('Este altar ya está completo.');
       JUEGO.retos.abrir(e.retos, () => {
@@ -60,7 +61,7 @@ JUEGO.escenas.isla = (() => {
         if (e.arregla) { JUEGO.marcar(e.arregla); cargar(); }
         JUEGO.ui.dialogo('Altar completo', [e.arregla ? JUEGO.datos.textos.puenteListo : JUEGO.inventario.dar(e.recompensa)]);
         JUEGO.guardado.guardar(false); refrescarObjetivo();
-      });
+      }, { titulo: 'Altar de fracciones' });
     },
     cofre(e) {
       if (JUEGO.hecho('cofre:' + e.id)) return JUEGO.ui.aviso('Este cofre ya está abierto.');
@@ -94,17 +95,18 @@ JUEGO.escenas.isla = (() => {
     }
     return mejor;
   }
-  function guardarPos() { JUEGO.partida.pos = { x: Math.round(heroe.x), y: Math.round(heroe.y) }; }
+  function guardarPos() { JUEGO.avance().pos = { x: Math.round(heroe.x), y: Math.round(heroe.y) }; }
 
   return {
     hud: true,
     vistaAlta: true,
     entrar({ enemigo, resultado } = {}) {
+      if (deIsla !== JUEGO.partida.isla) { dormidos = {}; deIsla = JUEGO.partida.isla; }
       cargar(); JUEGO.audio.musica(isla.musica);
-      const p = JUEGO.partida;
+      const p = JUEGO.partida, av = JUEGO.avance();
       if (resultado === 'huyo') dormidos[enemigo] = 3.5;
-      if (resultado === 'perdio') { const f = cosas.find(e => e.tipo === 'fogata'); p.pos = { x: f.x, y: f.y + 26 }; p.vida = p.corazones; }
-      const pos = p.pos && libre(p.pos.x, p.pos.y) ? p.pos : isla.inicio;
+      if (resultado === 'perdio') { const f = cosas.find(e => e.tipo === 'fogata'); av.pos = { x: f.x, y: f.y + 26 }; p.vida = p.corazones; }
+      const pos = av.pos && libre(av.pos.x, av.pos.y) ? av.pos : isla.inicio;
       heroe = { x: pos.x, y: pos.y, dir: 'abajo', andar: 0 };
       cam = null; refrescarObjetivo(); guardarPos(); JUEGO.guardado.guardar(false);
       // Tregua si la partida empieza junto a un enemigo
@@ -155,7 +157,7 @@ JUEGO.escenas.isla = (() => {
       const visibles = cosas.filter(e => e.x > cam.x - 110 && e.x < cam.x + W + 40 && e.y > cam.y - 20 && e.y < cam.y + H + 70 && !(e.tipo === 'R' && JUEGO.hecho('rocas')));
       for (const e of [...visibles, { tipo: 'heroe', x: heroe.x, y: heroe.y }].sort((a, b) => a.y - b.y)) pintar(c, e, t);
       if (cerca && !JUEGO.ui.hayCapa()) {
-        const alto = { cofre: 44, altar: 60, barco: 66, R: 40, B: 34 }[cerca.tipo] || 46, y = cerca.y - alto + Math.sin(t * 5) * 2, palabra = PALABRAS[cerca.tipo] || 'Usar';
+        const alto = { cofre: 44, altar: 60, barco: 66, taller: 62, R: 40, B: 34 }[cerca.tipo] || 46, y = cerca.y - alto + Math.sin(t * 5) * 2, palabra = PALABRAS[cerca.tipo] || 'Usar';
         const w = palabra.length * 6.4 + 16; D.caja(c, cerca.x - w / 2, y - 9, w, 18, 9, '#fff4d9', JUEGO.color.linea, 1.8); D.texto(c, palabra, cerca.x, y + .5, { tam: 11, color: JUEGO.color.linea, borde: null });
       }
       c.restore(); D.corazones(c, 22, 22, JUEGO.partida);

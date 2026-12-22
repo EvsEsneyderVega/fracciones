@@ -23,6 +23,8 @@ Los archivos de `datos/` se pueden editar sin saber programar mucho. Cada uno ex
 |---|---|
 | El mapa, y dónde va cada enemigo, altar y cofre | `datos/isla1.js` |
 | Las preguntas de los altares | `datos/retos_tercero.js` |
+| El taller de práctica: niveles, rondas y premio | `datos/taller.js` |
+| El mapa de viaje: nombres y temas de las 8 islas | `datos/mapa.js` |
 | Las piezas de las llaves | `datos/llaves.js` |
 | La vida y la velocidad de los enemigos | `datos/enemigos.js` |
 | Lo que dicen los personajes | `datos/textos.js` |
@@ -34,20 +36,31 @@ Los archivos de `datos/` se pueden editar sin saber programar mucho. Cada uno ex
 | Los colores y botones de las ventanas | `css/base.css` y `css/pantallas.css` |
 | Cómo se acomoda en el celular | `css/movil.css` |
 
-`js/motor/` es la parte común que servirá para todos los juegos. `js/escenas/` tiene cada pantalla: título, intro, isla, combate, retos, cerradura y final.
+`js/motor/` es la parte común que servirá para todos los juegos. `js/escenas/` tiene cada pantalla: título, intro, isla, combate, retos, rompecabezas, taller, cerradura, mapa y final.
 
 ## Agregar un reto
 
 1. En `datos/retos_tercero.js`, copia un reto, cámbiale el nombre y edita la pregunta.
 2. En `datos/isla1.js`, agrega ese nombre a la lista `retos` de un altar.
 
+## Rompecabezas de sumas y restas
+
+Son cuatro tipos de reto y se agregan igual que los demás:
+
+- `armar`: juntar piezas hasta llegar a una fracción (suma).
+- `quitar`: sacar piezas hasta que quede una fracción (resta).
+- `completar`: poner las fichas que faltan en una suma o una resta.
+- `mosaico`: encajar figuras hasta formar 1 entero.
+
+Hay un ejemplo de cada uno al final de `datos/retos_tercero.js`. En el taller de la aldea los ejercicios se inventan solos.
+
 ## Agregar otra isla
 
 1. Copia `datos/isla1.js` como `datos/isla2.js` y cambia `isla1` por `isla2` en la primera línea de código.
 2. Agrega `<script src="datos/isla2.js"></script>` en `index.html`, debajo de la isla 1.
-3. Para probarla, cambia `isla: 'isla1'` por `'isla2'` en `datos/objetos.js` y empieza una partida nueva.
+3. En el cofre final cambia `fragmento: 1` por `fragmento: 2`.
 
-Falta programar el viaje en barco entre islas. Al hacerlo, los avances (`hechos`) deberán guardarse por isla, porque hoy dos islas con las mismas letras compartirían avance.
+La isla aparece sola en el mapa y se abre al conseguir el fragmento de la anterior. Cada isla guarda su propio avance, así que puedes repetir las letras del mapa. Las piezas de llave no: usa llaves nuevas en `datos/llaves.js`. Si quieres que el hechicero diga algo distinto al final, agrega `dialogoFinal: ['...']` a la isla.
 
 ## Guardado
 

@@ -110,3 +110,34 @@
 [data-formato='acostado'] .mochila { grid-template-columns: 10em 1fr; gap: .5em 1.2em; } [data-formato='acostado'] .mochila-joya .joya { width: 9em; height: 9em; }
 [data-formato='acostado'] .detalle { min-height: 6em; }
 [data-formato='acostado'] .casillas { width: 26em; margin-bottom: .3em; }
+
+/* ---------- Rompecabezas, taller y mapa ---------- */
+[data-formato='vertical'] .rompe { --entero: 21.5em; --celda: 2.5em; }
+@media (max-aspect-ratio: 10/18) { [data-formato='vertical'] .rompe { --celda: 3.3em; } }
+[data-formato='vertical'] .rompe .pieza .fraccion { font-size: 1.05em; }
+[data-formato='vertical'] .rompe .cuenta { font-size: 1.12em; }
+[data-formato='vertical'] :is(.casilla-hueco, .ficha) { width: 5.2em; height: 5.8em; } [data-formato='vertical'] .ficha { padding: .3em .35em; }
+[data-formato='vertical'] .ecuacion { gap: .3em; } [data-formato='vertical'] .signo { font-size: 1.6em; }
+[data-formato='vertical'] .fichas { gap: .4em; padding: .7em .3em; }
+[data-formato='vertical'] .mosaico-mesa { flex-direction: column; } [data-formato='vertical'] .mosaico .bandeja { align-self: stretch; min-height: 7em; gap: .6em; padding: .6em; }
+[data-formato='vertical'] .rompe .regla { margin-top: 2.9em; } [data-formato='vertical'] .quitar .regla { margin-top: .4em; }
+[data-formato='vertical'] .pregunta { font-size: 1.2em; }
+[data-formato='vertical'] .taller-juego { padding: .6em .7em; }
+[data-formato='vertical'] .mapa-islas button { width: 38%; height: 14%; }
+[data-formato='vertical'] .mapa-panel { flex-direction: column; align-items: stretch; gap: .6em; } [data-formato='vertical'] .mapa-panel .boton { flex: 1; }
+
+[data-formato='acostado'] .rompe { --entero: 27em; --celda: 2.7em; }
+[data-formato='acostado'] .regla { height: 3.6em; margin-top: 1.7em; } [data-formato='acostado'] .rompe .pieza { height: 3.6em; }
+[data-formato='acostado'] .meta > span { top: -2.1em; font-size: .9em; }
+[data-formato='acostado'] .rompe .bandeja { min-height: 4.6em; } [data-formato='acostado'] .mosaico .bandeja { min-height: 9em; gap: .7em; }
+[data-formato='acostado'] .rompe .cuenta { font-size: 1.1em; min-height: 2.2em; }
+[data-formato='acostado'] .ecuacion { margin: .2em 0 .5em; } [data-formato='acostado'] :is(.casilla-hueco, .ficha) { height: 4.8em; width: 6.2em; } [data-formato='acostado'] .ficha .fraccion { font-size: 1.05em; } [data-formato='acostado'] .ficha .figura { height: 1.3em; }
+[data-formato='acostado'] .taller-juego { padding: .35em .8em; }
+[data-formato='acostado'] .mapa-panel { bottom: .4em; padding: .35em 1em .5em; } [data-formato='acostado'] .mapa-panel h2 { font-size: 1.3em; }
+/* En horizontal los rompecabezas usan todo el ancho y solo dejan la X de cerrar */
+[data-formato='acostado'] .ventana:has(.rompe) { width: 54em; }
+[data-formato='acostado'] .ventana:has(.rompe) header { position: sticky; top: 0; height: 0; margin: 0; z-index: 6; align-items: flex-start; justify-content: flex-end; }
+[data-formato='acostado'] .ventana:has(.rompe) h2 { display: none; }
+[data-formato='acostado'] .ventana:has(.rompe) .pregunta { padding-right: 3em; }
+[data-formato='acostado'] .quitar .regla { margin-top: .2em; } [data-formato='acostado'] .rotulo { display: none; }
+[data-formato='acostado'] .rompe .bandeja { padding: .4em; }

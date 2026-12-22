@@ -1,0 +1,58 @@
+/* ROMPECABEZAS, TALLER Y MAPA DE VIAJE */
+
+/* --entero: lo que mide 1 entero.  --celda: una casilla del mosaico */
+.rompe { --entero: 30em; --celda: 3.3em; }
+.regla { position: relative; width: var(--entero); height: 5em; margin: 2.4em auto .4em; }
+.regla-partes { position: absolute; inset: 0; display: flex; border: .16em solid var(--linea); border-radius: .3em; background: #fff; }
+.regla-partes span { flex: 1; } .regla-partes span + span { border-left: .13em dashed #9d93ae; }
+.meta { position: absolute; left: 0; top: 0; height: 100%; width: calc(var(--v) * var(--entero)); background: rgba(255, 200, 69, .5); border-right: .28em solid var(--rubi); }
+.meta > span { position: absolute; right: 0; top: -2.5em; transform: translateX(50%); color: var(--rubi); line-height: 1; }
+.rompe .pieza { --metal: #4cc9d8; --brillo: #a5e8ef; }
+.rompe .bandeja .pieza { --metal: #b9adc6; --brillo: #e4dbee; }
+.rompe .bandeja { min-height: 6.6em; align-items: center; }
+.rompe .cuenta { font-size: 1.25em; flex-wrap: wrap; }
+.quitar .regla { margin-top: .8em; }
+.rompe .pieza .fraccion { margin: 0; }
+.rotulo { font-size: .95em; margin-bottom: .2em; }
+
+/* Completar */
+.ecuacion { display: flex; justify-content: center; align-items: center; gap: .5em; margin: .6em 0 1.1em; }
+.signo { font-size: 1.9em; font-weight: 700; }
+.casilla-hueco, .ficha { width: 7em; height: 6.4em; border-radius: .6em; }
+.casilla-hueco { border: .18em dashed var(--linea); background: #fff; display: grid; place-items: center; }
+.ficha { border: .16em solid var(--linea); background: #a5e8ef; padding: .3em .6em; display: grid; justify-items: center; align-content: center; gap: .3em; touch-action: none; cursor: grab; }
+.ficha .fraccion { font-size: 1.35em; } .ficha .figura { height: 1.7em; }
+.ficha.fija { background: var(--papel-2); cursor: default; }
+.casilla-hueco .ficha { margin: -.18em; }
+.ficha.volando, .figura-pieza.volando { position: relative; z-index: 5; opacity: .92; cursor: grabbing; }
+
+/* Mosaico */
+.mosaico-mesa { display: flex; gap: 1.4em; align-items: center; justify-content: center; }
+.tabla { position: relative; flex: none; display: grid; grid-template-columns: repeat(var(--w), var(--celda)); outline: .2em solid var(--linea); background: #fff; }
+.celda { width: var(--celda); height: var(--celda); border: .07em dashed #9d93ae; background: none; padding: 0; cursor: default; }
+.esperando .celda { background: #fff3c9; cursor: pointer; }
+.mosaico .bandeja { flex: 1; min-height: 10em; align-content: center; gap: 1.1em; }
+.figura-pieza { position: relative; flex: none; width: calc(var(--w) * var(--celda)); height: calc(var(--h) * var(--celda)); touch-action: none; pointer-events: none; }
+.figura-pieza > span:not(.fraccion) { position: absolute; left: calc(var(--x) * var(--celda)); top: calc(var(--y) * var(--celda)); width: var(--celda); height: var(--celda); background: var(--tinte); border: .12em solid var(--linea); display: grid; place-items: center; pointer-events: auto; cursor: grab; touch-action: none; }
+.figura-pieza .fraccion { background: var(--papel); border-radius: .25em; }
+.figura-pieza.elegida > span:not(.fraccion) { box-shadow: 0 0 0 .22em var(--sol); }
+.figura-pieza.puesta { position: absolute; left: calc(var(--px) * var(--celda)); top: calc(var(--py) * var(--celda)); }
+.figura-pieza.puesta.volando { position: absolute; }
+
+/* Taller */
+.taller-juegos { display: grid; grid-template-columns: 1fr 1fr; gap: .7em; margin-top: .6em; }
+.taller-juego { display: grid; gap: .15em; text-align: left; background: #fff; border: .16em solid var(--linea); border-radius: .7em; padding: .7em 1em; }
+.taller-juego:hover { background: #fffaf0; }
+.taller-juego strong { font: 700 1.4em 'Almendra', serif; color: var(--rubi); }
+.taller-juego small { font-size: .9em; font-weight: 700; }
+.ventana.pequena .fila { gap: .5em; }
+
+/* Mapa de viaje */
+.capa:has(> .mapa) { background: none; }
+.mapa { position: absolute; inset: 0; }
+.mapa-islas button { position: absolute; transform: translate(-50%, -50%); width: 20%; height: 22%; background: none; border: none; border-radius: 50%; padding: 0; }
+.mapa-islas span { position: absolute; left: 50%; bottom: 8%; transform: translateX(-50%); width: 1.8em; height: 1.8em; display: grid; place-items: center; border-radius: 50%; background: var(--papel); border: .14em solid var(--linea); font-weight: 700; }
+.mapa-islas .elegida span { background: var(--sol); scale: 1.25; }
+.mapa-panel { position: absolute; left: 50%; bottom: 1em; transform: translateX(-50%); width: 46em; max-width: 95%; display: flex; justify-content: space-between; align-items: center; gap: 1.2em; background: var(--papel); border: .18em solid var(--linea); border-radius: .9em; padding: .7em 1.2em .9em; }
+.mapa-panel h2 { font-size: 1.6em; } .mapa-panel .fila { flex-wrap: nowrap; }
+.ventana.media:has(.mosaico) { width: 50em; }

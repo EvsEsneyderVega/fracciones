@@ -34,7 +34,7 @@ JUEGO.datos.islas.isla1 = {
     '~~T..T....-------------------BB---..4..####~',
     '~~T.f.2.TT-------------------BB---..f..ppp#~',
     '~~TM......1.T...H....--....K.~~...#....ppp#~',
-    '~~T.TTT.....T.....f..--..f...~~...##..#ppp#~',
+    '~~T.TTT.....T.....f..--.Wf...~~...##..#ppp#~',
     '~~T......TT.T...f....--....f.~~..f....#pYp#~',
     '~~TTX..T....T.....L..--......~~....M...ppp#~',
     '~~T.........T.,,,,,,N--,F,,,,,,P.##########~',
@@ -54,6 +54,7 @@ JUEGO.datos.islas.isla1 = {
     I: { tipo: 'inicio', piso: ',' },
     V: { tipo: 'barco', piso: '~' },
     F: { tipo: 'fogata', piso: ',' },
+    W: { tipo: 'taller', piso: '.' },
     S: { tipo: 'letrero', piso: '.', dialogo: 'letrero' },
     M: { tipo: 'recoger', piso: 'auto', recompensa: { objeto: 'mediaManzana', cantidad: 1 } },
 
@@ -72,8 +73,8 @@ JUEGO.datos.islas.isla1 = {
     /* retos: lista de nombres de datos/retos_tercero.js */
     a: { tipo: 'altar', piso: '.', retos: ['iguales1', 'iguales2', 'iguales3'], recompensa: { pieza: 'madera2' } },
     b: { tipo: 'altar', piso: '.', retos: ['cortar2', 'cortar4'], arregla: 'puente' },
-    c: { tipo: 'altar', piso: 'p', retos: ['nombre1', 'nombre2', 'pintar1'], recompensa: { pieza: 'bronce3' } },
-    d: { tipo: 'altar', piso: 'p', retos: ['cortar3', 'pintar2', 'unidad1'], recompensa: { pieza: 'oro3' } },
+    c: { tipo: 'altar', piso: 'p', retos: ['nombre1', 'nombre2', 'pintar1', 'mosaico1'], recompensa: { pieza: 'bronce3' } },
+    d: { tipo: 'altar', piso: 'p', retos: ['cortar3', 'unidad1', 'armar1', 'quitar1'], recompensa: { pieza: 'oro3' } },
 
     /* llave: nombre de la llave en datos/llaves.js */
     X: { tipo: 'cofre', piso: '.', llave: 'madera', recompensa: { objeto: 'rayoDoble', cantidad: 1 } },

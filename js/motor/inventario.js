@@ -67,8 +67,9 @@ JUEGO.inventario = (() => {
       casillas.querySelectorAll('button').forEach(b => b.classList.toggle('elegida', b.dataset.id === id));
       const u = o.usar, n = p.inventario[id] || 0;
       const motivo = !u ? '' : p.vida >= p.corazones ? 'Tus corazones están llenos.' : n < u.necesita ? `Te falta ${u.necesita - n} para formar 1 entera.` : '';
-      detalle.replaceChildren(el('h3', {}, o.nombre), el('p', {}, ...JUEGO.textoHTML(o.descripcion)),
-        ...(u ? [el('button', { class: 'boton', type: 'button', disabled: !!motivo, onclick: () => usar(id) }, ...JUEGO.textoHTML(u.texto)), motivo && el('p', { class: 'nota' }, motivo)].filter(Boolean) : []));
+      const escuchar = el('button', { class: 'boton suave', type: 'button', onclick: () => JUEGO.audio.decir(o.nombre + '. ' + o.descripcion) }, 'Escuchar');
+      detalle.replaceChildren(el('h3', {}, o.nombre), el('p', {}, ...JUEGO.textoHTML(o.descripcion)), escuchar,
+        ...(u ? [' ', el('button', { class: 'boton', type: 'button', disabled: !!motivo, onclick: () => usar(id) }, ...JUEGO.textoHTML(u.texto)), motivo && el('p', { class: 'nota' }, motivo)].filter(Boolean) : []));
     }
     function pintar(elegido) {
       const ids = Object.keys(p.inventario).filter(id => p.inventario[id] > 0 && JUEGO.datos.objetos[id]);

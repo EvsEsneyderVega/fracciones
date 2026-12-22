@@ -13,7 +13,7 @@ JUEGO.datos.dialogos = {
     charlas: [
       { despues: 'cofre:Z', texto: [
         '¡Lo lograste! El primer fragmento vuelve a brillar.',
-        'Quedan siete islas. Descansa: el barco te esperará.' ] },
+        'Quedan siete islas. Tu barco tiene el mapa. Mientras tanto, practica en el taller de Tino.' ] },
       { despues: 'cofre:Y', texto: [
         '¡Ese martillo rompe rocas! El templo está al norte de la aldea.',
         'Adentro vive un Gólem. Mira cuánta vida le queda antes de atacar.' ] },
@@ -36,7 +36,7 @@ JUEGO.datos.dialogos = {
     charlas: [
       { despues: 'altar:b', texto: [
         '¡Qué cortes tan parejos! Ahora el puente está firme.',
-        'Al otro lado están las ruinas.' ] },
+        'Al otro lado están las ruinas. Y si quieres practicar sumas y restas, usa mi taller.' ] },
       { texto: [
         'El puente se rompió y mis tablas quedaron chuecas.',
         'Usa el altar de aquí arriba: si cortas los troncos en partes iguales, el puente se arreglará.' ] }
@@ -53,7 +53,7 @@ JUEGO.datos.dialogos = {
   letrero: {
     nombre: 'Letrero',
     charlas: [
-      { texto: [ 'Oeste: bosque. Este: puente y ruinas. Norte: templo. Sur: playa.' ] }
+      { texto: [ 'Oeste: bosque. Este: puente y ruinas. Norte: templo. Sur: playa. El taller de Tino está junto al camino.' ] }
     ]
   }
 };

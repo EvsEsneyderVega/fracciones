@@ -42,25 +42,39 @@ JUEGO.retos = (() => {
     }
   };
 
-  function abrir(lista, alCompletar) {
-    let i = 0, resuelto = false;
+  /* Lo que se lee en voz alta: la pregunta y, si son fracciones, las opciones */
+  function textoVoz(r) {
+    const o = r.tipo === 'elegirFraccion' ? r.opciones : r.tipo === 'completar' ? r.fichas : null;
+    return r.pregunta + (o ? ` ${r.tipo === 'completar' ? 'Las fichas son' : 'Las opciones son'}: ${o.map(f => `{${f}}`).join(', ')}.` : '');
+  }
+
+  /* lista: nombres de datos/retos_*.js, retos completos o funciones que los inventan.
+     alResolver se llama con cada reto; alCompletar, al terminar todos. */
+  function abrir(lista, alCompletar, { titulo = 'Altar de fracciones', alResolver } = {}) {
+    let i = 0, resuelto = false, hablado = '';
     const cuerpo = el('div', { class: 'reto' });
-    const cerrar = JUEGO.ui.ventana('Altar de fracciones', cuerpo, { clase: 'media' });
+    const cerrar = JUEGO.ui.ventana(titulo, cuerpo, { clase: 'media' });
     function mostrar() {
-      const r = JUEGO.datos.retos[lista[i]]; resuelto = false;
+      const q = lista[i], r = typeof q === 'string' ? JUEGO.datos.retos[q] : typeof q === 'function' ? q() : q;
+      resuelto = false; hablado = textoVoz(r);
       const mensaje = el('p', { class: 'mensaje', 'aria-live': 'polite' });
-      const seguir = el('button', { class: 'boton', type: 'button', hidden: true, onclick: () => { if (++i < lista.length) mostrar(); else { cerrar(); alCompletar(); } } }, 'Seguir');
-      const zona = tipos[r.tipo](r, (bien, detalle) => {
+      const seguir = el('button', { class: 'boton', type: 'button', hidden: true, onclick: () => { JUEGO.audio.callar(); if (++i < lista.length) mostrar(); else { cerrar(); alCompletar(); } } }, 'Seguir');
+      // explicacion es opcional: reemplaza "¡Muy bien!" o la ayuda del reto
+      const listo = el('span', { class: 'lugar-listo' });       // aquí va el botón "Listo" de los rompecabezas
+      const zona = tipos[r.tipo](r, (bien, detalle, explicacion) => {
         if (resuelto) return;
         zona.querySelectorAll('.mal').forEach(m => m.classList.remove('mal'));
         JUEGO.audio.sonar(bien ? 'bien' : 'error'); detalle?.classList.add(bien ? 'bien' : 'mal');
-        mensaje.className = 'mensaje ' + (bien ? 'bien' : 'mal'); mensaje.replaceChildren(...JUEGO.textoHTML(bien ? '¡Muy bien!' : r.ayuda));
-        if (bien) { resuelto = true; zona.classList.add('resuelto'); zona.inert = true; seguir.hidden = false; seguir.focus(); }
+        hablado = explicacion || (bien ? '¡Muy bien!' : r.ayuda || 'Inténtalo otra vez.');
+        mensaje.className = 'mensaje ' + (bien ? 'bien' : 'mal'); mensaje.replaceChildren(...JUEGO.textoHTML(hablado));
+        if (JUEGO.audio.ajustes.voz) JUEGO.audio.decir(hablado);
+        if (bien) { resuelto = true; alResolver?.(r); zona.classList.add('resuelto'); zona.inert = true; cuerpo.querySelector('.listo')?.remove(); seguir.hidden = false; seguir.focus(); }
       });
-      cuerpo.replaceChildren(el('p', { class: 'pregunta' }, ...JUEGO.textoHTML(r.pregunta), el('span', { class: 'paso' }, `${i + 1} de ${lista.length}`)), zona,
-        el('div', { class: 'pie' }, mensaje, el('div', { class: 'fila' }, el('button', { class: 'boton suave', type: 'button', onclick: () => JUEGO.audio.decir(r.pregunta) }, 'Escuchar'), seguir)));
+      cuerpo.replaceChildren(el('p', { class: 'pregunta' }, el('span', {}, ...JUEGO.textoHTML(r.pregunta)), el('span', { class: 'paso' }, `${i + 1} de ${lista.length}`)), zona,
+        el('div', { class: 'pie' }, mensaje, el('div', { class: 'fila' }, el('button', { class: 'boton suave', type: 'button', onclick: () => JUEGO.audio.decir(hablado) }, 'Escuchar'), listo, seguir)));
+      const b = zona.querySelector('.listo'); b ? listo.replaceWith(b) : listo.remove();
       cuerpo.querySelector('button')?.focus({ preventScroll: true });
-      if (JUEGO.audio.ajustes.voz) JUEGO.audio.decir(r.pregunta);
+      if (JUEGO.audio.ajustes.voz) JUEGO.audio.decir(hablado);
     }
     mostrar();
   }

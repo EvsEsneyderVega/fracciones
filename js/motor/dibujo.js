@@ -121,6 +121,12 @@ JUEGO.dibujo = (() => {
       c.beginPath(); c.moveTo(x - 9, y - 7); c.quadraticCurveTo(x - 9, y - 19, x + h, y - 32 - h); c.quadraticCurveTo(x + 11, y - 17, x + 9, y - 7); c.closePath(); forma(c, '#ff8f5a'); elipse(c, x, y - 11, 4, 6, '#ffe07a', null);
     },
     letrero(c, x, y) { sombra(c, x, y - 1, 10); caja(c, x - 2.5, y - 16, 5, 16, 1, C.tronco); caja(c, x - 14, y - 31, 28, 17, 2, '#c99358'); c.strokeStyle = C.linea; c.lineWidth = 1.4; c.beginPath(); c.moveTo(x - 9, y - 25); c.lineTo(x + 9, y - 25); c.moveTo(x - 9, y - 20); c.lineTo(x + 5, y - 20); c.stroke(); },
+    taller(c, x, y) {                  // mesa de trabajo con toldo y un círculo partido
+      sombra(c, x, y - 1, 20); for (const k of [-16, 13]) caja(c, x + k, y - 44, 3.5, 44, 1, C.tronco, C.linea, 1.3);
+      caja(c, x - 18, y - 17, 36, 7, 2, '#c99358'); caja(c, x - 14, y - 10, 28, 8, 1, C.tronco);
+      for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(x, y - 24); c.arc(x, y - 24, 6.5, i * TAU / 4, (i + 1) * TAU / 4); c.closePath(); forma(c, i < 3 ? '#ffc845' : '#fff4d9', C.linea, 1.1); }
+      for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(x - 20 + i * 10, y - 38); c.lineTo(x - 17 + i * 8.5, y - 54); c.lineTo(x - 8.5 + i * 8.5, y - 54); c.lineTo(x - 10 + i * 10, y - 38); c.arc(x - 15 + i * 10, y - 38, 5, 0, Math.PI); c.closePath(); forma(c, i % 2 ? '#fff4d9' : '#4cc9d8', C.linea, 1.3); }
+    },
     barco(c, x, y, t) {
       const o = Math.sin(t * 1.6) * 1.6; caja(c, x - 2, y - 58 + o, 4, 46, 1, C.tronco);
       poli(c, [[x + 3, y - 56 + o], [x + 27, y - 24 + o], [x + 3, y - 20 + o]], '#fff4d9'); poli(c, [[x - 3, y - 48 + o], [x - 20, y - 24 + o], [x - 3, y - 20 + o]], '#ff5d73');

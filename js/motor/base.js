@@ -49,7 +49,7 @@ JUEGO.textoHTML = function (texto) {
   return texto.split(/(\{\d+\/\d+\})/).filter(Boolean)
     .map(t => /^\{\d+\/\d+\}$/.test(t) ? JUEGO.fraccionHTML(t.slice(1, -1)) : document.createTextNode(t));
 };
-JUEGO.textoHablado = texto => texto.replace(/\{(\d+\/\d+)\}/g, (_, f) => JUEGO.frac.enPalabras(JUEGO.frac.leer(f)));
+JUEGO.textoHablado = texto => texto.replace(/ \+ /g, ' más ').replace(/ − /g, ' menos ').replace(/ = /g, ' es igual a ').replace(/\{(\d+\/\d+)\}/g, (_, f) => JUEGO.frac.enPalabras(JUEGO.frac.leer(f)));
 JUEGO.limitar = (v, a, b) => Math.max(a, Math.min(b, v));
 
 /* En vertical, muestra un pedazo de una escena de 640 x 360 llenando la pantalla.

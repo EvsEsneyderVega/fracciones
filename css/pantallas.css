@@ -66,8 +66,8 @@ canvas.joya { width: 13em; height: 13em; }
 .barra-llave .fraccion { font-size: .78em; } .barra-llave .mia { color: #fff; text-shadow: 0 0 .25em var(--linea), 0 0 .15em var(--linea); }
 
 /* Retos */
-.pregunta { font-size: 1.35em; font-weight: 700; display: flex; align-items: center; flex-wrap: wrap; margin-bottom: .6em; white-space: pre-wrap; }
-.paso { margin-left: auto; font-size: .72em; font-weight: 400; }
+.pregunta { font-size: 1.35em; font-weight: 700; display: flex; align-items: center; gap: .8em; margin-bottom: .6em; }
+.paso { margin-left: auto; flex: none; font-size: .72em; font-weight: 400; }
 .opciones-reto { display: flex; justify-content: center; gap: 1em; }
 .opcion { background: #fff; border: .16em solid var(--linea); border-radius: .7em; padding: .8em; flex: 1; max-width: 12em; min-height: 9em; display: grid; place-items: center; }
 .opcion.numero { min-height: 4.6em; max-width: 7em; font-size: 1.2em; padding: .3em; }
@@ -92,7 +92,7 @@ canvas.joya { width: 13em; height: 13em; }
 .llave-cuerpo { position: relative; height: 5em; flex: 1; }
 .hueco { position: absolute; left: 0; top: 0; width: var(--entero); height: 100%; border: .16em dashed var(--linea); border-left: none; background: #fff; display: grid; place-items: center; color: #6c6180; }
 .molde { position: absolute; left: 0; top: 0; height: 100%; display: flex; }
-.pieza { width: calc(var(--v) * var(--entero)); height: 5em; flex: none; border: .16em solid var(--linea); border-radius: .25em; background: linear-gradient(var(--brillo, #d9cfe4) 0 22%, var(--metal, #b3a8bd) 22%); font-size: 1em; display: grid; place-items: center; touch-action: none; cursor: grab; }
+.pieza { padding: 0; width: calc(var(--v) * var(--entero)); height: 5em; flex: none; border: .16em solid var(--linea); border-radius: .25em; background: linear-gradient(var(--brillo, #d9cfe4) 0 22%, var(--metal, #b3a8bd) 22%); font-size: 1em; display: grid; place-items: center; touch-action: none; cursor: grab; }
 .pieza .fraccion { font-size: 1.4em; background: var(--papel); border-radius: .25em; padding: 0 .1em; } .pieza.volando { position: relative; z-index: 5; cursor: grabbing; opacity: .9; }
 .marca { position: absolute; left: var(--entero); top: -1.5em; height: 7.4em; border-left: .2em dashed var(--linea); padding-left: .3em; line-height: 1; font-weight: 700; pointer-events: none; }
 .pasada .marca { border-left: .3em solid var(--rubi); color: var(--rubi); }

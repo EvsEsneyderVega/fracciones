@@ -8,11 +8,11 @@
 JUEGO.datos.objetos = {
   rayoSimple: {
     nombre: 'Rayo simple', icono: 'rayo', color: '#ff8f5a', ataque: '1/4', boton: 1,
-    descripcion: 'Tu guante de cristal lanza un rayo que quita {1/4}. En combate: tecla Z.'
+    descripcion: 'Tu guante de cristal lanza un rayo que quita {1/4}. En combate: tecla Z o botón {1/4}.'
   },
   rayoDoble: {
     nombre: 'Rayo doble', icono: 'rayo', color: '#4cc9d8', ataque: '2/4', boton: 2,
-    descripcion: 'Un rayo más fuerte: quita {2/4}, que es lo mismo que {1/2}. En combate: tecla X.'
+    descripcion: 'Un rayo más fuerte: quita {2/4}, que es lo mismo que {1/2}. En combate: tecla X o botón {2/4}.'
   },
   martillo: {
     nombre: 'Martillo de piedra', icono: 'martillo', color: '#8f88a8',

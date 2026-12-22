@@ -14,7 +14,7 @@ JUEGO.escenas.titulo = (() => {
     return el('li', { class: 'espacio' },
       el('div', {}, el('strong', {}, T.heroes[p.heroe]), el('span', {}, listo ? JUEGO.fraccionHTML(`${listo}/${j.partes}`) : 'Sin fragmentos', listo ? ' de la Joya' : '', `, ${Math.max(1, Math.round(p.segundos / 60))} min`)),
       el('div', { class: 'fila' },
-        el('button', { class: 'boton', type: 'button', onclick: () => { JUEGO.partida = p; JUEGO.ir('isla'); } }, 'Continuar'),
+        el('button', { class: 'boton', type: 'button', onclick: () => { if (JUEGO.entrada.tactil) JUEGO.menu.completa(true); JUEGO.partida = p; JUEGO.ir('isla'); } }, 'Continuar'),
         el('button', { class: 'boton suave', type: 'button', onclick: () => JUEGO.ui.confirmar('Borrar partida', `¿Borrar la partida de ${T.heroes[p.heroe]}? No se puede recuperar.`, 'Borrar', () => { JUEGO.guardado.borrar(n); JUEGO.ir('titulo'); }) }, 'Borrar')));
   }
 
@@ -22,7 +22,7 @@ JUEGO.escenas.titulo = (() => {
     const boton = id => {
       const c = el('canvas', { width: 240, height: 240 }), x = c.getContext('2d');
       x.scale(5, 5); JUEGO.dibujo.persona(x, 24, 43, id);
-      return el('button', { class: 'heroe', type: 'button', onclick: () => { quitar(); JUEGO.partida = JUEGO.guardado.nueva(n, id); JUEGO.guardado.guardar(false); JUEGO.ir('intro'); } }, c, T.heroes[id]);
+      return el('button', { class: 'heroe', type: 'button', onclick: () => { if (JUEGO.entrada.tactil) JUEGO.menu.completa(true); quitar(); JUEGO.partida = JUEGO.guardado.nueva(n, id); JUEGO.guardado.guardar(false); JUEGO.ir('intro'); } }, c, T.heroes[id]);
     };
     const quitar = JUEGO.ui.ventana('¿Con quién quieres jugar?', el('div', { class: 'fila centro' }, Object.keys(T.heroes).map(boton)), { clase: 'pequena' });
   }

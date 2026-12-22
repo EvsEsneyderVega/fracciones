@@ -177,6 +177,7 @@ JUEGO.escenas.combate = (() => {
   };
 
   function marcador(c) {
+    c.save(); if (JUEGO.vertical) c.scale(1.4, 1.4);      // en vertical el dibujo es pequeño: se agranda el marcador
     D.corazones(c, 22, 22, JUEGO.partida);
     for (let i = 0; i < CHISPAS; i++) { const x = 19 + i * 17, y = 46, falta = h.sinChispas > 0 ? Math.sin(JUEGO.tiempo * 50) * 2 : 0; D.poli(c, [[x - 6 + falta, y], [x + falta, y - 8], [x + 6 + falta, y], [x + falta, y + 8]], i < h.chispas ? '#ffe07a' : 'rgba(43,33,64,.5)', C.linea, 1.6); }
     // Vida del enemigo: una barra partida en partes iguales
@@ -184,12 +185,12 @@ JUEGO.escenas.combate = (() => {
     D.texto(c, ficha.nombre + (ficha.vida.length > 1 ? `: ronda ${ronda + 1} de ${ficha.vida.length}` : ''), x0 + w / 2, 12, { tam: 11.5 });
     for (let i = 0; i < n; i++) D.caja(c, x0 + i * w / n, y0, w / n, a, 0, i < e.vida ? '#ff5d73' : '#fff4d9', C.linea, 2);
     D.fraccion(c, { n: e.vida, d: partes }, x0 + w + 22, y0 + a / 2, { tam: 16 });
-    if (!cuenta) return;
+    if (!cuenta) return c.restore();
     // La operación que se acaba de hacer
     const { antes, ataque, ahora, seCura } = cuenta, y = 84; c.globalAlpha = Math.min(1, cuenta.t * 2.5);
     D.caja(c, seCura ? 186 : 236, y - 26, seCura ? 250 : 150, 52, 10, '#fff4d9', C.linea, 2.2); const op = { tam: 16, color: C.linea, borde: null };
     if (seCura) { D.fraccion(c, ataque, 210, y, op); D.texto(c, 'es más que', 262, y, { ...op, tam: 12 }); D.fraccion(c, antes, 314, y, op); D.texto(c, '¡Te pasaste!', 382, y - 9, { ...op, tam: 12, color: '#c23350' }); D.texto(c, 'Se recupera', 382, y + 9, { ...op, tam: 12 }); }
     else { D.fraccion(c, antes, 260, y, op); D.texto(c, '−', 284, y, op); D.fraccion(c, ataque, 308, y, op); D.texto(c, '=', 333, y, op); ahora.n ? D.fraccion(c, ahora, 358, y, op) : D.texto(c, '0', 358, y, { ...op, tam: 20 }); }
-    c.globalAlpha = 1;
+    c.globalAlpha = 1; c.restore();
   }
 })();

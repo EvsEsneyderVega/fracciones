@@ -1,6 +1,6 @@
 /* PANTALLAS: ventanas, diálogo, título, intro, mochila, retos y llaves. */
 #capas:empty { display: none; }
-.capa { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(26, 19, 41, .5); }
+.capa { position: absolute; inset: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; background: rgba(26, 19, 41, .5); }
 .capa:has(> .dialogo), .capa:has(> .intro), .capa:has(> .titulo) { background: none; }
 
 .ventana { background: var(--papel); border: .18em solid var(--linea); border-radius: .9em; padding: 1em 1.4em 1.2em; width: 36em; max-width: 95%; max-height: 95%; overflow: auto; box-shadow: 0 .4em 0 rgba(26, 19, 41, .55); }

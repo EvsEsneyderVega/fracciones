@@ -97,6 +97,7 @@ JUEGO.escenas.isla = (() => {
 
   return {
     hud: true,
+    vistaAlta: true,
     entrar({ enemigo, resultado } = {}) {
       cargar(); JUEGO.audio.musica(isla.musica);
       const p = JUEGO.partida;
@@ -139,7 +140,7 @@ JUEGO.escenas.isla = (() => {
       cam = cam ? { x: cam.x + (mx - cam.x) * .14, y: cam.y + (my - cam.y) * .14 } : { x: mx, y: my };
       c.save(); c.translate(-Math.round(cam.x * 2) / 2, -Math.round(cam.y * 2) / 2);
       const x0 = Math.floor(cam.x / TAM), y0 = Math.floor(cam.y / TAM), agua = (x, y) => { const l = suelo[y]?.[x]; return !l || l === '~' || l === 'B'; };
-      for (let y = y0; y <= y0 + 12; y++) for (let x = x0; x <= x0 + 20; x++) {
+      for (let y = y0; y <= y0 + Math.ceil(H / TAM); y++) for (let x = x0; x <= x0 + Math.ceil(W / TAM); x++) {
         const l = suelo[y]?.[x]; if (!l) continue;
         if (l === '#') D.muro(c, x * TAM, y * TAM, x, y, suelo[y + 1] && suelo[y + 1][x] !== '#');
         else D.terreno(c, l === 'C' || l === 'R' ? 'p' : l === 'P' ? ',' : l, x * TAM, y * TAM, x, y, t, (a, b) => agua(x + a, y + b), (a, b) => '.fTH'.includes(suelo[y + b]?.[x + a] || '~'));

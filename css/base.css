@@ -15,6 +15,7 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }   /* el celular no agranda la letra por su cuenta */
 html, body { margin: 0; height: 100%; background: #1a1329; overflow: hidden; }
 body { display: grid; place-items: center; font-family: 'Andika', 'Comic Sans MS', sans-serif; color: var(--linea); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
 #escenario { position: relative; overflow: hidden; line-height: 1.45; }
@@ -48,12 +49,6 @@ kbd { font: 700 .75em 'Andika', sans-serif; border: 1px solid currentColor; bord
 
 #avisos { position: absolute; bottom: 1.2em; left: 50%; transform: translateX(-50%); display: grid; gap: .4em; justify-items: center; pointer-events: none; }
 #avisos p { background: var(--linea); color: #fff; padding: .45em 1.1em; border-radius: .5em; width: max-content; max-width: 34em; }
-
-/* Celular en vertical: el juego necesita la pantalla acostada */
-#girar { display: none; }
-@media (pointer: coarse) and (orientation: portrait) and (max-width: 700px) {
-  #girar { display: grid; place-items: center; position: fixed; inset: 0; z-index: 9; background: #2b2140; color: #fff; font-size: 1.4rem; text-align: center; padding: 2rem; }
-}
 
 /* Controles táctiles */
 #tactil { position: absolute; inset: 0; pointer-events: none; }

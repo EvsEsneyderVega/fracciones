@@ -13,7 +13,7 @@ Juego de fracciones para tercero de primaria. Abre `index.html` con doble clic: 
 | Mochila | I |
 | Pausa y guardar | Esc |
 
-En celular y tableta aparecen botones en la pantalla.
+En celular y tableta aparecen botones en la pantalla. Funciona en vertical y en horizontal.
 
 ## Qué archivo cambiar
 
@@ -32,6 +32,7 @@ Los archivos de `datos/` se pueden editar sin saber programar mucho. Cada uno ex
 | Los colores del mundo | comienzo de `js/motor/dibujo.js` |
 | Los personajes y enemigos dibujados | `js/motor/dibujo_personajes.js` |
 | Los colores y botones de las ventanas | `css/base.css` y `css/pantallas.css` |
+| Cómo se acomoda en el celular | `css/movil.css` |
 
 `js/motor/` es la parte común que servirá para todos los juegos. `js/escenas/` tiene cada pantalla: título, intro, isla, combate, retos, cerradura y final.
 

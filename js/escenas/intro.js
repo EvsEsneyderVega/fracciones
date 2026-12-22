@@ -68,7 +68,7 @@ JUEGO.escenas.intro = (() => {
     const e = JUEGO.datos.intro[n]; t = 0; sono = false;
     cerrar?.();
     const ultimo = n === JUEGO.datos.intro.length - 1;
-    cerrar = JUEGO.ui.abrir(el('section', { class: 'intro' },
+    cerrar = JUEGO.ui.abrir(el('section', { class: 'intro', onclick: e => { if (!e.target.closest('button')) siguiente(); } },
       el('button', { class: 'boton suave saltar', type: 'button', onclick: terminar }, 'Saltar intro'),
       el('div', { class: 'intro-texto' }, el('p', { 'aria-live': 'polite' }, ...JUEGO.textoHTML(e.texto)),
         el('div', { class: 'fila' }, el('button', { class: 'boton suave', type: 'button', onclick: () => JUEGO.audio.decir(e.texto) }, 'Escuchar'),

@@ -11,6 +11,13 @@ JUEGO.menu = (() => {
     ...[['Moverse', 'Flechas o WASD'], ['Hablar, abrir, usar', 'Espacio, Enter o E'], ['Saltar (combate)', 'Espacio, ↑ o W'], ['Rayo simple / doble', 'Z / X, o J / K'], ['Mochila', 'I']]
       .flatMap(([a, b]) => [el('dt', {}, a), el('dd', {}, b)]));
 
+  /* Pantalla completa: en el celular quita las barras del navegador */
+  const puedeCompleta = () => !!document.documentElement.requestFullscreen;
+  function completa(activar = !document.fullscreenElement) {
+    if (!puedeCompleta() || activar === !!document.fullscreenElement) return;
+    (activar ? document.documentElement.requestFullscreen({ navigationUI: 'hide' }) : document.exitFullscreen()).catch(() => { /* el navegador no quiso: se juega igual */ });
+  }
+
   function pausa(huir) {
     const boton = (t, f, c = '') => el('button', { class: 'boton ' + c, type: 'button', onclick: f }, t);
     const cerrar = JUEGO.ui.ventana('Pausa', el('div', { class: 'pausa' },
@@ -18,9 +25,10 @@ JUEGO.menu = (() => {
         boton('Seguir jugando', () => cerrar()),
         huir && boton('Huir del combate', () => { cerrar(); huir(); }, 'suave'),
         !huir && boton('Guardar avance', () => JUEGO.guardado.guardar(true), 'suave'),
+        puedeCompleta() && boton('Pantalla completa', () => { completa(); cerrar(); }, 'suave'),
         boton('Guardar en archivo', () => JUEGO.guardado.exportar(), 'suave'),
         boton('Ir al título', () => { JUEGO.guardado.guardar(false); JUEGO.ui.cerrarTodo(); JUEGO.ir('titulo'); }, 'suave')),
       el('div', { class: 'columna' }, opciones(), controles())), { clase: 'media' });
   }
-  return { pausa, opciones };
+  return { pausa, opciones, completa };
 })();

@@ -1,0 +1,61 @@
+/* Mapa de viaje. */
+.capa:has(> .mapa) {
+  background: none;
+}
+.mapa {
+  position: absolute;
+  inset: 0;
+}
+.mapa-islas button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 20%;
+  height: 22%;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  padding: 0;
+}
+.mapa-islas span {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  transform: translateX(-50%);
+  width: 1.8em;
+  height: 1.8em;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--papel);
+  border: 0.14em solid var(--linea);
+  font-weight: 700;
+}
+.mapa-islas .elegida span {
+  background: var(--sol);
+  scale: 1.25;
+}
+.mapa-panel {
+  position: absolute;
+  left: 50%;
+  bottom: 1em;
+  transform: translateX(-50%);
+  width: 46em;
+  max-width: 95%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.2em;
+  background: var(--papel);
+  border: 0.18em solid var(--linea);
+  border-radius: 0.9em;
+  padding: 0.7em 1.2em 0.9em;
+}
+.mapa-panel h2 {
+  font-size: 1.6em;
+}
+.mapa-panel .fila {
+  flex-wrap: nowrap;
+}
+.ventana.media:has(.mosaico) {
+  width: 50em;
+}

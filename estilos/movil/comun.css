@@ -1,0 +1,25 @@
+/* CELULARES Y TABLETAS. motor/pantalla/formato.js decide el formato y lo escribe en data-formato:
+     vertical   celular parado    acostado   celular horizontal
+   En los dos el dibujo ocupa la pantalla y los controles flotan encima. */
+#escenario[data-formato='vertical'],
+#escenario[data-formato='acostado'] {
+  position: fixed;
+  inset: 0;
+  background: var(--linea);
+  touch-action: none;
+}
+
+/* La ventana se puede deslizar con el dedo si no cabe */
+.ventana,
+.titulo {
+  touch-action: pan-y;
+}
+
+/* Con una ventana abierta no hacen falta los botones de juego */
+#escenario:has(#capas:not(:empty)) #tactil {
+  visibility: hidden;
+}
+[data-formato] .opcion.signo-boton {
+  min-height: 0;
+  padding: 0.35em 0.5em;
+}

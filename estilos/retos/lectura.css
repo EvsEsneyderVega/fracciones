@@ -1,0 +1,104 @@
+/* Retos de leer: escribir, parejas y colorear. */
+.lectura-mesa {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2.6em;
+}
+.figura-leer .figura {
+  height: 13em;
+  width: auto;
+  max-width: 100%;
+  max-height: none;
+}
+.figura-leer .barra {
+  height: auto;
+  width: 21em;
+}
+.fraccion-grande {
+  display: grid;
+  justify-items: center;
+  gap: 0.5em;
+}
+.raya {
+  width: 6em;
+  border-top: 0.28em solid var(--linea);
+  border-radius: 1em;
+}
+.contador {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.contador button {
+  width: 2.5em;
+  height: 2.5em;
+  border-radius: 50%;
+  border: 0.15em solid var(--linea);
+  background: var(--sol);
+  font-size: 1.15em;
+  font-weight: 700;
+  padding: 0;
+  line-height: 1;
+}
+.contador output {
+  min-width: 1.5em;
+  text-align: center;
+  font-size: 2.6em;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.parejas {
+  display: grid;
+  gap: 1em;
+}
+.carta {
+  min-height: 7em;
+  padding: 0.6em;
+  max-width: 9em;
+}
+.parejas .opciones-reto + .opciones-reto .carta {
+  min-height: 4.4em;
+  font-size: 1.15em;
+}
+.carta .figura {
+  max-height: 6em;
+}
+.carta.elegida {
+  background: var(--sol);
+}
+.carta.bien {
+  opacity: 0.75;
+}
+.tarros {
+  display: grid;
+  gap: 0.6em;
+}
+.tarro {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  background: #fff;
+  border: 0.16em solid var(--linea);
+  border-radius: 0.7em;
+  padding: 0.35em 0.9em 0.35em 0.5em;
+  min-height: 3.2em;
+  font-weight: 700;
+}
+.tarro .fraccion {
+  margin-left: auto;
+}
+.tarro[aria-pressed='true'] {
+  background: var(--papel-2);
+  box-shadow: 0 0 0 0.2em var(--sol);
+}
+.gota-color {
+  width: 1.9em;
+  height: 1.9em;
+  border-radius: 50%;
+  border: 0.14em solid var(--linea);
+}
+.taller-juego:nth-last-child(n + 5) ~ *,
+.taller-juego:first-child:nth-last-child(n + 5) {
+  padding-block: 0.45em;
+}

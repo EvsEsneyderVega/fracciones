@@ -1,0 +1,23 @@
+/* Menú de pausa. */
+.pausa {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 1.6em;
+}
+.columna {
+  display: grid;
+  gap: 0.7em;
+  align-content: start;
+}
+.pausa .opciones {
+  display: grid;
+}
+.controles {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0.2em 1em;
+  font-size: 0.92em;
+}
+.controles dd {
+  font-weight: 700;
+}

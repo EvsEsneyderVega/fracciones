@@ -4,12 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>La Joya Entera</title>
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/pantallas.css">
-  <link rel="stylesheet" href="css/rompecabezas.css">
-  <link rel="stylesheet" href="css/movil.css">
+  <style>
+    html { background: #1a1329; }
+    .cargando { position: fixed; inset: 0; display: grid; place-content: center; margin: 0; color: #fff; font: 20px sans-serif; }
+    .error-de-carga { position: fixed; inset: auto 1em 1em; margin: 0; padding: 1em; background: #fff; font: 16px sans-serif; user-select: text; }
+  </style>
 </head>
 <body>
+  <p class="cargando">Cargando...</p>
   <main id="escenario">
     <canvas id="lienzo" width="1280" height="720" aria-label="Pantalla del juego"></canvas>
 
@@ -37,55 +39,8 @@
     <div id="avisos" aria-live="polite"></div>
   </main>
 
-  <!-- El orden importa: primero la base, luego los datos, el motor y las escenas. -->
-  <script src="js/motor/base.js"></script>
-
-  <script src="datos/textos.js"></script>
-  <script src="datos/textos_isla2.js"></script>
-  <script src="datos/textos_isla3.js"></script>
-  <script src="datos/textos_isla4.js"></script>
-  <script src="datos/intro.js"></script>
-  <script src="datos/mapa.js"></script>
-  <script src="datos/objetos.js"></script>
-  <script src="datos/taller.js"></script>
-  <script src="datos/llaves.js"></script>
-  <script src="datos/enemigos.js"></script>
-  <script src="datos/retos_tercero.js"></script>
-  <script src="datos/retos_isla2.js"></script>
-  <script src="datos/retos_isla3.js"></script>
-  <script src="datos/retos_isla4.js"></script>
-  <script src="datos/musica.js"></script>
-  <script src="datos/isla1.js"></script>
-  <script src="datos/isla2.js"></script>
-  <script src="datos/isla3.js"></script>
-  <script src="datos/isla4.js"></script>
-
-  <script src="js/motor/entrada.js"></script>
-  <script src="js/motor/audio.js"></script>
-  <script src="js/motor/guardado.js"></script>
-  <script src="js/motor/interfaz.js"></script>
-  <script src="js/motor/figuras.js"></script>
-  <script src="js/motor/piezas.js"></script>
-  <script src="js/motor/generador.js"></script>
-  <script src="js/motor/dibujo.js"></script>
-  <script src="js/motor/dibujo_personajes.js"></script>
-  <script src="js/motor/inventario.js"></script>
-  <script src="js/motor/menu.js"></script>
-
-  <script src="js/escenas/titulo.js"></script>
-  <script src="js/escenas/intro.js"></script>
-  <script src="js/escenas/isla.js"></script>
-  <script src="js/escenas/combate.js"></script>
-  <script src="js/escenas/retos.js"></script>
-  <script src="js/escenas/rompecabezas.js"></script>
-  <script src="js/escenas/lectura.js"></script>
-  <script src="js/escenas/enteros.js"></script>
-  <script src="js/escenas/comparar.js"></script>
-  <script src="js/escenas/taller.js"></script>
-  <script src="js/escenas/cerradura.js"></script>
-  <script src="js/escenas/final.js"></script>
-  <script src="js/escenas/mapa.js"></script>
-
-  <script src="js/principal.js"></script>
+  <!-- La lista de archivos del juego está en arranque/archivos.js -->
+  <script src="arranque/archivos.js"></script>
+  <script src="arranque/cargar.js"></script>
 </body>
 </html>

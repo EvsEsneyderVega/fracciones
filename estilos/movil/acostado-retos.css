@@ -1,0 +1,202 @@
+/* Celular horizontal: retos, taller y mapa. */
+[data-formato='acostado'] .rompe {
+  --entero: 27em;
+  --celda: 2.7em;
+}
+[data-formato='acostado'] .regla {
+  height: 3.6em;
+  margin-top: 1.7em;
+}
+[data-formato='acostado'] .rompe .pieza {
+  height: 3.6em;
+}
+[data-formato='acostado'] .meta > span {
+  top: -2.1em;
+  font-size: 0.9em;
+}
+[data-formato='acostado'] .rompe .bandeja {
+  min-height: 4.6em;
+}
+[data-formato='acostado'] .mosaico .bandeja {
+  min-height: 9em;
+  gap: 0.7em;
+}
+[data-formato='acostado'] .rompe .cuenta {
+  font-size: 1.1em;
+  min-height: 2.2em;
+}
+[data-formato='acostado'] .ecuacion {
+  margin: 0.2em 0 0.5em;
+}
+[data-formato='acostado'] :is(.casilla-hueco, .ficha) {
+  height: 4.8em;
+  width: 6.2em;
+}
+[data-formato='acostado'] .ficha .fraccion {
+  font-size: 1.05em;
+}
+[data-formato='acostado'] .ficha .figura {
+  height: 1.3em;
+}
+[data-formato='acostado'] .taller-juego {
+  padding: 0.35em 0.8em;
+}
+[data-formato='acostado'] .mapa-panel {
+  bottom: 0.4em;
+  padding: 0.35em 1em 0.5em;
+}
+[data-formato='acostado'] .mapa-panel h2 {
+  font-size: 1.3em;
+}
+
+/* En horizontal los rompecabezas usan todo el ancho y solo dejan la X de cerrar */
+[data-formato='acostado'] .ventana:has(.rompe) {
+  width: 54em;
+}
+[data-formato='acostado'] .ventana:has(.rompe) header {
+  position: sticky;
+  top: 0;
+  height: 0;
+  margin: 0;
+  z-index: 6;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+[data-formato='acostado'] .ventana:has(.rompe) h2 {
+  display: none;
+}
+[data-formato='acostado'] .ventana:has(.rompe) .pregunta {
+  padding-right: 3em;
+}
+[data-formato='acostado'] .quitar .regla {
+  margin-top: 0.2em;
+}
+[data-formato='acostado'] .rotulo {
+  display: none;
+}
+[data-formato='acostado'] .rompe .bandeja {
+  padding: 0.4em;
+}
+[data-formato='acostado'] .figura-leer .figura {
+  height: 9.5em;
+}
+[data-formato='acostado'] .figura-leer .barra {
+  height: auto;
+  width: 19em;
+}
+[data-formato='acostado'] .fraccion-grande {
+  gap: 0.2em;
+}
+[data-formato='acostado'] .contador output {
+  font-size: 2.1em;
+}
+[data-formato='acostado'] .parejas {
+  gap: 0.5em;
+}
+[data-formato='acostado'] .carta {
+  min-height: 5em;
+}
+[data-formato='acostado'] .carta .figura {
+  max-height: 4.4em;
+}
+[data-formato='acostado'] .parejas .opciones-reto + .opciones-reto .carta {
+  min-height: 3.4em;
+}
+[data-formato='acostado'] .tarros {
+  gap: 0.35em;
+}
+[data-formato='acostado'] .tarro {
+  min-height: 2.7em;
+}
+[data-formato='acostado'] .taller-juegos:has(:nth-child(5)) {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+[data-formato='acostado'] .clasificar .bandeja {
+  min-height: 3.9em;
+}
+[data-formato='acostado'] .tarjeta {
+  height: 3.3em;
+  width: 4.2em;
+}
+[data-formato='acostado'] .tarjeta .fraccion {
+  font-size: 1.02em;
+}
+[data-formato='acostado'] .canastas {
+  margin-top: 0.4em;
+}
+[data-formato='acostado'] .canasta-titulo {
+  min-height: 1.9em;
+  padding: 0.1em;
+}
+[data-formato='acostado'] .canasta-dentro {
+  min-height: 4em;
+  padding: 0.3em;
+  flex-wrap: nowrap;
+}
+[data-formato='acostado'] .vaso {
+  height: 9.4em;
+  width: 7em;
+}
+[data-formato='acostado'] .jarras {
+  gap: 0.3em;
+}
+[data-formato='acostado'] .jarras .boton {
+  padding-block: 0.1em;
+  min-height: 2.1em;
+}
+[data-formato='acostado'] .carta:has(.luna, .pedazo) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 4.6em !important;
+}
+[data-formato='acostado'] .carta:has(.luna, .pedazo) .figura {
+  width: 4em;
+}
+[data-formato='acostado'] .comparar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6em;
+}
+[data-formato='acostado'] .balanza {
+  flex: 1;
+  height: 11.6em;
+  margin: 0;
+  max-width: 25em;
+}
+[data-formato='acostado'] .poste {
+  height: 9em;
+}
+[data-formato='acostado'] .plato {
+  height: 5.6em;
+}
+[data-formato='acostado'] .plato .fraccion {
+  font-size: 1.2em;
+}
+[data-formato='acostado'] .signos {
+  flex-direction: column;
+  gap: 0.35em;
+}
+[data-formato='acostado'] .signo-boton {
+  display: flex;
+  gap: 0.6em;
+  align-items: center;
+  width: 10.5em;
+  max-width: none;
+  padding: 0.1em 0.6em;
+}
+[data-formato='acostado'] .de-menor {
+  margin: -0.1em auto 0.35em;
+}
+[data-formato='acostado'] .recta {
+  height: 6.8em;
+  margin-bottom: 0.4em;
+}
+[data-formato='acostado'] .marca-recta {
+  height: 6em;
+}
+[data-formato='acostado'] .signos .signo-boton {
+  flex: none;
+  min-height: 3em;
+}

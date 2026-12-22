@@ -1,0 +1,66 @@
+/* Ventanas y la capa que oscurece el fondo. */
+#capas:empty {
+  display: none;
+}
+.capa {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  background: rgba(26, 19, 41, 0.5);
+}
+.capa:has(> .dialogo),
+.capa:has(> .intro),
+.capa:has(> .titulo) {
+  background: none;
+}
+
+.ventana {
+  background: var(--papel);
+  border: 0.18em solid var(--linea);
+  border-radius: 0.9em;
+  padding: 1em 1.4em 1.2em;
+  width: 36em;
+  max-width: 95%;
+  max-height: 95%;
+  overflow: auto;
+  box-shadow: 0 0.4em 0 rgba(26, 19, 41, 0.55);
+}
+.ventana.pequena {
+  width: 27em;
+}
+.ventana.media {
+  width: 42em;
+}
+.ventana.grande {
+  width: 52em;
+}
+.ventana header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.6em;
+}
+.ventana h2 {
+  font-size: 1.9em;
+}
+.ventana h3 {
+  font-size: 1.35em;
+  margin-bottom: 0.2em;
+}
+.ventana.pequena > p {
+  margin-bottom: 1em;
+}
+.cerrar {
+  width: 1.8em;
+  height: 1.8em;
+  font-size: 1.4em;
+  line-height: 1;
+  border: none;
+  background: none;
+  border-radius: 50%;
+}
+.cerrar:hover {
+  background: var(--papel-2);
+}

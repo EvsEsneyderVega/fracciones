@@ -1,6 +1,6 @@
 /* ============================================================
    TALLER: práctica sin límite. Los ejercicios se inventan solos
-   (la fórmula está en js/motor/generador.js).
+   (cada fórmula está en juego/generador/tipos).
 
    porRonda     cuántos ejercicios tiene cada ronda
    subirCada    ejercicios resueltos para subir de nivel

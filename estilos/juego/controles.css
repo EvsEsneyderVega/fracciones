@@ -1,0 +1,98 @@
+/* Controles táctiles: flotan sobre el juego. */
+#tactil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#tactil > div {
+  pointer-events: auto;
+  touch-action: none;
+}
+#cruceta {
+  position: absolute;
+  left: 1em;
+  bottom: 1.2em;
+  width: 11.5em;
+  height: 11.5em;
+  border-radius: 50%;
+  background: rgba(43, 33, 64, 0.55);
+  border: 0.15em solid rgba(255, 244, 217, 0.5);
+}
+#cruceta span {
+  position: absolute;
+  width: 3.1em;
+  height: 3.1em;
+  border-radius: 0.7em;
+  background: rgba(255, 244, 217, 0.85);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+#cruceta span::before {
+  content: '';
+  border: 0.6em solid transparent;
+  border-bottom: 0.95em solid var(--linea);
+  border-top: 0;
+}
+#cruceta .activa {
+  background: var(--sol);
+}
+#cruceta [data-dir='arriba'] {
+  left: calc(50% - 1.55em);
+  top: 0.7em;
+}
+#cruceta [data-dir='abajo'] {
+  left: calc(50% - 1.55em);
+  bottom: 0.7em;
+}
+#cruceta [data-dir='abajo']::before {
+  transform: rotate(180deg);
+}
+#cruceta [data-dir='izq'] {
+  top: calc(50% - 1.55em);
+  left: 0.7em;
+}
+#cruceta [data-dir='izq']::before {
+  transform: rotate(-90deg);
+}
+#cruceta [data-dir='der'] {
+  top: calc(50% - 1.55em);
+  right: 0.7em;
+}
+#cruceta [data-dir='der']::before {
+  transform: rotate(90deg);
+}
+
+#tactil-isla,
+#tactil-combate {
+  position: absolute;
+  right: 1.2em;
+  bottom: 1.5em;
+  display: none;
+}
+#tactil button {
+  touch-action: none;
+  border: 0.16em solid var(--linea);
+  border-radius: 50%;
+  background: var(--sol);
+  font-weight: 700;
+  padding: 0;
+  box-shadow: 0 0.35em 0 var(--linea);
+}
+#tactil button:active {
+  transform: translateY(0.28em);
+  box-shadow: 0 0.07em 0 var(--linea);
+}
+#tactil-isla {
+  bottom: 3em;
+}
+#tactil-isla button {
+  width: 6.4em;
+  height: 6.4em;
+}
+#tactil-isla .apagado {
+  opacity: 0.55;
+}
+#escenario[data-escena='isla'] #tactil-isla {
+  display: block;
+}

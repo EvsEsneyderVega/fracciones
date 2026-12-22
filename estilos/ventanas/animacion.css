@@ -1,0 +1,13 @@
+/* Las ventanas entran con un movimiento corto. */
+@media (prefers-reduced-motion: no-preference) {
+  .dialogo,
+  .ventana {
+    animation: entra 0.16s ease-out;
+  }
+  @keyframes entra {
+    from {
+      transform: translateY(0.8em);
+      opacity: 0;
+    }
+  }
+}

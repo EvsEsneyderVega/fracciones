@@ -1,0 +1,69 @@
+/* Regla de "armar" y "quitar".
+   --entero: lo que mide 1 entero.  --celda: una casilla del mosaico */
+.rompe {
+  --entero: 30em;
+  --celda: 3.3em;
+}
+.regla {
+  position: relative;
+  width: var(--entero);
+  height: 5em;
+  margin: 2.4em auto 0.4em;
+}
+.regla-partes {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  border: 0.16em solid var(--linea);
+  border-radius: 0.3em;
+  background: #fff;
+}
+.regla-partes span {
+  flex: 1;
+}
+.regla-partes span + span {
+  border-left: 0.13em dashed #9d93ae;
+}
+.meta {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: calc(var(--v) * var(--entero));
+  background: rgba(255, 200, 69, 0.5);
+  border-right: 0.28em solid var(--rubi);
+}
+.meta > span {
+  position: absolute;
+  right: 0;
+  top: -2.5em;
+  transform: translateX(50%);
+  color: var(--rubi);
+  line-height: 1;
+}
+.rompe .pieza {
+  --metal: #4cc9d8;
+  --brillo: #a5e8ef;
+}
+.rompe .bandeja .pieza {
+  --metal: #b9adc6;
+  --brillo: #e4dbee;
+}
+.rompe .bandeja {
+  min-height: 6.6em;
+  align-items: center;
+}
+.rompe .cuenta {
+  font-size: 1.25em;
+  flex-wrap: wrap;
+}
+.quitar .regla {
+  margin-top: 0.8em;
+}
+.rompe .pieza .fraccion {
+  margin: 0;
+}
+.rotulo {
+  font-size: 0.95em;
+  margin-bottom: 0.2em;
+}

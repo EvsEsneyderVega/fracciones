@@ -1,0 +1,155 @@
+/* Celular horizontal: ventanas y diálogos más bajitos. */
+[data-formato='acostado'] #lienzo {
+  margin: 0 auto;
+}
+
+/* Horizontal: ventanas y diálogos más bajitos */
+[data-formato='acostado'] .ventana {
+  padding: 0.6em 1.1em 0.8em;
+}
+[data-formato='acostado'] .ventana header {
+  margin-bottom: 0.2em;
+}
+[data-formato='acostado'] .ventana h2 {
+  font-size: 1.5em;
+}
+[data-formato='acostado'] .dialogo {
+  margin-bottom: 0.5em;
+  padding: 0.5em 1em 0.6em;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 1.2em;
+  align-items: center;
+}
+[data-formato='acostado'] .dialogo h3 {
+  grid-column: 1 / 3;
+}
+[data-formato='acostado'] .dialogo-texto {
+  min-height: 2.9em;
+}
+[data-formato='acostado'] .dialogo .fila {
+  flex-wrap: nowrap;
+}
+[data-formato='acostado'] .intro-texto {
+  padding: 0.6em 1.6em 0.7em;
+  gap: 1.2em;
+}
+[data-formato='acostado'] .intro-texto p {
+  font-size: 1.15em;
+  max-width: none;
+}
+[data-formato='acostado'] .titulo h1 {
+  font-size: 3.2em;
+}
+[data-formato='acostado'] .titulo > p {
+  margin: 0.1em 0 0.5em;
+}
+[data-formato='acostado'] .titulo ul {
+  gap: 0.35em;
+  margin-bottom: 0.5em;
+}
+[data-formato='acostado'] .espacio {
+  padding: 0.3em 0.7em;
+}
+[data-formato='acostado'] .cerradura .llave {
+  margin: 0 0 1.2em 1em;
+}
+[data-formato='acostado'] .bandeja {
+  padding: 0.5em;
+  min-height: 5em;
+}
+[data-formato='acostado'] .cerradura .pieza,
+[data-formato='acostado'] .llave-cuerpo {
+  height: 4em;
+}
+[data-formato='acostado'] .llave-cabeza {
+  width: 5.6em;
+  height: 5.6em;
+  border-width: 1.2em;
+}
+[data-formato='acostado'] .marca {
+  height: 6.4em;
+}
+[data-formato='acostado'] .cuenta {
+  font-size: 1.2em;
+  min-height: 2.3em;
+}
+[data-formato='acostado'] .cerradura .pie {
+  margin-top: 0.4em;
+  min-height: 2.8em;
+}
+[data-formato='acostado'] .heroe canvas {
+  width: 7em;
+  height: 7em;
+}
+
+/* Horizontal: el botón principal siempre queda a la vista aunque haya que deslizar */
+[data-formato='acostado'] .ventana {
+  max-height: 97%;
+}
+[data-formato='acostado'] .pie {
+  position: sticky;
+  bottom: -0.8em;
+  margin: 0.3em -1.1em -0.8em;
+  padding: 0.3em 1.1em 0.6em;
+  min-height: 0;
+  background: var(--papel);
+}
+[data-formato='acostado'] .pregunta {
+  font-size: 1.15em;
+  margin-bottom: 0.3em;
+}
+[data-formato='acostado'] .opcion {
+  min-height: 6em;
+  padding: 0.4em;
+}
+[data-formato='acostado'] .opcion .figura {
+  max-height: 6.2em;
+}
+[data-formato='acostado'] .opcion.numero {
+  min-height: 3.4em;
+}
+[data-formato='acostado'] .figura-grande {
+  margin-bottom: 0.4em;
+}
+[data-formato='acostado'] .figura-grande .figura {
+  height: 6.2em;
+}
+[data-formato='acostado'] .tronco {
+  height: 4em;
+  margin: 1.1em 1.5em 1.7em;
+}
+[data-formato='acostado'] .cerradura {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 1em;
+  align-items: center;
+}
+[data-formato='acostado'] .cerradura > :is(.llave, .bandeja, .pie) {
+  grid-column: 1 / 3;
+}
+[data-formato='acostado'] .cerradura .cuenta {
+  grid-column: 1 / 3;
+}
+[data-formato='acostado'] .pausa .columna {
+  gap: 0.4em;
+}
+[data-formato='acostado'] .resumen .joya {
+  width: 9em;
+  height: 9em;
+}
+[data-formato='acostado'] .mochila {
+  grid-template-columns: 10em 1fr;
+  gap: 0.5em 1.2em;
+}
+[data-formato='acostado'] .mochila-joya .joya {
+  width: 9em;
+  height: 9em;
+}
+[data-formato='acostado'] .detalle {
+  min-height: 6em;
+}
+[data-formato='acostado'] .casillas {
+  width: 26em;
+  margin-bottom: 0.3em;
+}

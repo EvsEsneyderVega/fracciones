@@ -1,0 +1,10 @@
+/* Colores de las ventanas y botones. */
+:root {
+  --linea: #2b2140; /* contorno de todo el juego */
+  --papel: #fff4d9; /* fondo de ventanas */
+  --papel-2: #f2dca4;
+  --rubi: #c23350; /* botón principal */
+  --cian: #23808f;
+  --verde: #2f7a4d;
+  --sol: #ffc845;
+}

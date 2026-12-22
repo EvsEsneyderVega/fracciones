@@ -1,0 +1,13 @@
+/* Resumen al completar una isla. */
+.resumen {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.6em;
+  align-items: center;
+}
+.resumen p {
+  margin-bottom: 0.4em;
+}
+.resumen .fila {
+  margin-top: 0.8em;
+}

@@ -1,0 +1,48 @@
+/* Barra de arriba: objetivo, mochila y menú. */
+#hud {
+  position: absolute;
+  inset: 0.7em 0.7em auto 12.9em;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1em;
+  pointer-events: none;
+}
+#objetivo {
+  background: rgba(43, 33, 64, 0.84);
+  color: #fff;
+  padding: 0.3em 0.9em;
+  border-radius: 0.5em;
+  max-width: 30em;
+}
+#hud-botones {
+  display: flex;
+  gap: 0.5em;
+  margin-left: auto;
+  pointer-events: auto;
+}
+#hud-botones button {
+  background: var(--papel);
+  border: 0.14em solid var(--linea);
+  border-radius: 0.5em;
+  padding: 0.25em 0.7em;
+  min-height: 2.3em;
+  font-weight: 700;
+}
+#escenario[data-escena='combate'] :is(#objetivo, #boton-mochila) {
+  display: none;
+}
+kbd {
+  font:
+    700 0.75em 'Andika',
+    sans-serif;
+  border: 1px solid currentColor;
+  border-radius: 0.3em;
+  padding: 0 0.35em;
+  margin-left: 0.2em;
+}
+@media (pointer: coarse) {
+  kbd {
+    display: none;
+  }
+}

@@ -1,0 +1,163 @@
+/* Celular parado: retos, taller y mapa. */
+/* Rompecabezas, taller y mapa */
+[data-formato='vertical'] .rompe {
+  --entero: 21.5em;
+  --celda: 2.5em;
+}
+@media (max-aspect-ratio: 10/18) {
+  [data-formato='vertical'] .rompe {
+    --celda: 3.3em;
+  }
+}
+[data-formato='vertical'] .rompe .pieza .fraccion {
+  font-size: 1.05em;
+}
+[data-formato='vertical'] .rompe .cuenta {
+  font-size: 1.12em;
+}
+[data-formato='vertical'] :is(.casilla-hueco, .ficha) {
+  width: 5.2em;
+  height: 5.8em;
+}
+[data-formato='vertical'] .ficha {
+  padding: 0.3em 0.35em;
+}
+[data-formato='vertical'] .ecuacion {
+  gap: 0.3em;
+}
+[data-formato='vertical'] .signo {
+  font-size: 1.6em;
+}
+[data-formato='vertical'] .fichas {
+  gap: 0.4em;
+  padding: 0.7em 0.3em;
+}
+[data-formato='vertical'] .mosaico-mesa {
+  flex-direction: column;
+}
+[data-formato='vertical'] .mosaico .bandeja {
+  align-self: stretch;
+  min-height: 7em;
+  gap: 0.6em;
+  padding: 0.6em;
+}
+[data-formato='vertical'] .rompe .regla {
+  margin-top: 2.9em;
+}
+[data-formato='vertical'] .quitar .regla {
+  margin-top: 0.4em;
+}
+[data-formato='vertical'] .pregunta {
+  font-size: 1.2em;
+}
+[data-formato='vertical'] .taller-juego {
+  padding: 0.6em 0.7em;
+}
+[data-formato='vertical'] .mapa-islas button {
+  width: 38%;
+  height: 14%;
+}
+[data-formato='vertical'] .mapa-panel {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.6em;
+}
+[data-formato='vertical'] .mapa-panel .boton {
+  flex: 1;
+}
+
+/* Lectura */
+[data-formato='vertical'] .lectura-mesa {
+  flex-direction: column;
+  gap: 1.1em;
+}
+[data-formato='vertical'] .figura-leer .figura {
+  height: 11em;
+}
+[data-formato='vertical'] .figura-leer .barra {
+  height: auto;
+  width: 21em;
+}
+[data-formato='vertical'] .tarros {
+  grid-auto-flow: column;
+  gap: 0.4em;
+}
+[data-formato='vertical'] .tarro {
+  flex-direction: column;
+  gap: 0.15em;
+  padding: 0.4em 0.7em;
+}
+[data-formato='vertical'] .tarro .fraccion {
+  margin: 0;
+}
+[data-formato='vertical'] .fraccion-grande {
+  gap: 0.3em;
+}
+[data-formato='vertical'] .parejas {
+  gap: 0.7em;
+}
+[data-formato='vertical'] .carta {
+  min-height: 5.4em;
+  padding: 0.35em;
+}
+
+/* Enteros */
+[data-formato='vertical'] .canasta-dentro {
+  padding: 0.45em;
+  gap: 0.35em;
+  min-height: 9.6em;
+  align-content: flex-start;
+}
+[data-formato='vertical'] .tarjeta {
+  width: 4em;
+  height: 4em;
+}
+[data-formato='vertical'] .tarjeta .fraccion {
+  font-size: 1.2em;
+}
+[data-formato='vertical'] .vaso {
+  height: 11em;
+}
+[data-formato='vertical'] .jarras {
+  grid-template-columns: 1fr 1fr;
+}
+[data-formato='vertical'] .jarras > :is(.rotulo-vaso, .boton) {
+  grid-column: 1 / 3;
+}
+[data-formato='vertical'] .jarras .tarro {
+  flex-direction: row;
+}
+[data-formato='vertical'] .carta:has(.luna, .pedazo) {
+  min-height: 6.4em;
+}
+
+/* Comparar */
+[data-formato='vertical'] .plato {
+  width: 8em;
+}
+[data-formato='vertical'] .balanza {
+  height: 12.5em;
+}
+[data-formato='vertical'] .poste {
+  height: 9.5em;
+}
+[data-formato='vertical'] .recta {
+  margin-inline: 1.4em;
+}
+[data-formato='vertical'] .marca-recta {
+  width: 2.2em;
+  margin-left: -1.1em;
+}
+[data-formato='vertical'] .bandera {
+  font-size: 0.92em;
+  padding: 0.1em;
+}
+[data-formato='vertical'] .en-fila {
+  display: flex;
+}
+[data-formato='vertical'] .en-fila .tarro {
+  flex-direction: row;
+}
+[data-formato='vertical'] .opcion.signo-boton {
+  padding: 0.45em 0.3em;
+}

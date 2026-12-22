@@ -1,6 +1,6 @@
 /* ============================================================
    INTRO: una lista de escenas en orden.
-   "dibujo" es el nombre de una función de js/escenas/intro.js
+   "dibujo" es el nombre de un archivo de dibujo/cuadros
    Dibujos disponibles: castillo, hechicero, ruptura, islas, viaje
    ============================================================ */
 JUEGO.datos.intro = [

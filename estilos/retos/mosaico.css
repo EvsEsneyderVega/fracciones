@@ -1,0 +1,70 @@
+/* Reto "mosaico". */
+.mosaico-mesa {
+  display: flex;
+  gap: 1.4em;
+  align-items: center;
+  justify-content: center;
+}
+.tabla {
+  position: relative;
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(var(--w), var(--celda));
+  outline: 0.2em solid var(--linea);
+  background: #fff;
+}
+.celda {
+  width: var(--celda);
+  height: var(--celda);
+  border: 0.07em dashed #9d93ae;
+  background: none;
+  padding: 0;
+  cursor: default;
+}
+.esperando .celda {
+  background: #fff3c9;
+  cursor: pointer;
+}
+.mosaico .bandeja {
+  flex: 1;
+  min-height: 10em;
+  align-content: center;
+  gap: 1.1em;
+}
+.figura-pieza {
+  position: relative;
+  flex: none;
+  width: calc(var(--w) * var(--celda));
+  height: calc(var(--h) * var(--celda));
+  touch-action: none;
+  pointer-events: none;
+}
+.figura-pieza > span:not(.fraccion) {
+  position: absolute;
+  left: calc(var(--x) * var(--celda));
+  top: calc(var(--y) * var(--celda));
+  width: var(--celda);
+  height: var(--celda);
+  background: var(--tinte);
+  border: 0.12em solid var(--linea);
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+}
+.figura-pieza .fraccion {
+  background: var(--papel);
+  border-radius: 0.25em;
+}
+.figura-pieza.elegida > span:not(.fraccion) {
+  box-shadow: 0 0 0 0.22em var(--sol);
+}
+.figura-pieza.puesta {
+  position: absolute;
+  left: calc(var(--px) * var(--celda));
+  top: calc(var(--py) * var(--celda));
+}
+.figura-pieza.puesta.volando {
+  position: absolute;
+}

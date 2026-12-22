@@ -1,0 +1,66 @@
+/* Reto "cortar": el tronco y las sierras. */
+.tronco {
+  position: relative;
+  display: flex;
+  height: 6em;
+  margin: 1.6em 1.5em 2em;
+  border: 0.18em solid var(--linea);
+  border-radius: 1em;
+  background: #c99358;
+}
+.trozo {
+  height: 100%;
+  background: repeating-linear-gradient(0deg, #c99358 0 1em, #bb8449 1em 1.15em);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+.trozo:first-child {
+  border-radius: 0.8em 0 0 0.8em;
+}
+.trozo.grande {
+  background: #ffb3a8;
+}
+.trozo.grande::after {
+  content: 'Grande';
+}
+.trozo.chico {
+  background: #a9dde4;
+}
+.trozo.chico::after {
+  content: 'Chica';
+  font-size: 0.85em;
+}
+.trozo.justo {
+  background: #bfe6b4;
+}
+.sierra {
+  position: absolute;
+  top: -1em;
+  bottom: -1em;
+  width: 2.6em;
+  margin-left: -1.3em;
+  background: none;
+  border: none;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.sierra::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc(50% - 0.14em);
+  background: var(--linea);
+}
+.sierra::after {
+  content: '◀ ▶';
+  position: absolute;
+  bottom: -1em;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--sol);
+  border: 0.14em solid var(--linea);
+  border-radius: 0.5em;
+  font-size: 0.8em;
+  padding: 0.1em 0.4em;
+  white-space: nowrap;
+}

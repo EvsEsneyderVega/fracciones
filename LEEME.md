@@ -15,77 +15,72 @@ Juego de fracciones para tercero de primaria. Abre `index.html` con doble clic: 
 
 En celular y tableta aparecen botones en la pantalla. Funciona en vertical y en horizontal. La cruceta se usa apoyando el dedo y deslizándolo, sin levantarlo.
 
-## Qué archivo cambiar
+## Cómo está organizado
 
-Los archivos de `datos/` se pueden editar sin saber programar mucho. Cada uno explica arriba cómo se usa.
+```
+index.html      la página
+arranque/       la lista de archivos del juego y el que los carga
+islas/          una carpeta por isla, con todo lo suyo
+datos/          lo que comparten todas las islas
+juego/          las reglas: explorar, combatir, resolver retos, inventar ejercicios...
+dibujo/         lo que pinta en la pantalla
+motor/          lo que serviría para cualquier otro juego: teclado, sonido, guardado, ventanas
+estilos/        el aspecto de ventanas y botones, y cómo se acomoda en el celular
+fuentes/        las letras
+```
+
+La regla es que cada archivo hace una sola cosa:
+
+- **`islas/`** dice qué hay en cada isla. No tiene reglas del juego.
+- **`juego/`** decide qué pasa. No pinta el mundo.
+- **`dibujo/`** solo pinta. No cambia vidas, premios ni avance.
+- **`motor/`** no sabe nada de fracciones ni de islas.
+
+## Qué archivo cambiar
 
 | Quiero cambiar... | Archivo |
 |---|---|
-| El mapa, y dónde va cada enemigo, altar y cofre | `datos/isla1.js`, `isla2.js`, `isla3.js` e `isla4.js` |
-| Las preguntas de los altares | `datos/retos_tercero.js` (isla 1), y `retos_isla2.js`, `3` y `4` |
-| El taller de práctica: niveles, rondas y premio | `datos/taller.js` |
+| Algo de una isla: mapa, retos, diálogos, enemigos, llaves, colores, música | la carpeta `islas/isla1`, `isla2`... (se explica en `islas/LEEME.md`) |
+| El dibujo de un enemigo, un fondo de combate o una puerta | `islas/isla.../dibujos/` |
+| El taller: niveles, rondas y premio | `datos/taller.js` |
 | El mapa de viaje: nombres y temas de las 8 islas | `datos/mapa.js` |
-| Las piezas de las llaves | `datos/llaves.js` |
-| La vida, velocidad y disparos de los enemigos, y los niveles de dificultad | `datos/enemigos.js` |
-| Lo que dicen los personajes | `datos/textos.js` (isla 1), y `textos_isla2.js`, `3` y `4` |
-| La historia del comienzo | `datos/intro.js` |
-| Los objetos de la mochila y los corazones iniciales | `datos/objetos.js` |
-| La música | `datos/musica.js` |
-| Los colores del mundo | comienzo de `js/motor/dibujo.js` |
-| Los personajes y enemigos dibujados | `js/motor/dibujo_personajes.js` |
-| Los colores y botones de las ventanas | `css/base.css` y `css/pantallas.css` |
-| Cómo se acomoda en el celular | `css/movil.css` |
+| Los niveles de dificultad | `datos/dificultad.js` |
+| Con qué empieza una partida | `datos/inicio.js` |
+| La historia del comienzo | `datos/intro.js`, y sus dibujos en `dibujo/cuadros/` |
+| Los colores del mundo | `datos/colores.js` |
+| Los colores de las ventanas y botones | `estilos/base/variables.css` |
+| Cómo se acomoda en el celular | `estilos/movil/` |
+| La velocidad, el salto y la recarga del héroe en combate | `juego/combate/fisica/medidas.js` |
+| Cómo se mueve un tipo de enemigo | `juego/combate/conductas/` |
+| Cómo funciona un tipo de reto | `juego/retos/tipos/` |
+| Cómo se inventan los ejercicios del taller | `juego/generador/tipos/` |
 
-`js/motor/` es la parte común que servirá para todos los juegos. `js/escenas/` tiene cada pantalla: título, intro, isla, combate, retos, rompecabezas, taller, cerradura, mapa y final.
+Para entender una pantalla, empieza por su `escena.js` (por ejemplo `juego/combate/escena.js`): es corta y dice en qué orden pasan las cosas.
 
-## Agregar un reto
+## Crear un archivo nuevo
 
-1. En `datos/retos_tercero.js`, copia un reto, cámbiale el nombre y edita la pregunta.
-2. En `datos/isla1.js`, agrega ese nombre a la lista `retos` de un altar.
+1. Crea el archivo en la carpeta que le toca.
+2. Agrégalo en `arranque/archivos.js`, sin `.js`. Si falta o está mal escrito, el juego lo avisa en la pantalla.
 
-## Rompecabezas de sumas y restas
+Todos los archivos tienen la misma forma. Arriba se piden las partes de `JUEGO` que se van a usar y después se agrega la nueva:
 
-Son cuatro tipos de reto y se agregan igual que los demás:
+```js
+/* Qué hace este archivo. */
+{
+  const { combate, pelea } = JUEGO;
 
-- `armar`: juntar piezas hasta llegar a una fracción (suma).
-- `quitar`: sacar piezas hasta que quede una fracción (resta).
-- `completar`: poner las fichas que faltan en una suma o una resta.
-- `mosaico`: encajar figuras hasta formar 1 entero.
+  combate.miFuncion = function () { ... };
+}
+```
 
-Hay un ejemplo de cada uno al final de `datos/retos_tercero.js`. En el taller de la aldea los ejercicios se inventan solos.
+Las llaves `{ }` de afuera evitan que los nombres de un archivo choquen con los de otro.
 
-## Agregar otra isla
+- **Conducta de enemigo**: crea `juego/combate/conductas/nada.js` con `combate.conductas.nada = function (dt) { ... }` y úsala en una ficha con `conducta: 'nada'`.
+- **Tipo de reto**: crea `juego/retos/tipos/sumar.js` con `retos.tipos.sumar = function (reto, responder) { ... }`. Devuelve lo que se ve y llama a `responder(true)` o `responder(false)`.
 
-1. Copia `datos/isla4.js` como `datos/isla5.js` y cambia `isla4` por `isla5` en la primera línea de código.
-2. Agrega `<script src="datos/isla5.js"></script>` en `index.html`, debajo de la isla 4.
-3. En el cofre final cambia `fragmento: 4` por `fragmento: 5`.
-4. Crea sus llaves en `datos/llaves.js`, con nombres de pieza que no se repitan, y sus enemigos en `datos/enemigos.js`.
+## Al publicar cambios
 
-La isla aparece sola en el mapa y se abre al conseguir el fragmento de la anterior. Cada isla guarda su propio avance, así que puedes repetir las letras del mapa. También puede tener sus propios `colores`, `bienvenida`, `dialogoFinal` y juegos del taller.
-
-## Retos de lectura (isla 2)
-
-- `escribir`: mirar una figura y escribir su fracción.
-- `parejas`: unir figuras con fracciones.
-- `colorear`: pintar partes con uno o varios colores.
-
-Se explican al comienzo de `datos/retos_isla2.js`.
-
-## Retos de enteros (isla 3)
-
-- `clasificar`: separar las fracciones que son 1 de las que no llegan.
-- `lunas`: encontrar el pedazo que falta para 1.
-- `vaso`: echar jarras hasta llenar justo hasta 1.
-
-Se explican al comienzo de `datos/retos_isla3.js`. Los enemigos con `meta: 'llenar'` se completan hasta 1 en vez de vaciarse.
-
-## Retos de comparar (isla 4)
-
-- `comparar`: elegir el signo entre dos fracciones; la balanza se inclina.
-- `ordenar`: poner fracciones de menor a mayor.
-- `recta`: ubicar fracciones entre 0 y 1.
-
-Se explican al comienzo de `datos/retos_isla4.js`. Los enemigos con `meta: 'comparar'` piden la fracción mayor o la menor.
+Sube el número de `VERSION` en `arranque/archivos.js`. Así los celulares no mezclan archivos viejos con nuevos.
 
 ## Guardado
 

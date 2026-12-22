@@ -1,0 +1,189 @@
+/* Retos de comparar: balanza, ordenar y recta. */
+.balanza {
+  position: relative;
+  height: 14.5em;
+  max-width: 30em;
+  margin: 0 auto 0.8em;
+}
+.poste {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 1em;
+  height: 11.5em;
+  margin-left: -0.5em;
+  background: #dc9f1d;
+  border: 0.16em solid var(--linea);
+  border-radius: 0.5em 0.5em 0 0;
+}
+.poste::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -0.1em;
+  width: 9em;
+  height: 1.1em;
+  transform: translateX(-50%);
+  background: #dc9f1d;
+  border: 0.16em solid var(--linea);
+  border-radius: 0.6em 0.6em 0 0;
+}
+.brazo {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 2.6em;
+  height: 0.9em;
+  background: #ffc845;
+  border: 0.16em solid var(--linea);
+  border-radius: 0.5em;
+  transition: transform 0.5s;
+  z-index: 1;
+}
+.plato {
+  position: absolute;
+  top: 0.7em;
+  width: 9.6em;
+  height: 7em;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.3em;
+  background: #fff;
+  border: 0.16em solid var(--linea);
+  border-radius: 0.5em 0.5em 3em 3em;
+  padding: 0.3em 0.6em 0.8em;
+  transition: transform 0.5s;
+  font-size: 1em;
+}
+.plato:first-child {
+  left: -1.4em;
+}
+.plato:last-child {
+  right: -1.4em;
+}
+.plato .fraccion {
+  font-size: 1.5em;
+}
+.plato .figura {
+  height: 1.9em;
+  width: 100%;
+}
+[data-lado='izq'] .brazo {
+  transform: rotate(-9deg);
+}
+[data-lado='izq'] .plato {
+  transform: rotate(9deg);
+}
+[data-lado='der'] .brazo {
+  transform: rotate(9deg);
+}
+[data-lado='der'] .plato {
+  transform: rotate(-9deg);
+}
+.signo-boton {
+  min-height: 0;
+  padding: 0.3em 0.6em;
+  max-width: 9em;
+}
+.signo-boton .signo {
+  line-height: 1.1;
+}
+.signo-boton small {
+  font-weight: 700;
+  font-size: 0.9em;
+}
+.de-menor {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  font-weight: 700;
+  max-width: 32em;
+  margin: -0.4em auto 0.8em;
+}
+.flecha {
+  flex: 1;
+  height: 0.2em;
+  background: var(--linea);
+  position: relative;
+}
+.flecha::after {
+  content: '';
+  position: absolute;
+  right: -0.1em;
+  top: -0.45em;
+  border: 0.55em solid transparent;
+  border-left: 0.85em solid var(--linea);
+  border-right: 0;
+}
+.ficha.mal {
+  background: #ffd0d2;
+}
+.recta {
+  position: relative;
+  height: 8em;
+  margin: 0.4em 2.6em 1em;
+}
+.recta::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2.6em;
+  height: 0.28em;
+  background: var(--linea);
+}
+.marca-recta {
+  position: absolute;
+  bottom: 0.9em;
+  width: 3em;
+  height: 7em;
+  margin-left: -1.5em;
+  background: none;
+  border: none;
+  padding: 0;
+}
+.raya-recta {
+  position: absolute;
+  left: 50%;
+  bottom: 1em;
+  width: 0.22em;
+  height: 1.6em;
+  margin-left: -0.11em;
+  background: var(--linea);
+}
+.marca-recta:hover .raya-recta {
+  background: var(--rubi);
+}
+.bandera {
+  display: none;
+  position: absolute;
+  left: 50%;
+  bottom: 2.7em;
+  transform: translateX(-50%);
+  border: 0.16em solid var(--linea);
+  border-radius: 0.5em;
+  padding: 0.15em 0.25em;
+}
+.con .bandera {
+  display: block;
+}
+.extremo {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  transform: translateX(-50%);
+  font-weight: 700;
+  font-size: 1.25em;
+}
+.extremo.uno {
+  left: 100%;
+}
+.en-fila {
+  display: flex;
+  justify-content: center;
+  gap: 0.7em;
+}
+.en-fila .tarro .fraccion {
+  font-size: 1.15em;
+}

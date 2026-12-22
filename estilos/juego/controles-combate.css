@@ -1,0 +1,34 @@
+/* Controles del combate: izquierda y derecha a un lado; rayos y salto al otro. */
+#escenario[data-escena='combate'] #cruceta {
+  width: 11em;
+  height: 5.2em;
+  border-radius: 1.2em;
+}
+#escenario[data-escena='combate'] #cruceta span {
+  width: 4.7em;
+  height: 4em;
+  top: calc(50% - 2em);
+  left: 0.5em;
+}
+#escenario[data-escena='combate'] #cruceta [data-dir='der'] {
+  left: auto;
+  right: 0.5em;
+}
+#escenario[data-escena='combate'] #cruceta :is([data-dir='arriba'], [data-dir='abajo']) {
+  display: none;
+}
+#escenario[data-escena='combate'] #tactil-combate {
+  display: flex;
+  gap: 0.7em;
+  align-items: flex-end;
+}
+#tactil-combate button {
+  width: 5em;
+  height: 5em;
+}
+#tactil [data-accion='ataque1'] {
+  background: #ff8f5a;
+}
+#tactil [data-accion='ataque2'] {
+  background: #4cc9d8;
+}

@@ -1,8 +1,8 @@
 /* ============================================================
    MAPA DE VIAJE: las 8 islas, en orden.
-   Una isla se puede visitar cuando existe su archivo (datos/isla2.js...)
+   Una isla se puede visitar cuando existe su carpeta (islas/isla2...)
    y ya se consiguió el fragmento de la isla anterior.
-   Mientras no exista su archivo, aparece entre nubes.
+   Mientras no exista, aparece entre nubes.
    ============================================================ */
 JUEGO.datos.mapa = [
   { id: 'isla1', nombre: 'Isla de las Partes Iguales', tema: 'Partes iguales de un entero',        color: '#79b851' },

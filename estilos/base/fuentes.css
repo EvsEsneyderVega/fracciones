@@ -1,0 +1,16 @@
+/* Las letras del juego. */
+@font-face {
+  font-family: 'Andika';
+  font-weight: 400;
+  src: url('../../fuentes/andika-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Andika';
+  font-weight: 700;
+  src: url('../../fuentes/andika-latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Almendra';
+  font-weight: 700;
+  src: url('../../fuentes/almendra-latin-700-normal.woff2') format('woff2');
+}

@@ -1,0 +1,23 @@
+/* Diálogos. */
+.dialogo {
+  align-self: end;
+  width: 46em;
+  max-width: 94%;
+  margin-bottom: 1.2em;
+  background: var(--papel);
+  border: 0.18em solid var(--linea);
+  border-radius: 0.9em;
+  padding: 0.8em 1.3em 1em;
+  cursor: pointer;
+}
+.dialogo h3 {
+  color: var(--rubi);
+  font-size: 1.35em;
+}
+.dialogo-texto {
+  font-size: 1.2em;
+  min-height: 3.4em;
+}
+.dialogo .fila {
+  justify-content: flex-end;
+}

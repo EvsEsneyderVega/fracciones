@@ -1,0 +1,55 @@
+/* Reto "completar": la operación y sus fichas. */
+.ecuacion {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0.6em 0 1.1em;
+}
+.signo {
+  font-size: 1.9em;
+  font-weight: 700;
+}
+.casilla-hueco,
+.ficha {
+  width: 7em;
+  height: 6.4em;
+  border-radius: 0.6em;
+}
+.casilla-hueco {
+  border: 0.18em dashed var(--linea);
+  background: #fff;
+  display: grid;
+  place-items: center;
+}
+.ficha {
+  border: 0.16em solid var(--linea);
+  background: #a5e8ef;
+  padding: 0.3em 0.6em;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.3em;
+  touch-action: none;
+  cursor: grab;
+}
+.ficha .fraccion {
+  font-size: 1.35em;
+}
+.ficha .figura {
+  height: 1.7em;
+}
+.ficha.fija {
+  background: var(--papel-2);
+  cursor: default;
+}
+.casilla-hueco .ficha {
+  margin: -0.18em;
+}
+.ficha.volando,
+.figura-pieza.volando {
+  position: relative;
+  z-index: 5;
+  opacity: 0.92;
+  cursor: grabbing;
+}

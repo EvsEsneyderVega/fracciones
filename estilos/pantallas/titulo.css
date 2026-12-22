@@ -1,0 +1,81 @@
+/* Pantalla de título. */
+.titulo {
+  justify-self: start;
+  margin-left: 3.2em;
+  width: 28em;
+  color: #fff;
+}
+.titulo h1 {
+  font-size: 4.3em;
+  line-height: 0.95;
+  text-shadow: 0 0.06em 0 var(--linea);
+}
+.titulo > p {
+  font-size: 1.25em;
+  margin: 0.4em 0 1em;
+}
+.titulo ul {
+  list-style: none;
+  display: grid;
+  gap: 0.55em;
+  margin-bottom: 0.9em;
+}
+.espacio {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8em;
+  background: var(--papel);
+  color: var(--linea);
+  border: 0.15em solid var(--linea);
+  border-radius: 0.7em;
+  padding: 0.5em 0.8em;
+}
+.espacio > div:first-child {
+  display: grid;
+  line-height: 1.3;
+}
+.espacio .fila {
+  flex-wrap: nowrap;
+  gap: 0.5em;
+}
+.espacio .boton {
+  padding: 0.3em 0.75em;
+  white-space: nowrap;
+}
+.opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+}
+.interruptor {
+  border: 0.13em solid var(--linea);
+  border-radius: 0.5em;
+  background: var(--papel);
+  color: var(--linea);
+  padding: 0.25em 0.7em;
+  min-height: 2.3em;
+  display: flex;
+  gap: 0.7em;
+  justify-content: space-between;
+  align-items: center;
+}
+.interruptor[aria-checked='true'] strong {
+  color: var(--verde);
+}
+.heroe {
+  background: #fff;
+  border: 0.15em solid var(--linea);
+  border-radius: 0.7em;
+  padding: 0.4em 1.4em 0.7em;
+  font-weight: 700;
+  display: grid;
+  justify-items: center;
+}
+.heroe:hover {
+  background: var(--papel-2);
+}
+.heroe canvas {
+  width: 8em;
+  height: 8em;
+}

@@ -1,0 +1,137 @@
+/* La llave rota. También las piezas, la bandeja y la cuenta, que usan los rompecabezas.
+   --entero es lo que mide 1 llave entera */
+.cerradura {
+  --entero: 25em;
+}
+.llave {
+  display: flex;
+  align-items: center;
+  margin: 0.4em 0 0.6em 1em;
+}
+.llave-cabeza {
+  width: 7em;
+  height: 7em;
+  border-radius: 50%;
+  border: 1.5em solid var(--metal);
+  outline: 0.16em solid var(--linea);
+  box-shadow: inset 0 0 0 0.16em var(--linea);
+  flex: none;
+  margin-right: -0.2em;
+}
+.llave-cuerpo {
+  position: relative;
+  height: 5em;
+  flex: 1;
+}
+.hueco {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--entero);
+  height: 100%;
+  border: 0.16em dashed var(--linea);
+  border-left: none;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  color: #6c6180;
+}
+.molde {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  display: flex;
+}
+.pieza {
+  padding: 0;
+  width: calc(var(--v) * var(--entero));
+  height: 5em;
+  flex: none;
+  border: 0.16em solid var(--linea);
+  border-radius: 0.25em;
+  background: linear-gradient(var(--brillo, #d9cfe4) 0 22%, var(--metal, #b3a8bd) 22%);
+  font-size: 1em;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  cursor: grab;
+}
+.pieza .fraccion {
+  font-size: 1.4em;
+  background: var(--papel);
+  border-radius: 0.25em;
+  padding: 0 0.1em;
+}
+.pieza.volando {
+  position: relative;
+  z-index: 5;
+  cursor: grabbing;
+  opacity: 0.9;
+}
+.marca {
+  position: absolute;
+  left: var(--entero);
+  top: -1.5em;
+  height: 7.4em;
+  border-left: 0.2em dashed var(--linea);
+  padding-left: 0.3em;
+  line-height: 1;
+  font-weight: 700;
+  pointer-events: none;
+}
+.pasada .marca {
+  border-left: 0.3em solid var(--rubi);
+  color: var(--rubi);
+}
+.completa .pieza {
+  border-inline-color: transparent;
+  background: linear-gradient(var(--brillo) 0 22%, var(--metal) 22%);
+}
+.bandeja {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7em;
+  justify-content: center;
+  background: var(--papel-2);
+  border-radius: 0.7em;
+  padding: 0.8em;
+  min-height: 6.6em;
+}
+.bandeja .pieza {
+  --metal: #b9adc6;
+  --brillo: #e4dbee;
+}
+.cuenta {
+  text-align: center;
+  font-size: 1.4em;
+  font-weight: 700;
+  min-height: 2.5em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: pre;
+}
+
+/* Dientes de la llave */
+.llave-cuerpo::before,
+.llave-cuerpo::after {
+  content: '';
+  position: absolute;
+  top: calc(100% - 0.16em);
+  width: 1.8em;
+  height: 1.5em;
+  background: var(--metal);
+  border: 0.16em solid var(--linea);
+  border-top: none;
+}
+.llave-cuerpo::before {
+  left: calc(var(--entero) - 5em);
+}
+.llave-cuerpo::after {
+  left: calc(var(--entero) - 2.2em);
+  height: 2.1em;
+}
+.llave {
+  margin-bottom: 1.6em;
+}

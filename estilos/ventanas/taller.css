@@ -1,0 +1,32 @@
+/* Taller de práctica. */
+.taller-juegos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7em;
+  margin-top: 0.6em;
+}
+.taller-juego {
+  display: grid;
+  gap: 0.15em;
+  text-align: left;
+  background: #fff;
+  border: 0.16em solid var(--linea);
+  border-radius: 0.7em;
+  padding: 0.7em 1em;
+}
+.taller-juego:hover {
+  background: #fffaf0;
+}
+.taller-juego strong {
+  font:
+    700 1.4em 'Almendra',
+    serif;
+  color: var(--rubi);
+}
+.taller-juego small {
+  font-size: 0.9em;
+  font-weight: 700;
+}
+.ventana.pequena .fila {
+  gap: 0.5em;
+}

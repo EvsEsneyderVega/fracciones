@@ -1,0 +1,31 @@
+/* Botones y filas. */
+.boton {
+  border: 0.14em solid var(--linea);
+  border-radius: 0.5em;
+  padding: 0.4em 1em;
+  min-height: 2.6em;
+  background: var(--rubi);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 0.2em 0 var(--linea);
+}
+.boton:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+.boton:active:not(:disabled) {
+  transform: translateY(0.15em);
+  box-shadow: 0 0.05em 0 var(--linea);
+}
+.boton.suave {
+  background: #fff;
+  color: var(--linea);
+}
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7em;
+  align-items: center;
+}
+.fila.centro {
+  justify-content: center;
+}

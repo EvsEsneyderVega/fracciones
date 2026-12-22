@@ -34,6 +34,14 @@ JUEGO.datos.objetos = {
     nombre: 'Farol', icono: 'farol', color: '#ffc845',
     descripcion: 'Alumbra los lugares oscuros. Con él puedes entrar a la cueva del norte.'
   },
+  botas: {
+    nombre: 'Botas de salto', icono: 'botas', color: '#e0566f',
+    descripcion: 'Con ellas, los hongos saltarines te lanzan de un islote a otro. Acércate a un hongo celeste.'
+  },
+  pesa: {
+    nombre: 'Pesa dorada', icono: 'pesa', color: '#ffc845',
+    descripcion: 'Sirve para equilibrar las puertas con balanza de la torre.'
+  },
   mediaManzana: {
     nombre: 'Media manzana', icono: 'manzana', color: '#e5484d',
     descripcion: '{1/2} manzana. Con dos mitades formas 1 entera y recuperas 1 corazón.',

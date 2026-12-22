@@ -7,7 +7,7 @@ JUEGO.taller = (() => {
 
   function nuevo(id) {                       // evita repetir el mismo ejercicio dos veces seguidas
     let r, clave, n = 0;
-    do { r = JUEGO.generador.crear(T.juegos[id].tipo, nivel(id)); clave = JSON.stringify([r.objetivo, r.dejar, r.operacion, r.piezas, r.figura, r.figuras, r.pedidos, r.tarjetas, r.lunas, r.inicio, r.jarras]); } while (clave === anterior && ++n < 8);
+    do { r = JUEGO.generador.crear(T.juegos[id].tipo, nivel(id)); clave = JSON.stringify([r.objetivo, r.dejar, r.operacion, r.piezas, r.figura, r.figuras, r.pedidos, r.tarjetas, r.lunas, r.inicio, r.jarras, r.a, r.b, r.fracciones]); } while (clave === anterior && ++n < 8);
     anterior = clave; return r;
   }
   let juegos = T.juegosIniciales;

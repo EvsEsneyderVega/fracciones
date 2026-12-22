@@ -161,3 +161,11 @@
 [data-formato='acostado'] .canastas { margin-top: .4em; } [data-formato='acostado'] .canasta-titulo { min-height: 1.9em; padding: .1em; } [data-formato='acostado'] .canasta-dentro { min-height: 4em; padding: .3em; flex-wrap: nowrap; }
 [data-formato='acostado'] .vaso { height: 9.4em; width: 7em; } [data-formato='acostado'] .jarras { gap: .3em; } [data-formato='acostado'] .jarras .boton { padding-block: .1em; min-height: 2.1em; }
 [data-formato='acostado'] .carta:has(.luna, .pedazo) { display: flex; justify-content: center; align-items: center; min-height: 4.6em !important; } [data-formato='acostado'] .carta:has(.luna, .pedazo) .figura { width: 4em; }
+
+/* Comparar */
+[data-formato='vertical'] .plato { width: 8em; } [data-formato='vertical'] .balanza { height: 12.5em; } [data-formato='vertical'] .poste { height: 9.5em; } [data-formato='vertical'] .recta { margin-inline: 1.4em; } [data-formato='vertical'] .marca-recta { width: 2.2em; margin-left: -1.1em; } [data-formato='vertical'] .bandera { font-size: .92em; padding: .1em; }
+[data-formato='vertical'] .en-fila { display: flex; } [data-formato='vertical'] .en-fila .tarro { flex-direction: row; }
+[data-formato='acostado'] .comparar { display: flex; align-items: center; justify-content: center; gap: 1.6em; } [data-formato='acostado'] .balanza { flex: 1; height: 11.6em; margin: 0; max-width: 25em; } [data-formato='acostado'] .poste { height: 9em; } [data-formato='acostado'] .plato { height: 5.6em; } [data-formato='acostado'] .plato .fraccion { font-size: 1.2em; } [data-formato='acostado'] .signos { flex-direction: column; gap: .35em; } [data-formato='acostado'] .signo-boton { display: flex; gap: .6em; align-items: center; width: 10.5em; max-width: none; padding: .1em .6em; }
+[data-formato='acostado'] .de-menor { margin: -.1em auto .35em; } [data-formato='acostado'] .recta { height: 6.8em; margin-bottom: .4em; } [data-formato='acostado'] .marca-recta { height: 6em; }
+[data-formato] .opcion.signo-boton { min-height: 0; padding: .35em .5em; } [data-formato='vertical'] .opcion.signo-boton { padding: .45em .3em; }
+[data-formato='acostado'] .signos .signo-boton { flex: none; min-height: 3em; }

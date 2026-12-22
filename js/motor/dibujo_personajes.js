@@ -13,7 +13,10 @@ Object.assign(JUEGO.dibujo, (() => {
     tiza: { piel: '#f0c49c', pelo: '#e8c25a', ropa: '#c26be8', bufanda: '#fff', bajita: true },
     nieves: { piel: '#f0cdb0', pelo: '#dfe8f5', ropa: '#2c6c9c', bufanda: '#ffc845', largo: true },
     tempano: { piel: '#c98a5e', pelo: '#4a3550', ropa: '#c23350', bufanda: '#fff4d9' },
-    copito: { piel: '#8a5a3f', pelo: '#2a1c33', ropa: '#4cc9d8', bufanda: '#ff5d73', bajita: true }
+    copito: { piel: '#8a5a3f', pelo: '#2a1c33', ropa: '#4cc9d8', bufanda: '#ff5d73', bajita: true },
+    romana: { piel: '#c98a5e', pelo: '#5b3a66', ropa: '#e09a3a', bufanda: '#33bfa6', largo: true },
+    quilate: { piel: '#e8b48c', pelo: '#3a2238', ropa: '#6f4aa0', bufanda: '#ffc845' },
+    gramo: { piel: '#a86f4a', pelo: '#c25a2b', ropa: '#33bfa6', bufanda: '#ffc845', bajita: true }
   };
 
   /* dir: abajo, arriba, izq, der. andar: 0 quieto, o un número que crece al caminar. */
@@ -77,6 +80,26 @@ Object.assign(JUEGO.dibujo, (() => {
       const g = Math.sin(t * 9) * .06; c.save(); c.rotate(g);
       caja(c, -4, -62, 8, 30, 4, '#e0a868', C.linea, 2); caja(c, -8, -36, 16, 9, 1, '#c9c4d0', C.linea, 2);
       c.beginPath(); c.moveTo(-9, -27); c.quadraticCurveTo(-20, -8, -9, 0); c.lineTo(9, 0); c.quadraticCurveTo(20, -8, 9, -27); c.closePath(); forma(c, col, C.linea, 2); ojos(c, -2, -14, .8); cejas(c, -2, -19, .8); c.restore();
+    },
+    hongo(c, t, col) {
+      const s = Math.sin(t * 5) * 1.4; for (const k of [-8, 8]) elipse(c, k, -2, 5, 3, C.linea, null);
+      c.beginPath(); c.moveTo(-11, -3); c.quadraticCurveTo(-9, -14, -10, -20); c.lineTo(10, -20); c.quadraticCurveTo(9, -14, 11, -3); c.closePath(); forma(c, '#fbeed6', C.linea, 2);
+      c.beginPath(); c.moveTo(-22, -18); c.bezierCurveTo(-20, -44 - s, 20, -44 - s, 22, -18); c.quadraticCurveTo(0, -12, -22, -18); c.closePath(); forma(c, col, C.linea, 2);
+      for (const [x, y, r] of [[-10, -26, 3.6], [3, -32, 4], [13, -23, 3]]) elipse(c, x, y - s * .5, r, r * .8, '#fff4d9', null); ojos(c, -1, -10, .72); cejas(c, -1, -14, .72);
+    },
+    polilla(c, t, col) {
+      const a = Math.sin(t * 14) * .3; for (const k of [-1, 1]) { c.save(); c.translate(k * 5, -20); c.scale(k * (1 - Math.abs(a)), 1); c.beginPath(); c.moveTo(0, -4); c.bezierCurveTo(10, -24, 32, -22, 30, -6); c.quadraticCurveTo(26, 2, 14, 2); c.quadraticCurveTo(26, 6, 20, 16); c.quadraticCurveTo(8, 18, 0, 4); c.closePath(); forma(c, col, C.linea, 1.8); elipse(c, 19, -8, 4.4, 4.4, '#fff4d9', C.linea, 1.2); c.restore(); }
+      elipse(c, 0, -17, 8, 13, '#6b4a5c', C.linea, 2); c.strokeStyle = C.linea; c.lineWidth = 2; c.beginPath(); c.moveTo(-3, -29); c.quadraticCurveTo(-8, -38, -12, -37); c.moveTo(3, -29); c.quadraticCurveTo(8, -38, 12, -37); c.stroke(); ojos(c, 0, -22, .7); cejas(c, 0, -26, .7);
+    },
+    pesa(c, t, col) {
+      c.beginPath(); c.arc(0, -41, 8, 0, D.TAU); c.strokeStyle = C.linea; c.lineWidth = 8; c.stroke(); c.strokeStyle = col; c.lineWidth = 4.4; c.stroke();
+      poli(c, [[-15, -34], [15, -34], [24, 0], [-24, 0]], col, C.linea, 2.2); poli(c, [[-11, -30], [-4, -30], [-9, -5], [-17, -5]], 'rgba(255,255,255,.3)', null); ojos(c, -1, -17, 1); cejas(c, -1, -23, 1);
+    },
+    desnivel(c, t, col) {              // una balanza gigante con mal genio
+      const g = Math.sin(t * 1.8) * .22; caja(c, -30, -10, 60, 10, 3, col, C.linea, 2.4); poli(c, [[-7, -10], [7, -10], [5, -82], [-5, -82]], col, C.linea, 2.2);
+      c.save(); c.translate(0, -84); c.rotate(g); caja(c, -46, -4, 92, 8, 3, col, C.linea, 2.2); c.restore();
+      for (const k of [-1, 1]) { const x = k * 43 * Math.cos(g), y = -84 + k * 43 * Math.sin(g); c.strokeStyle = C.linea; c.lineWidth = 1.8; c.beginPath(); c.moveTo(x - 15, y + 28); c.lineTo(x, y); c.lineTo(x + 15, y + 28); c.stroke(); c.beginPath(); c.arc(x, y + 28, 17, 0, Math.PI); c.closePath(); forma(c, k < 0 ? '#ff5d73' : '#4cc9d8', C.linea, 2.2); }
+      elipse(c, 0, -52, 20, 19, '#fff4d9', C.linea, 2.4); ojos(c, -2, -54, 1.3); cejas(c, -2, -62, 1.3); c.beginPath(); c.moveTo(-10, -41); c.quadraticCurveTo(-2, -46, 6, -40); c.strokeStyle = C.linea; c.lineWidth = 2.2; c.stroke();
     },
     muneco(c, t, col) {               // le falta un pedazo de la panza
       const s = Math.sin(t * 4) * 1.2; elipse(c, 0, -13, 17, 14, col, C.linea, 2); poli(c, [[4, -20], [8, -15], [5, -10], [11, -6], [8, -1], [16, -4], [18.5, -13], [15, -21]], '#7f97b8', C.linea, 1.6);

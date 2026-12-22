@@ -3,7 +3,12 @@ JUEGO.escenas.isla = (() => {
   const D = JUEGO.dibujo, TAM = 32, VELOCIDAD = 125;
   const TERRENO = '~,.-fuhTP#pCHBR';
   let isla, ancho, alto, suelo, solido, cosas, heroe, cam, cerca, dormidos = {}, deIsla = null, derrotas = 0, ultimoRival = null;
-  const PALABRAS = { personaje: 'Hablar', letrero: 'Leer', cofre: 'Abrir', fogata: 'Descansar', R: 'Romper', barco: 'Navegar', taller: 'Practicar', mural: 'Pintar', luna: 'Completar' };
+  const PALABRAS = { personaje: 'Hablar', letrero: 'Leer', cofre: 'Abrir', fogata: 'Descansar', R: 'Romper', barco: 'Navegar', taller: 'Practicar', mural: 'Pintar', luna: 'Completar', balanza: 'Equilibrar', resorte: 'Saltar' };
+  const PUERTAS = {
+    mural: { titulo: 'Mural', cerrada: 'Mural gris', texto: 'Perdió sus colores y no deja pasar.' },
+    luna: { titulo: 'Puerta lunar', cerrada: 'Puerta lunar', texto: 'A su luna le falta un pedazo y no se abre.' },
+    balanza: { titulo: 'Puerta de la balanza', cerrada: 'Puerta de la balanza', texto: 'Su balanza está torcida y no se abre.' }
+  };
   const objetivo = document.getElementById('objetivo'), botonUsar = document.querySelector('#tactil-isla button');
 
   /* Lee las letras del mapa y prepara todo */
@@ -32,7 +37,7 @@ JUEGO.escenas.isla = (() => {
       if (e.tipo === 'inicio') { isla.inicio = { x: cosa.x, y: cosa.y }; continue; }
       if (e.tipo === 'enemigo' && JUEGO.hecho('enemigo:' + id)) continue;
       if (e.tipo === 'recoger' && JUEGO.hecho(id)) continue;
-      if (!['enemigo', 'recoger'].includes(e.tipo)) solido[y][x] = !(e.tipo === 'mural' && JUEGO.hecho('mural:' + id));
+      if (!['enemigo', 'recoger', 'resorte'].includes(e.tipo)) solido[y][x] = !(e.tipo === 'mural' && JUEGO.hecho('mural:' + id));
       cosa.cx = cosa.x; cosa.cy = cosa.y; cosas.push(cosa);
     }
   }
@@ -45,6 +50,8 @@ JUEGO.escenas.isla = (() => {
     const cola = [casilla(isla.inicio.x, isla.inicio.y)], vistas = new Set(cola);
     for (const i of cola) {
       if (i === meta) return true;
+      const h = JUEGO.inventario.tiene('botas') && cosas.find(o => o.tipo === 'resorte' && casilla(o.x, o.y) === i), f = h && cosas.find(o => o.id === h.hacia);
+      if (f && !vistas.has(casilla(f.x, f.y))) { vistas.add(casilla(f.x, f.y)); cola.push(casilla(f.x, f.y)); }
       for (const j of [i + 1, i - 1, i + ancho, i - ancho]) if (!vistas.has(j) && solido[Math.floor(j / ancho)]?.[j % ancho] === false) { vistas.add(j); cola.push(j); }
     }
     return false;
@@ -65,9 +72,14 @@ JUEGO.escenas.isla = (() => {
     },
 barco() { JUEGO.ir('mapa'); },
     taller(e) { JUEGO.taller.abrir(e.juegos); },
+    resorte(e) {
+      if (!JUEGO.inventario.tiene(e.requiere)) return JUEGO.ui.dialogo('Hongo saltarín', [`Rebota mucho, pero te resbalas. Necesitas: ${JUEGO.datos.objetos[e.requiere].nombre.toLowerCase()}.`]);
+      const f = cosas.find(o => o.tipo === 'resorte' && o.id === e.hacia); JUEGO.audio.sonar('salto');
+      heroe.salto = { x0: heroe.x, y0: heroe.y, x1: f.x, y1: f.y, t: 0 };
+    },
     mural(e) {
-      if (!JUEGO.inventario.tiene(e.requiere)) return JUEGO.ui.dialogo(e.aspecto === 'luna' ? 'Puerta lunar' : 'Mural gris', [`${e.aspecto === 'luna' ? 'A su luna le falta un pedazo y no se abre.' : 'Perdió sus colores y no deja pasar.'} Necesitas: ${JUEGO.datos.objetos[e.requiere].nombre.toLowerCase()}.`]);
-      JUEGO.retos.abrir(e.retos, () => { JUEGO.marcar('mural:' + e.id); JUEGO.audio.sonar('premio'); cargar(); refrescarObjetivo(); JUEGO.ui.aviso(e.aspecto === 'luna' ? '¡La puerta se abrió!' : '¡El mural se abrió!'); }, { titulo: e.aspecto === 'luna' ? 'Puerta lunar' : 'Mural' });
+      if (!JUEGO.inventario.tiene(e.requiere)) return JUEGO.ui.dialogo((PUERTAS[e.aspecto] || PUERTAS.mural).cerrada, [`${(PUERTAS[e.aspecto] || PUERTAS.mural).texto} Necesitas: ${JUEGO.datos.objetos[e.requiere].nombre.toLowerCase()}.`]);
+      JUEGO.retos.abrir(e.retos, () => { JUEGO.marcar('mural:' + e.id); JUEGO.audio.sonar('premio'); cargar(); refrescarObjetivo(); JUEGO.ui.aviso(e.aspecto ? '¡La puerta se abrió!' : '¡El mural se abrió!'); }, { titulo: (PUERTAS[e.aspecto] || PUERTAS.mural).titulo });
     },
     altar(e) {
       if (JUEGO.hecho('altar:' + e.id)) return JUEGO.ui.aviso('Este altar ya está completo.');
@@ -133,6 +145,10 @@ barco() { JUEGO.ir('mapa'); },
       }
     },
     actualizar(dt) {
+      if (heroe.salto) {               // volando de un hongo a otro
+        const s = heroe.salto; s.t = Math.min(1, s.t + dt / .8); heroe.x = s.x0 + (s.x1 - s.x0) * s.t; heroe.y = s.y0 + (s.y1 - s.y0) * s.t; heroe.dir = s.x1 > s.x0 + 20 ? 'der' : s.x1 < s.x0 - 20 ? 'izq' : s.y1 > s.y0 ? 'abajo' : 'arriba';
+        cerca = null; if (s.t === 1) { heroe.salto = null; heroe.vx = heroe.vy = 0; guardarPos(); } return;
+      }
       const E = JUEGO.entrada, dx = E.pulsada('der') - E.pulsada('izq'), dy = E.pulsada('abajo') - E.pulsada('arriba');
       const n = Math.hypot(dx, dy) || 1, vx = dx / n * VELOCIDAD, vy = dy / n * VELOCIDAD;
       if (suelo[Math.floor((heroe.y - 4) / TAM)]?.[Math.floor(heroe.x / TAM)] === 'h') {      // hielo: cuesta arrancar y frenar
@@ -178,7 +194,7 @@ barco() { JUEGO.ir('mapa'); },
       for (const e of [...visibles, { tipo: 'heroe', x: heroe.x, y: heroe.y }].sort((a, b) => a.y - b.y)) pintar(c, e, t);
       if (isla.oscuro) oscuridad(c);
       if (cerca && !JUEGO.ui.hayCapa()) {
-        const alto = { cofre: 44, altar: 60, barco: 66, taller: 62, mural: 62, R: 40, B: 34 }[cerca.tipo] || 46, y = cerca.y - alto + Math.sin(t * 5) * 2, palabra = PALABRAS[cerca.aspecto] || PALABRAS[cerca.tipo] || 'Usar';
+        const alto = { cofre: 44, altar: 60, barco: 66, taller: 62, mural: 62, resorte: 48, R: 40, B: 34 }[cerca.tipo] || 46, y = cerca.y - alto + Math.sin(t * 5) * 2, palabra = PALABRAS[cerca.aspecto] || PALABRAS[cerca.tipo] || 'Usar';
         const w = palabra.length * 6.4 + 16; D.caja(c, cerca.x - w / 2, y - 9, w, 18, 9, '#fff4d9', JUEGO.color.linea, 1.8); D.texto(c, palabra, cerca.x, y + .5, { tam: 11, color: JUEGO.color.linea, borde: null });
       }
       c.restore(); D.corazones(c, 22, 22, JUEGO.partida);
@@ -197,7 +213,7 @@ barco() { JUEGO.ir('mapa'); },
   function pintar(c, e, t) {
     const llave = e.llave && JUEGO.datos.llaves[e.llave];
     switch (e.tipo) {
-      case 'heroe': return D.persona(c, e.x, e.y, JUEGO.partida.heroe, heroe.dir, heroe.andar);
+      case 'heroe': if (heroe.salto) { D.sombra(c, e.x, e.y - 1, 8); return D.persona(c, e.x, e.y - Math.sin(heroe.salto.t * Math.PI) * 70, JUEGO.partida.heroe, heroe.dir, .14); } return D.persona(c, e.x, e.y, JUEGO.partida.heroe, heroe.dir, heroe.andar);
       case 'personaje': return D.persona(c, e.x, e.y, e.aspecto, Math.abs(heroe.x - e.x) < 70 && Math.abs(heroe.x - e.x) > 18 ? (heroe.x > e.x ? 'der' : 'izq') : 'abajo');
       case 'H': return D.cosas.H(c, e.x, e.arriba);
       case 'altar': return D.cosas.altar(c, e.x, e.y, t, JUEGO.hecho('altar:' + e.id));

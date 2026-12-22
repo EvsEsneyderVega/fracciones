@@ -32,6 +32,8 @@ JUEGO.inventario = (() => {
       paleta: `<path d="M24 6C11 6 4 15 5 25c1 11 11 18 20 17 6-1 3-7 6-10 4-3 12 1 12-8C43 13 34 6 24 6z" fill="${o.color}"/><circle cx="16" cy="17" r="3.5" fill="#ff5d73"/><circle cx="28" cy="14" r="3.5" fill="#4c8ff0"/><circle cx="13" cy="28" r="3.5" fill="#ffc845"/>`,
       cristal: `<path d="M24 4 40 17 24 44 8 17z" fill="${o.color}"/><path d="M8 17h32M24 4l-7 13 7 27 7-27z" fill="none"/>`,
       farol: `<path d="M17 12c0-9 14-9 14 0" fill="none"/><path d="M12 12h24v5H12zM12 38h24v5H12z" fill="#75698c"/><path d="M15 17h18v21H15z" fill="#fff4d9"/><path d="M24 21c5 6 5 13 0 13s-5-7 0-13z" fill="${o.color}"/>`,
+      botas: `<path d="M12 6h14v20l12 5c4 2 4 9 0 9H12z" fill="${o.color}"/><path d="M12 40h28M12 13h14" fill="none"/>`,
+      pesa: `<circle cx="24" cy="11" r="5" fill="none"/><path d="M14 17h20l6 25H8z" fill="${o.color}"/>`,
       manzana: `<path d="M27 12C12 5 6 16 8 28c2 10 10 17 19 14z" fill="${o.color}"/><path d="M27 17c-5 2-6 17 0 20z" fill="#fff4d9"/><path d="M26 11c0-4 2-6 5-8" fill="none"/>`
     };
     const s = el('span', { class: 'icono', 'aria-hidden': 'true' });

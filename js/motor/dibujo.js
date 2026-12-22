@@ -108,6 +108,12 @@ JUEGO.dibujo = (() => {
   /* ---------- Cosas con altura: x, y es el punto donde tocan el suelo ---------- */
   const cosas = {
     T(c, x, y, a = 0) {
+      if (C.arbol === 'hongo') {
+        sombra(c, x, y - 2, 13); c.beginPath(); c.moveTo(x - 5, y - 2); c.quadraticCurveTo(x - 2, y - 14, x - 4, y - 24); c.lineTo(x + 4, y - 24); c.quadraticCurveTo(x + 2, y - 14, x + 5, y - 2); c.closePath(); forma(c, '#fbeed6');
+        const o = a * .8; c.beginPath(); c.moveTo(x - 17 + o, y - 22); c.bezierCurveTo(x - 16 + o, y - 46, x + 16 + o, y - 46, x + 17 + o, y - 22); c.quadraticCurveTo(x + o, y - 15, x - 17 + o, y - 22); c.closePath(); forma(c, C.hoja);
+        for (const [m, n, r] of [[-7, -29, 3.4], [5, -34, 2.8], [9, -25, 2.4]]) elipse(c, x + m + o, y + n, r, r * .8, C.hoja2, null);
+        return;
+      }
       if (C.pino) {                    // pino nevado
         sombra(c, x, y - 2, 14); caja(c, x - 3, y - 10, 6, 9, 1, C.tronco);
         for (let i = 0; i < 3; i++) { const w = 16 - i * 4, q = y - 8 - i * 10, d = a * i; poli(c, [[x - w + d, q], [x + w + d, q], [x + d * 1.4, q - 18]], C.hoja, C.linea, 1.5); poli(c, [[x - w * .42 + d, q - 10], [x + w * .42 + d, q - 10], [x + d * 1.4, q - 17]], C.hoja2, null); }
@@ -148,6 +154,19 @@ JUEGO.dibujo = (() => {
       else { arco(); c.strokeStyle = C.linea; c.lineWidth = 7; c.stroke(); arco(); c.strokeStyle = C.roca2; c.lineWidth = 4; c.stroke(); }
       const q = y - (listo ? 54 : 30), r = listo ? 7 : 10.5; elipse(c, x, q, r, r, '#46507a', C.linea, 1.6);
       c.beginPath(); c.moveTo(x, q); c.arc(x, q, r, -Math.PI / 2, listo ? Math.PI * 1.5 : Math.PI + Math.sin(t * 2) * .08); c.closePath(); forma(c, '#ffe6a0', C.linea, 1.4);
+    },
+    balanza(c, x, y, t, listo) {       // puerta con una balanza: torcida si está cerrada
+      const g = listo ? 0 : .3 + Math.sin(t * 2) * .05;
+      if (!listo) { sombra(c, x, y - 1, 18); caja(c, x - 17, y - 50, 34, 49, 3, C.roca2, C.linea, 2); caja(c, x - 13, y - 46, 26, 41, 2, '#ecdcb9', C.linea, 1.2); }
+      else { for (const k of [-19, 13]) caja(c, x + k, y - 50, 6, 49, 1, C.roca2, C.linea, 1.6); caja(c, x - 21, y - 58, 42, 9, 2, C.roca2, C.linea, 1.6); }
+      c.save(); c.translate(x, y - (listo ? 62 : 32)); const k = listo ? .7 : 1; c.scale(k, k); caja(c, -1.6, -4, 3.2, 22, 1, '#dc9f1d', C.linea, 1); c.rotate(g); caja(c, -12, -6, 24, 3, 1, '#dc9f1d', C.linea, 1);
+      for (const m of [-11, 11]) { c.beginPath(); c.arc(m, 3, 5, 0, Math.PI); c.closePath(); forma(c, '#ffc845', C.linea, 1); } c.restore();
+    },
+    resorte(c, x, y, t) {              // hongo saltarín
+      const s = Math.sin(t * 4) * 1.5; sombra(c, x, y - 1, 17); caja(c, x - 6, y - 11, 12, 10, 3, '#fbeed6', C.linea, 1.6);
+      c.beginPath(); c.moveTo(x - 18, y - 9); c.bezierCurveTo(x - 17, y - 26 - s, x + 17, y - 26 - s, x + 18, y - 9); c.quadraticCurveTo(x, y - 4, x - 18, y - 9); c.closePath(); forma(c, '#4cc9f0', C.linea, 2);
+      for (const [m, n, r] of [[-8, -14, 3], [1, -18, 3.4], [9, -13, 2.6]]) elipse(c, x + m, y + n - s * .6, r, r * .75, '#fff4d9', null);
+      const q = y - 36 - Math.abs(s) * 2.4; poli(c, [[x, q], [x + 8, q + 9], [x - 8, q + 9]], '#ffc845', C.linea, 1.6);
     },
     taller(c, x, y) {                  // mesa de trabajo con toldo y un círculo partido
       sombra(c, x, y - 1, 20); for (const k of [-16, 13]) caja(c, x + k, y - 44, 3.5, 44, 1, C.tronco, C.linea, 1.3);

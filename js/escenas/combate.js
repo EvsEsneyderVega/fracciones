@@ -5,22 +5,26 @@ JUEGO.escenas.combate = (() => {
   const D = JUEGO.dibujo, F = JUEGO.frac, C = JUEGO.color, L = JUEGO.limitar;
   const SUELO = 296, GRAVEDAD = 1100, CORRER = 175, SALTO = 445;
   const RECARGA = 0.95, ESPERA = 0.34;           // disparos disponibles y su recarga
-  const CAJAS = { gota: [36, 34], murcielago: [40, 32], erizo: [50, 32], golem: [54, 90], mancha: [38, 32], marco: [38, 38], pincel: [26, 56], borron: [80, 74], muneco: [32, 52], copo: [38, 38], sombra: [32, 44], eclipse: [72, 78] };
+  const CAJAS = { gota: [36, 34], murcielago: [40, 32], erizo: [50, 32], golem: [54, 90], mancha: [38, 32], marco: [38, 38], pincel: [26, 56], borron: [80, 74], muneco: [32, 52], copo: [38, 38], sombra: [32, 44], eclipse: [72, 78], hongo: [36, 36], polilla: [38, 34], pesa: [42, 44], desnivel: [66, 88] };
   let datos, ficha, h, e, balas, ataques, polvo, estado, reloj, plataformas, cuenta, sacudida, ronda, partes, cam, dif;
 
   const maxChispas = () => 4 + (JUEGO.partida.chispas || 0);          // disparos disponibles
   const llenar = () => ficha.meta === 'llenar';                     // isla 3: se completa hasta 1 en vez de vaciar
   /* Cuánto vale cada rayo con este enemigo. Con el cristal de partes, siempre es 1 o 2 de sus partes. */
   function valorRayo(boton) {
+    if (comparar()) return F.leer(e.par[boton - 1]);
     const o = Object.entries(JUEGO.datos.objetos).find(([, q]) => q.boton === boton)[1], a = F.leer(o.ataque);
     return JUEGO.inventario.tiene('cristalPartes') || !Number.isInteger(a.n * partes / a.d) ? { n: boton, d: partes } : a;
   }
+  const comparar = () => ficha.meta === 'comparar';                 // isla 4: se dispara la fracción que piden
+  function etiquetas() { for (const b of [1, 2]) document.querySelector(`#tactil [data-accion='ataque${b}']`).replaceChildren(JUEGO.fraccionHTML(F.escribir(valorRayo(b)))); }
+  function nuevoPar() { const antes = String(e.par); do e.par = JUEGO.generador.parDistinto(ficha.pares); while (String(e.par) === antes); etiquetas(); }
   const azar = (a, b) => a + Math.random() * (b - a);
   function explotar(x, y, col, n = 14) { for (let i = 0; i < n; i++) polvo.push({ x, y, vx: azar(-170, 170), vy: azar(-260, 30), t: azar(.4, .9), col, g: azar(0, 6), r: azar(4, 9) }); }
   function empezarRonda(n) { ronda = n; e.escudo = 0; if (n) ficha.velocidad *= 1.08;
     const v = F.leer(ficha.vida[n]); partes = v.d; e.max = Math.max(v.n, v.d); e.vida = llenar() ? e.max - v.n : v.n;      // e.vida: lo que falta quitar (o llenar)
     e.orden = Array.from({ length: Math.max(v.n, v.d) }, (_, i) => [Math.random(), i]).sort((a, b) => a[0] - b[0]).map(x => x[1]);      // qué partes se ven pintadas
-    for (const b of [1, 2]) document.querySelector(`#tactil [data-accion='ataque${b}']`).replaceChildren(JUEGO.fraccionHTML(F.escribir(valorRayo(b))));
+    comparar() ? nuevoPar() : etiquetas();
   }
 
   /* ---------- Conductas de los enemigos ---------- */
@@ -67,6 +71,21 @@ JUEGO.escenas.combate = (() => {
         e.vx = 0; e.tiembla = true;
         if (e.espera <= 0) { e.tiembla = false; for (const k of [1, .55]) ataques.push({ tipo: 'bola', x: e.x, y: e.y - 48 * ficha.tamano, vx: L(d * k, -330, 330), vy: k === 1 ? -250 : -330, r: 10, peso: 620 }); e.fase = 'descansa'; e.espera = 1.5; }
       } else if (e.espera <= 0) { e.fase = 'camina'; e.espera = 1.5 / v; }
+    },
+    /* Jefe de la isla 4: golpea el piso con sus platos, lanza pesas o cruza la arena */
+    balanza(dt) {
+      e.fase = e.fase || 'camina'; e.espera -= dt; const v = ficha.velocidad;
+      if (e.fase === 'camina') { e.vx = Math.sign(h.x - e.x) * 34 * v; if (e.espera <= 0) { e.fase = 'avisa'; e.espera = .7; e.turno = (e.turno || 0) + 1; } }
+      else if (e.fase === 'avisa') {
+        e.vx = 0; e.tiembla = true;
+        if (e.espera <= 0) {
+          e.tiembla = false; const q = e.turno % 3;
+          if (q === 1) { sacudida = .3; JUEGO.audio.sonar('golpe'); for (const s of [-1, 1]) ataques.push({ tipo: 'onda', x: e.x + s * 44, y: SUELO, vx: s * 165 * v, r: 10 }); e.fase = 'descansa'; e.espera = 1.6; }
+          else if (q === 2) { for (const k of [1, .6, .25]) ataques.push({ tipo: 'piedra', x: e.x, y: e.y - 100, vx: L((h.x - e.x) * k, -300, 300), vy: -200 - (1 - k) * 160, r: 11 }); e.fase = 'camina'; e.espera = 2.4 / v; }
+          else { e.fase = 'corre'; e.espera = 1.7; e.vx = Math.sign(h.x - e.x || 1) * 230 * v; }
+        }
+      } else if (e.fase === 'corre') { if (e.x < 60 || e.x > 580 || e.espera <= 0) { e.vx = 0; e.fase = 'descansa'; e.espera = 1.9; } }
+      else if (e.espera <= 0) { e.fase = 'camina'; e.espera = 1.6 / v; }
     },
     /* Jefe de la isla 3: lanza lunas que van y vuelven, y luego cae sobre el héroe */
     eclipse(dt) {
@@ -132,12 +151,13 @@ JUEGO.escenas.combate = (() => {
   /* ---------- Disparar y restar fracciones ---------- */
   function disparar(boton) {
     const id = Object.keys(JUEGO.partida.inventario).find(k => JUEGO.partida.inventario[k] > 0 && JUEGO.datos.objetos[k]?.boton === boton);
-    if (!id || h.espera > 0) return;
+    if (!id || h.espera > 0) return;                                 // sin ese rayo, o muy seguido
     if (h.chispas < 1) { h.sinChispas = .4; return; }
     const o = JUEGO.datos.objetos[id]; h.chispas--; h.espera = ESPERA; h.dispara = .16;
-    balas.push({ x: h.x + h.mira * 18, y: h.y - 23, vx: h.mira * 430, boton, col: o.color, r: boton === 2 ? 9 : 6 }); JUEGO.audio.sonar('disparo' + boton);
+    balas.push({ x: h.x + h.mira * 18, y: h.y - 23, vx: h.mira * 430, boton, par: e.par, col: o.color, r: boton === 2 ? 9 : 6 }); JUEGO.audio.sonar('disparo' + boton);
   }
-  function impacto(b) {
+  /* Quita (o agrega) la fracción del rayo. Devuelve false si se pasó. */
+  function restar(b) {
     const rayo = valorRayo(b.boton), quita = rayo.n * partes / rayo.d,       // se calcula al llegar: el enemigo pudo cambiar de partes
       ataque = { n: quita, d: partes }, falta = { n: e.vida, d: partes };
     const seVe = () => ({ n: llenar() ? e.max - e.vida : e.vida, d: partes }), antes = seVe();
@@ -148,9 +168,19 @@ JUEGO.escenas.combate = (() => {
     }
     e.golpe = .22; e.escudo = dif.escudo; explotar(b.x, b.y, b.col, 7);
     if (quita > e.vida) {
-      e.vida = Math.min(e.max, e.vida + 1); JUEGO.audio.sonar('pasarse'); cuenta = { t: 3, antes: falta, ataque, seCura: true }; return;
+      e.vida = Math.min(e.max, e.vida + 1); JUEGO.audio.sonar('pasarse'); cuenta = { t: 3, antes: falta, ataque, seCura: true }; return false;
     }
     e.vida -= quita; JUEGO.audio.sonar('golpe'); cuenta = { t: 2.6, antes, ataque, ahora: seVe() };
+    return true;
+  }
+  function impacto(b) {
+    if (comparar()) {
+      if (b.par !== e.par) return;                                   // ese rayo era de la pregunta anterior
+      const [x, y] = e.par.map(F.leer), mio = b.boton === 1 ? x : y, otro = b.boton === 1 ? y : x;
+      const bien = (F.valor(mio) > F.valor(otro)) === (ficha.regla[ronda] === 'mayor');
+      e.escudo = Math.max(e.escudo, .5); cuenta = { t: 3.2, comparo: { x, y, bien } }; e.vida = bien ? e.vida - 1 : Math.min(e.max, e.vida + 1); JUEGO.audio.sonar(bien ? 'golpe' : 'pasarse'); nuevoPar();
+      if (!bien) return;
+    } else if (!restar(b)) return;
     if (e.vida === 0) {
       explotar(e.x, e.y - 30, ficha.color, 26); ataques = []; sacudida = .25;
       if (ronda < ficha.vida.length - 1) { estado = 'cambio'; reloj = 1.6; e.vx = 0; e.tiembla = false; }
@@ -208,6 +238,17 @@ JUEGO.escenas.combate = (() => {
       for (let i = 0; i < 8; i++) { const x = 40 + i * 82, a = 24 + D.azar(i, 6) * 40; c.fillStyle = ['#4cc9f0', '#7a6fd0', '#33bfa6'][i % 3]; c.globalAlpha = .55 + Math.sin(t * 2 + i) * .15; for (const k of [-9, 0, 9]) { c.beginPath(); c.moveTo(x + k - 5, SUELO); c.lineTo(x + k * 1.6, SUELO - a + Math.abs(k) * 1.6); c.lineTo(x + k + 5, SUELO); c.fill(); } c.globalAlpha = 1; }
       piso(c, '#8d97b8', '#3b3f6b');
     },
+    hongos(c) {
+      degradado(c, '#5c4a94', '#f0b7c4');
+      for (let k = 0; k < 2; k++) for (let i = 0; i < 7; i++) { const x = i * 104 - 20 + k * 50 + D.azar(i, k) * 24, a = (k ? 70 : 130) + D.azar(i, k + 3) * 50, w = k ? 40 : 58; c.fillStyle = k ? '#b98fc4' : '#8f73b5'; c.fillRect(x - 7, SUELO - a, 14, a); c.beginPath(); c.moveTo(x - w, SUELO - a + 8); c.bezierCurveTo(x - w * .9, SUELO - a - w, x + w * .9, SUELO - a - w, x + w, SUELO - a + 8); c.quadraticCurveTo(x, SUELO - a + 20, x - w, SUELO - a + 8); c.fill(); c.fillStyle = 'rgba(255,244,217,.35)'; for (const [m, n, r] of [[-.4, -.3, 6], [.15, -.52, 7], [.5, -.18, 5]]) { c.beginPath(); c.arc(x + w * m, SUELO - a + w * n, r, 0, D.TAU); c.fill(); } }
+      piso(c, C.pasto, '#8a5f8f');
+    },
+    torre(c, t) {
+      degradado(c, '#4a2f55', '#b06a5c');
+      for (let i = 0; i < 5; i++) { const x = 60 + i * 130, y = 120 + (i % 2) * 40, r = 38 + (i % 3) * 10; c.save(); c.translate(x, y); c.rotate(t * (i % 2 ? .3 : -.3)); c.fillStyle = 'rgba(255,200,69,.28)'; for (let k = 0; k < 8; k++) { c.rotate(D.TAU / 8); c.fillRect(-6, -r - 8, 12, 14); } c.beginPath(); c.arc(0, 0, r, 0, D.TAU); c.arc(0, 0, r * .45, 0, D.TAU, true); c.fill(); c.restore(); }
+      c.fillStyle = 'rgba(43,33,64,.35)'; for (let i = 0; i < 12; i++) c.fillRect(i * 58 + (i % 2) * 6, SUELO - 40, 50, 18); for (let i = 0; i < 12; i++) c.fillRect(i * 58 - 24, SUELO - 19, 50, 18);
+      piso(c, C.piso, C.roca3);
+    },
     galeria(c) {
       degradado(c, '#6b5a9c', '#a796c9'); c.fillStyle = '#54447f'; c.fillRect(-300, SUELO - 34, 1240, 34);
       for (let i = 0; i < 5; i++) { const x = 26 + i * 126, y = 92 + (i % 2) * 22; c.fillStyle = '#dcae3f'; c.fillRect(x, y, 84, 74); c.fillStyle = '#d9d3e2'; c.fillRect(x + 7, y + 7, 70, 60); c.globalAlpha = .55; if (i % 2) for (let k = 0; k < 3; k++) { c.fillStyle = C.joya[(i + k * 2) % 8]; c.fillRect(x + 7 + k * 23.3, y + 7, 23.3, 60); } else { c.fillStyle = C.joya[i + 2]; c.beginPath(); c.moveTo(x + 42, y + 37); c.arc(x + 42, y + 37, 24, 0, Math.PI * 1.5); c.fill(); } c.globalAlpha = 1; }
@@ -235,8 +276,9 @@ JUEGO.escenas.combate = (() => {
       const doble = JUEGO.inventario.tiene('rayoDoble'); document.getElementById('tactil-doble').hidden = !doble;
       const T = JUEGO.datos.textos;
       if (!JUEGO.hecho('tutorial:combate')) { JUEGO.marcar('tutorial:combate'); JUEGO.ui.dialogo('¡A combatir!', JUEGO.entrada.tactil ? T.tutorialCombate : [...T.tutorialCombate, 'Muévete con las flechas, salta con Espacio y dispara con Z.']); }
+      else if (comparar() && !JUEGO.hecho('tutorial:comparar')) { JUEGO.marcar('tutorial:comparar'); JUEGO.ui.dialogo('Duelo de comparación', T.tutorialComparar); }
       else if (llenar() && !JUEGO.hecho('tutorial:llenar')) { JUEGO.marcar('tutorial:llenar'); JUEGO.ui.dialogo('Le faltan partes', T.tutorialLlenar); }
-      else if (partes !== 4 && !JUEGO.hecho('tutorial:cristal')) { JUEGO.marcar('tutorial:cristal'); JUEGO.ui.dialogo('Cristal de partes', T.tutorialCristal); }
+      else if (partes !== 4 && !comparar() && !JUEGO.hecho('tutorial:cristal')) { JUEGO.marcar('tutorial:cristal'); JUEGO.ui.dialogo('Cristal de partes', T.tutorialCristal); }
       else if (ficha.vidaComo && !JUEGO.hecho('tutorial:lectura')) { JUEGO.marcar('tutorial:lectura'); JUEGO.ui.dialogo('Sin números', T.tutorialLectura); }
       else if (doble && !JUEGO.hecho('tutorial:doble')) { JUEGO.marcar('tutorial:doble'); JUEGO.ui.dialogo('Rayo doble', JUEGO.entrada.tactil ? T.tutorialDoble : [...T.tutorialDoble, 'Z dispara el simple y X dispara el doble.']); }
     },
@@ -257,7 +299,7 @@ JUEGO.escenas.combate = (() => {
       if (estado === 'victoria') {
         if (reloj <= 0) {
           const texto = JUEGO.inventario.dar(datos.recompensa); JUEGO.marcar('enemigo:' + datos.id); estado = 'fin';
-          JUEGO.ui.dialogo(llenar() ? '¡Lo completaste: ya es 1!' : '¡Lo dejaste justo en 0!', [texto], () => JUEGO.ir('isla'));
+          JUEGO.ui.dialogo(comparar() ? '¡Comparaste muy bien!' : llenar() ? '¡Lo completaste: ya es 1!' : '¡Lo dejaste justo en 0!', [texto], () => JUEGO.ir('isla'));
         }
         return;
       }
@@ -312,6 +354,20 @@ JUEGO.escenas.combate = (() => {
     if (ficha.dispara && !mareado() && e.tiro < .5) { const r = 9 * (1 - Math.max(0, e.tiro) / .5); D.elipse(c, e.x + Math.sign(h.x - e.x) * w * .5, e.y - 30 * ficha.tamano, r, r, ficha.color, C.linea, 2); }
   }
 
+  /* Isla 4: aciertos que faltan, lo que piden y las dos fracciones */
+  function preguntaComparar(c, x) {
+    for (let i = 0; i < e.max; i++) D.caja(c, x - e.max * 11 + i * 22, 22, 22, 10, 0, i < e.vida ? '#ff5d73' : '#fff4d9', C.linea, 1.8);
+    if (estado !== 'pelea' && estado !== 'inicio' && !cuenta) return c.restore();
+    const mayor = ficha.regla[ronda] === 'mayor';
+    D.caja(c, x - 112, 40, 224, 48, 12, '#fff4d9', C.linea, 2.2); D.texto(c, 'Dispara la', x, 55, { tam: 11, color: C.linea, borde: null }); D.texto(c, mayor ? 'MAYOR' : 'MENOR', x, 72, { tam: 16, color: mayor ? '#c23350' : '#1f6f8f', borde: null });
+    if (estado !== 'cambio' && estado !== 'victoria') [1, 2].forEach(b => { const q = x + (JUEGO.entrada.tactil ? (b === 2 ? -82 : 82) : (b === 1 ? -82 : 82)); D.elipse(c, q, 64, 19, 19, b === 1 ? '#ff8f5a' : '#4cc9d8', C.linea, 2); D.fraccion(c, valorRayo(b), q, 64, { tam: 14, color: C.linea, borde: null }); if (!JUEGO.entrada.tactil) D.texto(c, b === 1 ? 'Z' : 'X', q + (b === 1 ? 26 : -26), 78, { tam: 10, color: C.linea, borde: null }); });
+    if (cuenta?.comparo) {
+      const { x: a, y: b, bien } = cuenta.comparo, op = { tam: 15, color: C.linea, borde: null }; c.globalAlpha = Math.min(1, cuenta.t * 2.5);
+      D.caja(c, x - 96, 94, 192, 44, 10, bien ? '#bfe6b4' : '#ffd0d2', C.linea, 2); D.fraccion(c, a, x - 72, 116, op); D.texto(c, F.valor(a) > F.valor(b) ? '>' : '<', x - 46, 116, { ...op, tam: 18 }); D.fraccion(c, b, x - 20, 116, op); D.texto(c, bien ? '¡Bien!' : 'Se recupera', x + 44, 116, { ...op, tam: 12 }); c.globalAlpha = 1;
+    }
+    c.restore();
+  }
+
   /* La vida como figura, para leer la fracción (isla 2). x, y es el centro. */
   function figuraVida(c, x, y) {
     const n = e.max, color = i => llenar() ? (e.orden.indexOf(i) < e.max - e.vida ? '#4cc9d8' : '#fff4d9') : e.orden.indexOf(i) < e.vida ? '#ff5d73' : '#fff4d9', r = 23;
@@ -328,6 +384,7 @@ JUEGO.escenas.combate = (() => {
     // Vida del enemigo: una barra partida en partes iguales
     const w = 210, x0 = 206, y0 = 24, a = 20, n = e.max;
     D.texto(c, ficha.nombre + (ficha.vida.length > 1 ? `: ronda ${ronda + 1} de ${ficha.vida.length}` : ''), x0 + w / 2, 12, { tam: 11.5 });
+    if (comparar()) return preguntaComparar(c, x0 + w / 2);
     if (ficha.vidaComo) figuraVida(c, x0 + w / 2, 46);
     else {
       for (let i = 0; i < n; i++) D.caja(c, x0 + i * w / n, y0, w / n, a, 0, llenar() ? (i < e.max - e.vida ? '#4cc9d8' : '#fff4d9') : i < e.vida ? '#ff5d73' : '#fff4d9', C.linea, 2);

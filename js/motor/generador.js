@@ -17,6 +17,13 @@ JUEGO.generador = (() => {
     return { forma, partes: d, columnas: forma === 'cuadro' ? columnas : undefined, pintadas: (nivel === 1 ? orden : revolver(orden)).slice(0, n).sort((a, b) => a - b) };
   }
 
+  /* Dos fracciones distintas: con el mismo número de abajo, con el mismo de arriba, o cualquiera de los dos casos */
+  function parDistinto(clase) {
+    const modo = clase === 'mixto' ? uno(['abajo', 'arriba']) : clase;
+    if (modo === 'abajo') { const d = uno([4, 5, 6, 8, 10]), [a, b] = revolver(Array.from({ length: d }, (_, i) => i + 1)); return [`${a}/${d}`, `${b}/${d}`]; }
+    const n = entero(1, 3), [a, b] = revolver([2, 3, 4, 5, 6, 8, 10].filter(k => k > n)); return [`${n}/${a}`, `${n}/${b}`];
+  }
+
   const crear = {
     armar(nivel, conf) {
       const d = uno(conf.partes), meta = entero(Math.max(2, d - 3), d), buenas = partir(meta, Math.min(meta, nivel > 1 ? 3 : 2));
@@ -71,6 +78,20 @@ JUEGO.generador = (() => {
       const exacto = nivel > 1;
       return { inicio: `${d - suma}/${d}`, jarras: [`${a}/${d}`, `${b}/${d}`], usos: exacto ? usos : undefined, pregunta: exacto ? `Llena el vaso hasta 1 con exactamente ${usos} jarras.` : 'Llena el vaso justo hasta 1.' };
     },
+    comparar(nivel, conf) {
+      if (nivel > 1 && Math.random() < .12) { const [d, k] = revolver([2, 3, 4, 5, 6, 8]); return { a: `${d}/${d}`, b: `${k}/${k}`, pregunta: '¿Cuál pesa más? Elige el signo.' }; }
+      const [a, b] = parDistinto(nivel === 1 ? 'abajo' : nivel === 2 ? 'arriba' : 'mixto');
+      return { a, b, figuras: nivel < 3, pregunta: '¿Cuál pesa más? Elige el signo.' };
+    },
+    ordenar(nivel, conf) {
+      const cuantas = nivel > 2 ? 4 : 3, abajo = nivel === 1 || (nivel > 2 && Math.random() < .5), d = uno(conf.partes.filter(x => x >= cuantas)), n = entero(1, 3);
+      const fracciones = abajo ? revolver(Array.from({ length: d }, (_, i) => i + 1)).slice(0, cuantas).map(k => `${k}/${d}`) : revolver([2, 3, 4, 5, 6, 8, 9, 10].filter(k => k > n)).slice(0, cuantas).map(k => `${n}/${k}`);
+      return { fracciones, figuras: nivel < 3, pregunta: 'Ordena de menor a mayor.' };
+    },
+    recta(nivel, conf) {
+      const d = uno(conf.partes), cuantas = nivel > 2 ? 3 : 2;
+      return { partes: d, fracciones: revolver(Array.from({ length: d }, (_, i) => i + 1)).slice(0, cuantas).map(k => `${k}/${d}`), pregunta: 'Ubica cada fracción en la recta.' };
+    },
     mosaico(nivel, conf) {
       const [W, H, k] = uno(conf.tablas), dueno = Array(W * H).fill(-1);
       const vecinas = i => [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b]) => [i % W + a, (i / W | 0) + b]).filter(([x, y]) => x >= 0 && x < W && y >= 0 && y < H).map(([x, y]) => y * W + x);
@@ -83,5 +104,5 @@ JUEGO.generador = (() => {
       return { ancho: W, alto: H, piezas: revolver(piezas), pregunta: 'Encaja las piezas hasta llenar la tabla.' };
     }
   };
-  return { crear: (tipo, nivel) => ({ tipo, ...crear[tipo](nivel, JUEGO.datos.taller.niveles[nivel - 1]) }) };
+  return { parDistinto, crear: (tipo, nivel) => ({ tipo, ...crear[tipo](nivel, JUEGO.datos.taller.niveles[nivel - 1]) }) };
 })();
